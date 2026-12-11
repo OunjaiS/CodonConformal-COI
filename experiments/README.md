@@ -15,7 +15,8 @@ which `tests/test_equivalence_with_experiments.py` checks against this code.
 | `run_v4_protocols_abc.py` | Protocols A-C, ablation A1-A6, bootstrap CIs (final `V3_*` tables) |
 | `run_v4_protocol_d.py` | Protocol D |
 | `run_v5_resplit_and_sensitivity.py`, `run_v6_audit_summaries.py` | Five-seed re-split audit, sensitivity sweep, dataset manifest |
-| `run_v7_window_matched_control.py` | Window-matched BarcodeBERT control (Table S6) |
+| `run_v7_window_matched_control.py` | Window-matched BarcodeBERT control (Table S7) |
+| `run_v8_numt_window_audit.py` | Protocol C NUMT window-construction audit: terminal slices vs. Folmer-coordinate cuts and paired full-span loci (Table S3) |
 | `train_coord_anchored_lora.py` | Coord-LoRA fine-tuning of BarcodeBERT |
 | `make_figures.py` | Figures 1-7 |
 | `lib/` | Data, baseline and evaluation modules used by the scripts |

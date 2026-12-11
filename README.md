@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.11–3.13](https://img.shields.io/badge/Python-3.11--3.13-3776AB.svg)](pyproject.toml)
 
-**Codon-Aware Coordinate Anchoring, Risk-Calibrated Assignment, and Biophysical NUMT Screening for Short-Amplicon Coleoptera COI Metabarcoding**
+**Short-Amplicon Beetle Metabarcoding: Codon-Aware Anchoring, Risk-Calibrated Assignment, and Nuclear Pseudogene Screening**
 
 **Author:** Sarawut Ounjai, PhD ([ORCID: 0000-0002-9961-8825](https://orcid.org/0000-0002-9961-8825) • `ounjai.sa@gmail.com`)  
 **License:** MIT
@@ -16,7 +16,7 @@
 
 `CodonConformal-COI` is a CPU-only Python framework for Coleoptera mitochondrial `COI-5P` DNA barcoding and short-amplicon metabarcoding (`Leray 313 bp`, `BF3/BR2 418 bp`, `Folmer 658 bp`, and heterogeneous primer-trimmed mini-barcodes `>= 250 bp`):
 
-1. **Blind 219-Site `COX1` Amino-Acid PSSM Coordinate Anchoring:** Recovers 0-based Folmer nucleotide coordinates without primer metadata (`93.3%` exact 0-bp and `94.5%` within 3-bp concordance with full Smith–Waterman protein alignment across `343` deposited wet-lab mini-barcodes; `100.0%` on canonical `313/418/658 bp` slices), mitigating 5' positional offset and non-overlapping 4-mer phase shift (`345 mod 4 = 1`).
+1. **Blind 219-Site `COX1` Amino-Acid PSSM Coordinate Anchoring:** Recovers 0-based Folmer nucleotide coordinates without primer metadata (`93.3%` exact 0-bp and `94.5%` within 3-bp concordance with full Smith–Waterman protein alignment across `343` deposited wet-lab mini-barcodes; `100.0%` on canonical `313/418/658 bp` slices), resolving coordinate mismatch when internal fragments of mixed or unknown primer windows are queried against full-length `658 bp` references.
 2. **Pre-Phylogenetic Artefact Gate:** Combines Invertebrate Mitochondrial Code (`Table 5`) open-reading-frame screening, `VSEARCH UCHIME-ref` chimera filtering, and an unsupervised 219-site `COX1` PSSM + transmembrane `GC1/GC2` score calibrated on mitochondrial calibration haplotypes (`96.2%` quantile) to screen cryptic in-frame nuclear pseudogenes (NUMTs) upstream of multi-sample read-abundance filters (`metaMATE` / `MRCT`).
 3. **Beta-Posterior Target-FDR Calibration & Heuristic Saerens–EM Label-Shift Weighting:** Targets a user-specified False Discovery Rate (`alpha`, default `5%`, `1 - delta = 0.85`) top-down across `Family -> Genus -> Species` using singleton-safe sister-taxon codon margins fused with CPU congeneric 8-mer profiles, with optional unlabeled Saerens–EM weighting under biogeographic novelty shift.
 4. **Tree-Independent at Runtime, Tree-Ready Downstream (`--export-dark-taxa-dir`):** Exports authenticated dark-taxa haplotypes (abstained conservatively at Species or Genus) into family-partitioned FASTA files ready for downstream phylogenetic placement onto curated multi-gene Coleoptera mitogenome backbones (e.g., `EPA-ng` / `IQ-TREE`).
@@ -84,7 +84,8 @@ Run from the repository root after `uv sync --extra experiments --extra ml`, in 
 | Protocols A-C, ablation, 10,000-replicate cluster bootstrap | `uv run python experiments/run_v4_protocols_abc.py` | `outputs/tables/V3_*` |
 | Protocol D (wet-lab amplicons, PCR NUMTs) | `uv run python experiments/run_v4_protocol_d.py` | `outputs/tables/V4_*` |
 | Five-seed re-split audit and sensitivity sweep | `uv run python experiments/run_v5_resplit_and_sensitivity.py && uv run python experiments/run_v6_audit_summaries.py` | `outputs/tables/V5_*`, `V6_*` |
-| Window-matched BarcodeBERT control (Table S6) | `uv run python experiments/run_v7_window_matched_control.py` | `outputs/tables/V7_*` |
+| Window-matched BarcodeBERT control (Table S7) | `uv run python experiments/run_v7_window_matched_control.py` | `outputs/tables/V7_*` |
+| NUMT window-construction audit (Table S3) | `uv run python experiments/run_v8_numt_window_audit.py` | `outputs/tables/V8_*` |
 | Figures 1-7 | `uv run python experiments/make_figures.py` | `outputs/figures/` |
 
 ## Licences and Data Provenance
