@@ -49,7 +49,7 @@ def _save(fig: plt.Figure, out_dir: Path, stem: str) -> None:
 
 
 def make_fig1(df_bench: pd.DataFrame, res_a: pd.DataFrame, out_dir: Path) -> None:
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.8, 4.6))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.8, 5.1))
     bio_df = df_bench[df_bench["biogeographic_realm"].str.startswith(("holarctic_", "tropical_"), na=False)]
     top_fams = bio_df["family"].value_counts().head(10).index.tolist()[::-1]
     hol = [int(((bio_df["family"] == f) & (bio_df["biogeographic_realm"] == "holarctic_temperate")).sum()) for f in top_fams]
@@ -86,10 +86,11 @@ def make_fig1(df_bench: pd.DataFrame, res_a: pd.DataFrame, out_dir: Path) -> Non
                  marker="D", markerfacecolor="white", markeredgewidth=1.6, markersize=7.0)
     ax2.set_xticks(x)
     ax2.set_xticklabels([AMP_LABELS[a] for a in amps])
-    ax2.set_ylim(-4, 104)
+    ax2.set_ylim(-4, 152)
+    ax2.set_yticks([0, 20, 40, 60, 80, 100])
     ax2.set_ylabel("Closed-Set Species Recall (%)")
     ax2.set_title("B. Reference-Window Dependence & Blind Recovery")
-    ax2.legend(loc="center left", bbox_to_anchor=(0.02, 0.43), fontsize=7.7)
+    ax2.legend(loc="upper left", bbox_to_anchor=(0.01, 1.00), fontsize=7.4)
     ax2.grid(axis="y", alpha=0.25)
     fig.tight_layout()
     _save(fig, out_dir, "Fig1_Biogeography_and_PhaseCollapse")
@@ -118,7 +119,7 @@ def make_fig2(res_a: pd.DataFrame, diag_json: dict, out_dir: Path) -> None:
     ax0.set_ylabel("Empirical False Discovery Rate (%)")
     ax0.set_ylim(-1, 62)
     ax0.set_title("A. Leray-313 Risk-Coverage (Species)")
-    ax0.legend(loc="upper left", fontsize=7.1)
+    ax0.legend(loc="lower right", bbox_to_anchor=(0.99, 0.12), fontsize=6.9)
     ax0.grid(alpha=0.25)
 
     for key, lbl, col, ls in [
@@ -236,7 +237,7 @@ def make_fig3(boot_df: pd.DataFrame, ab_df: pd.DataFrame, out_dir: Path) -> None
     ax2.set_ylim(max(0.0, min(sp_h + gn_h) - 8), min(100.0, max(sp_h + gn_h) + 8))
     ax2.set_ylabel("Harmonic H-Score (%) on Leray-313")
     ax2.set_title("B. Component Ablation (A1-A6): Codon vs. Neural Features")
-    ax2.legend(loc="center right", fontsize=7.5)
+    ax2.legend(loc="center left", bbox_to_anchor=(0.01, 0.45), fontsize=7.2)
     ax2.grid(axis="y", alpha=0.25)
     fig.tight_layout()
     _save(fig, out_dir, "Fig3_Bootstrap10k_and_Ablation")
