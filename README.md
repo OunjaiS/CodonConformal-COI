@@ -1,5 +1,10 @@
 # CodonConformal-COI
 
+[![CI](https://github.com/OunjaiS/CodonConformal-COI/actions/workflows/ci.yml/badge.svg)](https://github.com/OunjaiS/CodonConformal-COI/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/OunjaiS/CodonConformal-COI)](https://github.com/OunjaiS/CodonConformal-COI/releases/tag/v1.0.0)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Python 3.11–3.13](https://img.shields.io/badge/Python-3.11--3.13-3776AB.svg)](pyproject.toml)
+
 **Codon-Aware Coordinate Anchoring, Risk-Calibrated Assignment, and Biophysical NUMT Screening for Short-Amplicon Coleoptera COI Metabarcoding**
 
 **Author:** Sarawut Ounjai, PhD ([ORCID: 0000-0002-9961-8825](https://orcid.org/0000-0002-9961-8825) • `ounjai.sa@gmail.com`)  
