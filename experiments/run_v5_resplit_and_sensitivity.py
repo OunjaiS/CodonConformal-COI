@@ -285,7 +285,7 @@ def main() -> None:
         "sha256_wetlab_protocolD_parquet_full": sha256_file(pq_wetlab),
         "protocol_B_v4_final_splits": {
             "total_benchmark_haplotypes": 11172,
-            "excluded_lacking_country_or_coordinates": 3146,
+            "excluded_no_country_or_unlisted_country": 3146,
             "included_biogeography_annotated_total": 8026,
             "ref_holarctic": 4043,
             "calib_holarctic_total": 1260,

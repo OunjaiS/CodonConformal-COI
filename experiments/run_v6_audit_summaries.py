@@ -280,7 +280,7 @@ def main() -> None:
         "sha256_wetlab_protocolD_parquet_full": sha256_file(pq_wetlab),
         "protocol_B_v4_final_splits": {
             "total_benchmark_haplotypes": int(len(df)),
-            "excluded_lacking_country_or_coordinates": n_excl_b,
+            "excluded_no_country_or_unlisted_country": n_excl_b,
             "included_biogeography_annotated_total": int(len(ref_b) + len(cal_b) + len(tst_b)),
             "ref_holarctic": int(len(ref_b)),
             "calib_holarctic_total": int(len(cal_b)),
