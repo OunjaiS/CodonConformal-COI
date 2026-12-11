@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "If you use this software or data, please cite it as below."
 title: "Short-amplicon beetle metabarcoding: codon-aware anchoring, risk-calibrated assignment and nuclear pseudogene screening"
 version: 1.0.0
+doi: "10.5281/zenodo.25079078"
 date-released: 2026-12-11
 license: MIT
 repository-code: "https://github.com/OunjaiS/CodonConformal-COI"

@@ -2,6 +2,7 @@
 
 [![CI](https://github.com/OunjaiS/CodonConformal-COI/actions/workflows/ci.yml/badge.svg)](https://github.com/OunjaiS/CodonConformal-COI/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/OunjaiS/CodonConformal-COI)](https://github.com/OunjaiS/CodonConformal-COI/releases/tag/v1.0.0)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25079078-blue.svg)](https://doi.org/10.5281/zenodo.25079078)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.11–3.13](https://img.shields.io/badge/Python-3.11--3.13-3776AB.svg)](pyproject.toml)
 
@@ -96,4 +97,4 @@ Run from the repository root after `uv sync --extra experiments --extra ml`, in 
 
 ## Citation
 
-See `CITATION.cff`.
+See `CITATION.cff` (Zenodo archive: https://doi.org/10.5281/zenodo.25079078).
