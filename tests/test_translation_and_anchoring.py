@@ -56,3 +56,15 @@ def test_unanchorable_read_is_reported(profile):
 def test_batch_shapes(clean_haplotype, profile):
     nt, aa, infos = anchor_batch([clean_haplotype[345:], clean_haplotype[240:]], profile.log_pssm)
     assert nt.shape == (2, 658) and aa.shape == (2, 219) and len(infos) == 2
+
+
+LCO1490 = "GGTCAACAAATCATAAAGATATTGG"
+
+
+@pytest.mark.parametrize("length", [313, 418, 658])
+@pytest.mark.parametrize("overhang", ["G", "GG", "TGG", "ATATTGG", LCO1490, "ACGTACGTACGTACGTACGT" + LCO1490])
+def test_five_prime_overhang_gives_negative_offset(clean_haplotype, profile, length, overhang):
+    info = anchor_sequence(overhang + clean_haplotype[:length], profile.log_pssm)
+    assert info["inferred_nt_offset"] == -len(overhang)
+    assert info["anchored_nt"][:length] == clean_haplotype[:length]
+    assert info["stops"] == 0 and not info["has_gap"]

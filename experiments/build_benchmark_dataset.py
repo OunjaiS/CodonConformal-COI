@@ -20,8 +20,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 import pandas as pd  # noqa: E402
+from experiments.lib.data import ncbi_eutils  # noqa: E402
 from experiments.lib.data.build_benchmark_splits import build_splits_and_table1  # noqa: E402
-from experiments.lib.data.fetch_ncbi_coleoptera import harvest_uid_batches, load_ncbi_wrapper  # noqa: E402
+from experiments.lib.data.fetch_ncbi_coleoptera import harvest_uid_batches  # noqa: E402
 from experiments.lib.data.mine_refseq_numts import mine_numts_from_assemblies  # noqa: E402
 
 
@@ -34,7 +35,6 @@ COI_BASE = (
 
 def run_stage1_coi_harvest(cfg: dict, interim_dir: Path) -> Path:
     merged_pq = interim_dir / "all_harvested_coleoptera_coi.parquet"
-    ncbi = load_ncbi_wrapper()
     seen_uids: set[str] = set()
     tier_dfs: list[pd.DataFrame] = []
 
@@ -44,12 +44,12 @@ def run_stage1_coi_harvest(cfg: dict, interim_dir: Path) -> Path:
         df_t1 = pd.read_parquet(t1_pq)
         print(f"[Stage 1A] Loaded cached Tier 1 mitogenomes: {len(df_t1):,} records.", flush=True)
     else:
-        uids_refseq, _ = ncbi.esearch(
+        uids_refseq, _ = ncbi_eutils.esearch(
             "nuccore",
             "Coleoptera[Organism] AND mitochondrion[Filter] AND refseq[Filter] AND 12000:25000[SLEN]",
             retmax=1000,
         )
-        uids_gb_mt, _ = ncbi.esearch(
+        uids_gb_mt, _ = ncbi_eutils.esearch(
             "nuccore",
             "Coleoptera[Organism] AND mitochondrion[Filter] NOT refseq[Filter] AND 12000:25000[SLEN]",
             retmax=900,
@@ -57,7 +57,7 @@ def run_stage1_coi_harvest(cfg: dict, interim_dir: Path) -> Path:
         mt_uids = list(dict.fromkeys(uids_refseq + uids_gb_mt))
         seen_uids.update(mt_uids)
         print(f"[Stage 1A] Harvesting {len(mt_uids):,} complete Coleoptera mitogenomes...", flush=True)
-        df_t1 = harvest_uid_batches(ncbi, mt_uids, source_tier="tier1_mitogenome", batch_size=40, checkpoint_parquet=t1_pq)
+        df_t1 = harvest_uid_batches(mt_uids, source_tier="tier1_mitogenome", batch_size=40, checkpoint_parquet=t1_pq)
     tier_dfs.append(df_t1)
 
     # 1B. Complete Tropical Megadiverse Coleoptera COI across all 24 Tropical countries
@@ -73,14 +73,14 @@ def run_stage1_coi_harvest(cfg: dict, interim_dir: Path) -> Path:
         trop_uids: list[str] = []
         for country in trop_countries:
             q = f'Coleoptera[Organism] AND {COI_BASE} AND "{country}"[All Fields]'
-            ids, total = ncbi.esearch("nuccore", q, retmax=1200)
+            ids, total = ncbi_eutils.esearch("nuccore", q, retmax=1200)
             new_ids = [u for u in ids if u not in seen_uids]
             seen_uids.update(new_ids)
             trop_uids.extend(new_ids)
             print(f"  [Tropical Search] {country}: {total:,} matched, +{len(new_ids):,} queued", flush=True)
         print(f"[Stage 1B] Harvesting {len(trop_uids):,} Tropical Coleoptera COI records...", flush=True)
         df_t2a = harvest_uid_batches(
-            ncbi, trop_uids, source_tier="tier2a_tropical_coi", batch_size=120, checkpoint_parquet=t2a_pq
+            trop_uids, source_tier="tier2a_tropical_coi", batch_size=120, checkpoint_parquet=t2a_pq
         )
     tier_dfs.append(df_t2a)
 
@@ -96,7 +96,7 @@ def run_stage1_coi_harvest(cfg: dict, interim_dir: Path) -> Path:
             fam_added = 0
             for era in eras:
                 q = f"{fam}[Organism] AND {COI_BASE} AND {era}"
-                ids, _ = ncbi.esearch("nuccore", q, retmax=300)
+                ids, _ = ncbi_eutils.esearch("nuccore", q, retmax=300)
                 new_ids = [u for u in ids if u not in seen_uids]
                 seen_uids.update(new_ids)
                 fam_uids.extend(new_ids)
@@ -104,7 +104,7 @@ def run_stage1_coi_harvest(cfg: dict, interim_dir: Path) -> Path:
             print(f"  [Family Search] {fam}: +{fam_added:,} multi-era UIDs queued", flush=True)
         print(f"[Stage 1C] Harvesting {len(fam_uids):,} stratified 12-family COI records...", flush=True)
         df_t2b = harvest_uid_batches(
-            ncbi, fam_uids, source_tier="tier2b_family_coi", batch_size=180, checkpoint_parquet=t2b_pq
+            fam_uids, source_tier="tier2b_family_coi", batch_size=180, checkpoint_parquet=t2b_pq
         )
     tier_dfs.append(df_t2b)
 

@@ -53,13 +53,13 @@
     },
     "wetlab_protocol_D": {
       "path": "data/processed/coleoptera_wetlab_external_validation_v4.parquet",
-      "n_rows": 369,
-      "sha256": "59b650be85d8431e0533b8ece001347a3e03a30647788d642345e6cc1460616b"
+      "n_rows": 353,
+      "sha256": "44066fdc724cbfb1709ccbad29ca78ad4150b38104f0f479f4f94c86162f7b2d"
     }
   },
   "sha256_benchmark_parquet_full": "b6b02c087957966212b2447736d50548b9c1625cc7639bc0e22ace7c97983117",
   "sha256_52genomes_numts_parquet_full": "6ac99fddecc1c0f15caa8ae629725bd9fb56c491c1f256f142bf608bb4929138",
-  "sha256_wetlab_protocolD_parquet_full": "59b650be85d8431e0533b8ece001347a3e03a30647788d642345e6cc1460616b",
+  "sha256_wetlab_protocolD_parquet_full": "44066fdc724cbfb1709ccbad29ca78ad4150b38104f0f479f4f94c86162f7b2d",
   "protocol_B_v4_final_splits": {
     "total_benchmark_haplotypes": 11172,
     "excluded_no_country_or_unlisted_country": 3146,
@@ -77,39 +77,6 @@
     "test_tropical_shift": 2723
   },
   "five_seed_resplit_summary": {
-    "seeds": [
-      101,
-      102,
-      103,
-      104,
-      105
-    ],
-    "n_ref_min": 3701,
-    "n_ref_max": 4165,
-    "n_calib_min": 3152,
-    "n_calib_max": 3530,
-    "n_test_min": 3477,
-    "n_test_max": 4198,
-    "leray313_genus_h_ours_mean": 0.8156,
-    "leray313_genus_h_ours_sd": 0.027,
-    "leray313_genus_fdr_ours_mean": 0.0534,
-    "leray313_genus_fdr_ours_min": 0.0294,
-    "leray313_genus_fdr_ours_max": 0.0872,
-    "leray313_genus_h_vsearch_crc_mean": 0.7064,
-    "leray313_genus_h_vsearch_crc_sd": 0.0427,
-    "leray313_genus_fdr_vsearch_crc_mean": 0.0539,
-    "leray313_species_h_ours_mean": 0.7584,
-    "leray313_species_h_ours_sd": 0.0491,
-    "leray313_species_fdr_ours_mean": 0.0522,
-    "leray313_species_fdr_ours_min": 0.0409,
-    "leray313_species_fdr_ours_max": 0.0656,
-    "leray313_species_h_vsearch_crc_mean": 0.5558,
-    "leray313_species_h_vsearch_crc_sd": 0.3373,
-    "leray313_species_fdr_vsearch_crc_min": 0.0,
-    "leray313_species_fdr_vsearch_crc_max": 0.0824,
-    "leray313_species_vsearch_crc_nonzero_seeds": 4
-  },
-  "untouched_5seed_summary": {
     "seeds": [
       101,
       102,

@@ -47,7 +47,7 @@
       "recall_chimera_ours": 1.0,
       "true_unseen_beetle_retention_orf_plus_uchime": 0.9987,
       "true_unseen_beetle_retention_ours": 0.9584,
-      "throughput_seq_per_s": 80.3
+      "throughput_seq_per_s": 76.4
     },
     "bf3_br2_418": {
       "n_true_unseen_beetles": 2330,
@@ -82,7 +82,7 @@
       "recall_chimera_ours": 1.0,
       "true_unseen_beetle_retention_orf_plus_uchime": 0.997,
       "true_unseen_beetle_retention_ours": 0.9373,
-      "throughput_seq_per_s": 88.6
+      "throughput_seq_per_s": 91.2
     },
     "leray_313": {
       "n_true_unseen_beetles": 2330,
@@ -117,7 +117,7 @@
       "recall_chimera_ours": 1.0,
       "true_unseen_beetle_retention_orf_plus_uchime": 0.988,
       "true_unseen_beetle_retention_ours": 0.9356,
-      "throughput_seq_per_s": 103.2
+      "throughput_seq_per_s": 98.9
     }
   }
 }

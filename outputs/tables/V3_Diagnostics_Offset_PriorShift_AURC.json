@@ -4,19 +4,19 @@
       "true_offset": 0,
       "exact_0bp_offset_accuracy": 1.0,
       "within_3bp_offset_accuracy": 1.0,
-      "anchor_throughput_seq_per_s": 137.4
+      "anchor_throughput_seq_per_s": 120.3
     },
     "bf3_br2_418": {
       "true_offset": 240,
       "exact_0bp_offset_accuracy": 1.0,
       "within_3bp_offset_accuracy": 1.0,
-      "anchor_throughput_seq_per_s": 140.4
+      "anchor_throughput_seq_per_s": 124.6
     },
     "leray_313": {
       "true_offset": 345,
       "exact_0bp_offset_accuracy": 1.0,
       "within_3bp_offset_accuracy": 1.0,
-      "anchor_throughput_seq_per_s": 146.2
+      "anchor_throughput_seq_per_s": 128.8
     }
   },
   "prior_shift": {

@@ -9,7 +9,7 @@ Addresses statistical rigor & reviewer audit items D2, D4, R6, R11, R17, R22:
      Evaluates sensitivity on `Leray-313` across `conf_level` (`1 - delta in {0.80, 0.85, 0.90, 0.95}`),
      `tau_NUMT` calibration quantile (`{0.950, 0.962, 0.975}`), and EM prior-shift clip (`{2.5, 3.5, 5.0}`)
      (saves `V5_Hyperparameter_Sensitivity.csv`).
-  3. Cluster-Bootstrap 95% CIs for Protocol D (`N = 343` wet-lab amplicons + Wilson 95% CIs for `N = 26` PCR NUMTs)
+  3. Cluster-Bootstrap 95% CIs for Protocol D (`N = 327` wet-lab amplicons + Wilson 95% CIs for `N = 26` PCR NUMTs)
      and Ablation A1-A6 (`D4(1)`), plus `V5_Dataset_Manifest.json` (`R11`) including full 64-char SHA-256 checksums (`R18`).
 """
 
@@ -293,7 +293,7 @@ def main() -> None:
             "calib_holarctic_unseen_families_held_out": 4,
             "test_tropical_shift": 2723,
         },
-        "untouched_5seed_summary": {
+        "five_seed_resplit_summary": {
             "seeds": [101, 102, 103, 104, 105],
             "leray313_genus_h_ours_mean": round(float(seed_df[(seed_df["method"] == "CodonConformal_COI_5pct_target") & (seed_df["rank"] == "genus")]["harmonic_h_score"].mean()), 4),
             "leray313_genus_h_ours_sd": round(float(seed_df[(seed_df["method"] == "CodonConformal_COI_5pct_target") & (seed_df["rank"] == "genus")]["harmonic_h_score"].std(ddof=1)), 4),
@@ -304,7 +304,7 @@ def main() -> None:
         },
     }
     (tdir / "V5_Dataset_Manifest.json").write_text(json.dumps(v5_manifest, indent=2), encoding="utf-8")
-    print("  [V5 Manifest Summary]", json.dumps(v5_manifest["untouched_5seed_summary"], indent=2), flush=True)
+    print("  [V5 Manifest Summary]", json.dumps(v5_manifest["five_seed_resplit_summary"], indent=2), flush=True)
     print("\n=== V5 DEFINITIVE AUDIT & SENSITIVITY RUNS COMPLETE! ===", flush=True)
 
 

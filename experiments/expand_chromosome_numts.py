@@ -22,13 +22,13 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from experiments.lib.data import ncbi_eutils  # noqa: E402
 from experiments.lib.data.amplicon_slicer import translate_table5_safe  # noqa: E402
-from experiments.lib.data.mine_refseq_numts import _filter_nuclear_scaffolds, _load_ncbi_skill_module  # noqa: E402
+from experiments.lib.data.mine_refseq_numts import _filter_nuclear_scaffolds  # noqa: E402
 
 
 def discover_diverse_chromosome_assemblies(existing_species: set[str], target_new: int = 25) -> list[dict[str, str]]:
-    ncbi_mod = _load_ncbi_skill_module()
-    uids, total = ncbi_mod.esearch(
+    uids, total = ncbi_eutils.esearch(
         "assembly",
         'Coleoptera[Organism] AND "chromosome"[Assembly Level] AND latest_genbank[Filter]',
         retmax=320,
@@ -40,7 +40,7 @@ def discover_diverse_chromosome_assemblies(existing_species: set[str], target_ne
 
     for i in range(0, len(uids), 45):
         batch = uids[i : i + 45]
-        txt = ncbi_mod._eutils_get("esummary.fcgi", {"db": "assembly", "id": ",".join(batch), "retmode": "json"})
+        txt = ncbi_eutils.eutils_get("esummary.fcgi", {"db": "assembly", "id": ",".join(batch), "retmode": "json"})
         if not txt:
             continue
         res = json.loads(txt).get("result", {})

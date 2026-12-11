@@ -9,7 +9,7 @@ Resolves Round-2 audit items N1, N2, N3(5), N4, N6, N10, R11:
   3. Aligns `Table S7` (`V5_Hyperparameter_Sensitivity.csv`) 100% with `Table 5`'s unified artefact gate
      (`Table-5 ORF + VSEARCH UCHIME-ref + COX1 PSSM/GC1-2`) across `q in {0.950, 0.962, 0.975, 0.990}` AND adds
      the EM prior-shift clip sweep `clip_max in {2.5, 3.5, 5.0}` on Protocol B `Leray-313`.
-  4. Computes and persists `wetlab_short_coi_retention_orf_plus_uchime` (`339/343 = 0.9883`) directly in
+  4. Computes and persists `wetlab_short_coi_retention_orf_plus_uchime` directly in
      `V4_ProtocolD_WetLab_Summary.json` so prose, Table 6, and Fig 7B read it dynamically from JSON.
   5. Records exact `data/processed/*.parquet` filenames and SHA-256 checksums in `V5_Dataset_Manifest.json`.
 """
@@ -317,8 +317,6 @@ def main() -> None:
             "leray313_species_vsearch_crc_nonzero_seeds": int((vs_sp["harmonic_h_score"] > 0).sum()),
         },
     }
-    # Keep alias for backward compatibility
-    v6_manifest["untouched_5seed_summary"] = v6_manifest["five_seed_resplit_summary"]
     (tdir / "V5_Dataset_Manifest.json").write_text(json.dumps(v6_manifest, indent=2), encoding="utf-8")
     print("  [Programmatic Protocol B Splits]", json.dumps(v6_manifest["protocol_B_v4_final_splits"], indent=2), flush=True)
     print("  [5-Seed Re-Split Summary]", json.dumps(v6_manifest["five_seed_resplit_summary"], indent=2), flush=True)

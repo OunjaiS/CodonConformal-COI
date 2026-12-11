@@ -105,9 +105,11 @@ def pssm_blind_anchor_single(raw_seq: str, pssm_logp: np.ndarray, min_codons: in
                 if best is None or score > best[0]:
                     best = (score, mean_ll, s_cand, frame, prot, ts, 0, span, n_stops)
 
-            # Also check upstream overhangs (`ts = 0, qs > 0`) if query is longer than Folmer 5' start
-            if L_aa > 219:
-                for qs in range(1, L_aa - min_codons + 1):
+            # Also check upstream overhangs (`ts = 0, qs > 0`): any length for queries longer than the Folmer
+            # region, up to 15 codons (45 bp, e.g. a residual primer) for shorter ones
+            max_qs = L_aa - min_codons if L_aa > 219 else min(L_aa - min_codons, 15)
+            if max_qs > 0:
+                for qs in range(1, max_qs + 1):
                     span = min(219, L_aa - qs)
                     if span < min_codons:
                         break

@@ -1,6 +1,6 @@
 """Streaming, low-disk (< 800 MB peak) Nuclear NUMT miner across all NCBI RefSeq Coleoptera Assemblies.
 
-Uses the official `ncbi-sequence-fetch` wrapper (`ncbi_fetch.py`) for NCBI Assembly discovery and streams
+Uses `ncbi_eutils` for NCBI Assembly discovery and streams
 one RefSeq Coleoptera genome assembly (`.fna.gz`) at a time:
   1. Excludes mitochondrial/plastid records AND requires large nuclear chromosomes/scaffolds (>= 100 kb)
      so unplaced free mitochondrial contigs (~15-25 kb) can NEVER contaminate the nuclear set.
@@ -14,7 +14,6 @@ from __future__ import annotations
 
 import argparse
 import gzip
-import importlib.util
 import json
 from pathlib import Path
 import shutil
@@ -24,35 +23,20 @@ import tempfile
 from typing import Any
 import urllib.request
 
-import dotenv
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from experiments.lib.data import ncbi_eutils  # noqa: E402
 from experiments.lib.data.amplicon_slicer import translate_table5_safe  # noqa: E402
-
-NCBI_SKILL_SCRIPT = Path(
-    "/Users/sarawut/.gemini/config/plugins/structural-biology/skills/ncbi_sequence_fetch/scripts/ncbi_fetch.py"
-)
-
-
-def _load_ncbi_skill_module():
-    dotenv.load_dotenv(Path.home() / ".env")
-    dotenv.load_dotenv()
-    spec = importlib.util.spec_from_file_location("ncbi_fetch_skill", NCBI_SKILL_SCRIPT)
-    mod = importlib.util.module_from_spec(spec)
-    assert spec and spec.loader
-    spec.loader.exec_module(mod)
-    return mod
 
 
 def list_refseq_coleoptera_assemblies(max_assemblies: int = 50) -> list[dict[str, str]]:
-    """Queries NCBI `assembly` via the official `ncbi_fetch` skill wrapper for RefSeq Coleoptera genomes."""
-    ncbi_mod = _load_ncbi_skill_module()
-    uids, _ = ncbi_mod.esearch("assembly", "Coleoptera[Organism] AND latest_refseq[Filter]", retmax=max_assemblies)
+    """Queries NCBI `assembly` for RefSeq Coleoptera genomes."""
+    uids, _ = ncbi_eutils.esearch("assembly", "Coleoptera[Organism] AND latest_refseq[Filter]", retmax=max_assemblies)
     if not uids:
         return []
 
-    sum_text = ncbi_mod._eutils_get(
+    sum_text = ncbi_eutils.eutils_get(
         "esummary.fcgi",
         {"db": "assembly", "id": ",".join(uids), "retmode": "json"},
     )

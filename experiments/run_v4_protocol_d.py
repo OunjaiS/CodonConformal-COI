@@ -38,7 +38,8 @@ from experiments.lib.models.vsearch_baselines import run_vsearch_lca, run_vsearc
 
 
 def _sw_oracle_offset(raw_seq: str) -> int:
-    clean = "".join(c for c in raw_seq.upper() if c in "ACGT")
+    # Keep ambiguity codes: dropping them would shift the reading frame
+    clean = "".join(c for c in raw_seq.upper() if c in "ACGTRYSWKMBDHVN")
     best = None
     for s_cand in (clean, str(Seq(clean).reverse_complement())):
         for frame in (0, 1, 2):
@@ -298,7 +299,7 @@ def main() -> None:
         "wetlab_pcr_cryptic_numt_recall_orf_plus_uchime": round(float(wln_std[wl_is_cryp].mean()), 4),
         "wetlab_pcr_cryptic_numt_recall_ours": round(float(wln_flag[wl_is_cryp].mean()), 4),
         "wetlab_pcr_cryptic_numt_auroc_ours": round(wl_cryp_auc, 4),
-        "wetlab_short_coi_retention_ours": round(float((~wlb_flag).mean()), 4),
+        "wetlab_short_coi_retention_ours": round(float((~wlb_flag).mean()), 6),
     }
     print("  [Wet-Lab Summary]", json.dumps(wetlab_summary, indent=2), flush=True)
     pd.DataFrame(wetlab_tax_rows).to_csv(tdir / "V4_ProtocolD_WetLab_Taxonomic_Validation.csv", index=False)

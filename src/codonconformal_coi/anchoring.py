@@ -22,6 +22,8 @@ IUPAC_NT = "ACGTRYSWKMBDHVN"
 STOP_PENALTY = 1.25
 SPAN_TIE_BREAKER = 0.0015
 MIN_CODONS = 60
+#: Codons of 5' overhang (e.g. residual primer) searched in reads no longer than the Folmer region.
+MAX_OVERHANG_CODONS = 15
 #: Mean PSSM negative log-likelihood above which a stop-free hit is re-checked for frameshifts.
 FRAMESHIFT_CHECK_NLL = 0.95
 
@@ -95,20 +97,20 @@ def anchor_sequence(raw_seq: str, log_pssm: np.ndarray, min_codons: int = MIN_CO
                     best = (score, mean_ll, s_cand, frame, prot, ts, 0, span, n_stops)
 
             # Read overhangs the 5' end of the template (ts = 0, qs > 0).
-            if n_aa > FOLMER_LENGTH_AA:
-                for qs in range(1, n_aa - min_codons + 1):
-                    span = min(FOLMER_LENGTH_AA, n_aa - qs)
-                    if span < min_codons:
-                        break
-                    sub_p = p_idx[qs : qs + span]
-                    sub_v = valid_mask[qs : qs + span]
-                    if int(sub_v.sum()) < min_codons - 5:
-                        continue
-                    mean_ll = float(log_pssm[np.arange(0, span), sub_p][sub_v].mean())
-                    n_stops = int((sub_p[:-1] == star_idx).sum()) if span > 1 else 0
-                    score = mean_ll - STOP_PENALTY * n_stops + SPAN_TIE_BREAKER * span
-                    if best is None or score > best[0]:
-                        best = (score, mean_ll, s_cand, frame, prot, 0, qs, span, n_stops)
+            max_qs = n_aa - min_codons
+            if n_aa <= FOLMER_LENGTH_AA:
+                max_qs = min(max_qs, MAX_OVERHANG_CODONS)
+            for qs in range(1, max_qs + 1):
+                span = min(FOLMER_LENGTH_AA, n_aa - qs)
+                sub_p = p_idx[qs : qs + span]
+                sub_v = valid_mask[qs : qs + span]
+                if int(sub_v.sum()) < min_codons - 5:
+                    continue
+                mean_ll = float(log_pssm[np.arange(0, span), sub_p][sub_v].mean())
+                n_stops = int((sub_p[:-1] == star_idx).sum()) if span > 1 else 0
+                score = mean_ll - STOP_PENALTY * n_stops + SPAN_TIE_BREAKER * span
+                if best is None or score > best[0]:
+                    best = (score, mean_ll, s_cand, frame, prot, 0, qs, span, n_stops)
 
     if best is None:
         return {

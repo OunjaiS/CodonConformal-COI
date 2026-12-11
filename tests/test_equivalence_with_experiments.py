@@ -45,6 +45,13 @@ def test_reference_profile(reference):
     np.testing.assert_array_equal(new.gc2, old[2])
 
 
+def test_overhanging_reads_anchor_identically(reference):
+    prof = fit_reference_profile(reference)
+    reads = ["GGTCAACAAATCATAAAGATATTGG"[-k:] + s[:length] for s in reference["folmer_658"][:5] for k in (2, 25) for length in (313, 658)]
+    _, _, infos = anchor_batch(reads, prof.log_pssm)
+    assert infos == old_v3.pssm_blind_anchor_batch(reads, prof.log_pssm)[4]
+
+
 def test_full_pipeline_matches(reference, stages):
     cal, test, ref_nt, ref_aa = stages
     prof = fit_reference_profile(reference)

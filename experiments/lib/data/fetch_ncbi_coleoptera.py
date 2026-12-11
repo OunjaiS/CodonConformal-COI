@@ -1,12 +1,11 @@
 """Disk-safe NCBI E-utilities harvester for Coleoptera Mitogenomes & Curated COI Barcodes.
 
-Routes all NCBI queries through the official `ncbi-sequence-fetch` skill wrapper (`ncbi_fetch.py`),
-which automatically loads `NCBI_API_KEY` from `~/.env` and enforces polite rate limits & retries.
+Routes all NCBI queries through `ncbi_eutils`, which reads `NCBI_API_KEY` from the environment
+and enforces polite rate limits & retries.
 """
 
 from __future__ import annotations
 
-import importlib.util
 import io
 from pathlib import Path
 import re
@@ -14,15 +13,11 @@ import sys
 from typing import Any
 import xml.etree.ElementTree as ET
 
-import dotenv
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from experiments.lib.data import ncbi_eutils  # noqa: E402
 from experiments.lib.data.amplicon_slicer import anchor_and_slice_folmer  # noqa: E402
-
-NCBI_SKILL_SCRIPT = Path(
-    "/Users/sarawut/.gemini/config/plugins/structural-biology/skills/ncbi_sequence_fetch/scripts/ncbi_fetch.py"
-)
 
 COI_GENE_NAMES = {
     "cox1",
@@ -37,16 +32,6 @@ COI_GENE_NAMES = {
 
 CLEAN_BINOMIAL_RE = re.compile(r"^[A-Z][a-z]{1,30} [a-z]{2,35}$")
 EXCLUDED_SPECIES_TOKENS = {"sp", "spp", "cf", "aff", "nr", "complex", "group", "hybrid", "unidentified", "environmental"}
-
-
-def load_ncbi_wrapper():
-    dotenv.load_dotenv(Path.home() / ".env")
-    dotenv.load_dotenv()
-    spec = importlib.util.spec_from_file_location("ncbi_fetch_skill", NCBI_SKILL_SCRIPT)
-    mod = importlib.util.module_from_spec(spec)
-    assert spec and spec.loader
-    spec.loader.exec_module(mod)
-    return mod
 
 
 def normalize_clean_binomial(organism: str) -> tuple[str, str] | None:
@@ -185,18 +170,17 @@ def parse_gbxml_batch(xml_text: str, source_tier: str) -> list[dict[str, Any]]:
 
 
 def harvest_uid_batches(
-    ncbi_mod,
     uids: list[str],
     source_tier: str,
     batch_size: int = 100,
     checkpoint_parquet: Path | None = None,
 ) -> pd.DataFrame:
-    """Fetches GenBank XML in batches via `ncbi_mod.efetch` and returns curated COI rows."""
+    """Fetches GenBank XML in batches via `ncbi_eutils.efetch` and returns curated COI rows."""
     all_rows: list[dict[str, Any]] = []
     n_batches = (len(uids) + batch_size - 1) // batch_size
     for b_idx, start in enumerate(range(0, len(uids), batch_size), start=1):
         batch = uids[start : start + batch_size]
-        xml_text = ncbi_mod.efetch("nuccore", ",".join(batch), retmode="xml", rettype="gb")
+        xml_text = ncbi_eutils.efetch("nuccore", ",".join(batch), retmode="xml", rettype="gb")
         if xml_text:
             all_rows.extend(parse_gbxml_batch(xml_text, source_tier=source_tier))
         if b_idx % 10 == 0 or b_idx == n_batches:

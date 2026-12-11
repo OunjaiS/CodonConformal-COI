@@ -1,4 +1,4 @@
-"""Fetches Protocol D External Wet-Lab Short-Amplicon COI & PCR-Coamplified NUMT Validation Set via `ncbi-sequence-fetch`.
+"""Fetches Protocol D External Wet-Lab Short-Amplicon COI & PCR-Coamplified NUMT Validation Set from NCBI GenBank.
 
 Builds `data/processed/coleoptera_wetlab_external_validation_v4.parquet` containing:
   1. `wetlab_short_amplicon`: Authentic wet-lab short-read / Illumina / mini-barcode Coleoptera COI amplicons
@@ -10,28 +10,42 @@ Builds `data/processed/coleoptera_wetlab_external_validation_v4.parquet` contain
 
 from __future__ import annotations
 
-import importlib.util
 from io import StringIO
 from pathlib import Path
 import re
 import sys
 
 from Bio import SeqIO
+from Bio.Seq import Seq
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from experiments.lib.data import ncbi_eutils  # noqa: E402
 from experiments.lib.data.amplicon_slicer import TRIBOLIUM_FOLMER_219AA, _ALIGNER, translate_table5_safe  # noqa: E402
 
 
-def _load_ncbi_skill():
-    skill_script = Path("/Users/sarawut/.gemini/config/plugins/structural-biology/skills/ncbi_sequence_fetch/scripts/ncbi_fetch.py")
-    spec = importlib.util.spec_from_file_location("ncbi_fetch", skill_script)
-    assert spec is not None and spec.loader is not None
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod
+#: Entrez queries for Protocol D (also listed in the Supporting Information guide, Table S4).
+QUERY_SHORT_SEQUENCING = (
+    'Coleoptera[Organism] AND (COI[Title] OR COX1[Title] OR CO1[Title] OR "cytochrome c oxidase subunit I"[Title] '
+    'OR "cytochrome oxidase subunit 1"[Title]) '
+    'AND (Illumina[All Fields] OR MiSeq[All Fields] OR HiSeq[All Fields] OR NovaSeq[All Fields] '
+    'OR metabarcoding[All Fields] OR amplicon[All Fields] OR minibarcode[All Fields] OR "mini-barcode"[All Fields] OR Leray[All Fields]) '
+    'NOT "sp."[Organism] NOT "gen."[Organism] NOT environmental[All Fields] '
+    'NOT pseudogene[All Fields] NOT numt[All Fields] NOT "nuclear copy"[All Fields] AND 295:435[SLEN]'
+)
+QUERY_SHORT_MINIBARCODE = (
+    'Coleoptera[Organism] AND (COI[Title] OR COX1[Title] OR "cytochrome c oxidase subunit I"[Title]) '
+    'NOT "sp."[Organism] NOT "gen."[Organism] NOT environmental[All Fields] NOT BOLD[Organism] '
+    'NOT pseudogene[All Fields] NOT numt[All Fields] NOT "nuclear copy"[All Fields] AND 300:340[SLEN]'
+)
+QUERY_PCR_PSEUDOGENE = (
+    'Coleoptera[Organism] AND (COI[Title] OR COX1[Title] OR CO1[Title] OR "cytochrome oxidase subunit I"[Title] '
+    'OR "cytochrome c oxidase subunit I"[Title] OR "cytochrome c oxidase subunit 1"[Title]) '
+    'AND (pseudogene[All Fields] OR "nuclear copy"[All Fields] OR numt[All Fields] OR "nuclear mitochondrial"[All Fields]) '
+    'NOT PREDICTED[Title] NOT "subunit II"[Title] NOT COII[Title] AND 260:680[SLEN]'
+)
 
 
 def _check_folmer_coi_homolog(seq: str, min_codons: int = 75) -> tuple[bool, int, bool]:
@@ -40,7 +54,6 @@ def _check_folmer_coi_homolog(seq: str, min_codons: int = 75) -> tuple[bool, int
     if len(clean) < 240:
         return False, 99, True
     best = None
-    from Bio.Seq import Seq
     for s_cand in (clean, str(Seq(clean).reverse_complement())):
         for frame in (0, 1, 2):
             prot, stops = translate_table5_safe(s_cand, frame=frame)
@@ -64,11 +77,16 @@ def _check_folmer_coi_homolog(seq: str, min_codons: int = 75) -> tuple[bool, int
     return True, int(best[1]), bool(best[2])
 
 
-def _extract_gb_records(ncbi_mod, uids: list[str], batch_size: int = 150) -> list:
+def _contained_in(seq: str, haplotypes: str) -> bool:
+    """True if `seq`, on either strand, is an exact substring of a benchmark haplotype (`haplotypes` joined by '|')."""
+    return seq in haplotypes or str(Seq(seq).reverse_complement()) in haplotypes
+
+
+def _extract_gb_records(uids: list[str], batch_size: int = 150) -> list:
     recs = []
     for i in range(0, len(uids), batch_size):
         chunk = uids[i : i + batch_size]
-        gb_txt = ncbi_mod.efetch("nuccore", ",".join(chunk), rettype="gb", retmode="text")
+        gb_txt = ncbi_eutils.efetch("nuccore", ",".join(chunk), rettype="gb", retmode="text")
         if not gb_txt:
             continue
         for rec in SeqIO.parse(StringIO(gb_txt), "genbank"):
@@ -77,31 +95,18 @@ def _extract_gb_records(ncbi_mod, uids: list[str], batch_size: int = 150) -> lis
 
 
 def main() -> None:
-    ncbi = _load_ncbi_skill()
     bench = pd.read_parquet(ROOT / "data/processed/coleoptera_coi_benchmark_v1.parquet")
     existing_acc = set(bench["accession"].str.split(".").str[0])
-    existing_seqs = set(bench["folmer_658"]) | set(bench["bf3_br2_418"]) | set(bench["leray_313"])
+    # Joined full-length haplotypes: short records must not be exact substrings of any Protocol A-C sequence
+    existing_haplotypes = "|".join(bench["folmer_658"])
     known_families = set(bench["family"].unique())
 
     # 1. Fetch real wet-lab Illumina / short-amplicon / mini-barcode Coleoptera COI records (295-435 bp) with strict binomials
-    q_short_ngs = (
-        'Coleoptera[Organism] AND (COI[Title] OR COX1[Title] OR CO1[Title] OR "cytochrome c oxidase subunit I"[Title] '
-        'OR "cytochrome oxidase subunit 1"[Title]) '
-        'AND (Illumina[All Fields] OR MiSeq[All Fields] OR HiSeq[All Fields] OR NovaSeq[All Fields] '
-        'OR metabarcoding[All Fields] OR amplicon[All Fields] OR minibarcode[All Fields] OR "mini-barcode"[All Fields] OR Leray[All Fields]) '
-        'NOT "sp."[Organism] NOT "gen."[Organism] NOT environmental[All Fields] '
-        'NOT pseudogene[All Fields] NOT numt[All Fields] NOT "nuclear copy"[All Fields] AND 295:435[SLEN]'
-    )
-    q_short_mini = (
-        'Coleoptera[Organism] AND (COI[Title] OR COX1[Title] OR "cytochrome c oxidase subunit I"[Title]) '
-        'NOT "sp."[Organism] NOT "gen."[Organism] NOT environmental[All Fields] NOT BOLD[Organism] '
-        'NOT pseudogene[All Fields] NOT numt[All Fields] NOT "nuclear copy"[All Fields] AND 300:340[SLEN]'
-    )
-    uids_ngs, tot_ngs = ncbi.esearch("nuccore", q_short_ngs, retmax=1800)
-    uids_mini, tot_mini = ncbi.esearch("nuccore", q_short_mini, retmax=1200)
+    uids_ngs, tot_ngs = ncbi_eutils.esearch("nuccore", QUERY_SHORT_SEQUENCING, retmax=1800)
+    uids_mini, tot_mini = ncbi_eutils.esearch("nuccore", QUERY_SHORT_MINIBARCODE, retmax=1200)
     uids_short = list(dict.fromkeys(uids_ngs + uids_mini))
     print(f"[Protocol D Fetch] Wet-lab short COI candidates: ngs_tot={tot_ngs}, mini313_tot={tot_mini}, fetching {len(uids_short)} unique UIDs...", flush=True)
-    gb_short = _extract_gb_records(ncbi, uids_short)
+    gb_short = _extract_gb_records(uids_short)
 
     bad_tokens = ("sp.", "spp.", "gen.", "cf.", "aff.", "nr.", "complex", "group", "indet", "unidentified", "environmental", "bold", "bin", "hybrid")
     bad_epithets = {"sp", "spp", "gen", "cf", "aff", "nr", "complex", "group", "indet", "unidentified"}
@@ -113,7 +118,7 @@ def main() -> None:
         if acc_base in existing_acc:
             continue
         seq = str(rec.seq).upper().strip("N")
-        if not (295 <= len(seq) <= 435) or seq in existing_seqs or seq in seen_seq:
+        if not (295 <= len(seq) <= 435) or seq in seen_seq or _contained_in(seq, existing_haplotypes):
             continue
         if sum(1 for c in seq if c not in "ACGT") > 2:
             continue
@@ -162,20 +167,14 @@ def main() -> None:
     print(f"  -> Curated {len(rows)} unique verified wet-lab short-amplicon COI records across {len({r['species'] for r in rows})} species!", flush=True)
 
     # 2. Fetch authentic wet-lab PCR-coamplified Coleoptera COI nuclear pseudogenes / NUMTs
-    q_pcr_numt = (
-        'Coleoptera[Organism] AND (COI[Title] OR COX1[Title] OR CO1[Title] OR "cytochrome oxidase subunit I"[Title] '
-        'OR "cytochrome c oxidase subunit I"[Title] OR "cytochrome c oxidase subunit 1"[Title]) '
-        'AND (pseudogene[All Fields] OR "nuclear copy"[All Fields] OR numt[All Fields] OR "nuclear mitochondrial"[All Fields]) '
-        'NOT PREDICTED[Title] NOT "subunit II"[Title] NOT COII[Title] AND 260:680[SLEN]'
-    )
-    uids_numt, tot_numt = ncbi.esearch("nuccore", q_pcr_numt, retmax=500)
+    uids_numt, tot_numt = ncbi_eutils.esearch("nuccore", QUERY_PCR_PSEUDOGENE, retmax=500)
     print(f"[Protocol D Fetch] Wet-lab PCR-coamplified COI pseudogene candidates: total={tot_numt}, fetching {len(uids_numt)}...", flush=True)
-    gb_numt = _extract_gb_records(ncbi, uids_numt)
+    gb_numt = _extract_gb_records(uids_numt)
 
     n_pcr_cryp, n_pcr_obv = 0, 0
     for rec in gb_numt:
         seq = str(rec.seq).upper().strip("N")
-        if not (260 <= len(seq) <= 680) or seq in seen_seq or seq in existing_seqs:
+        if not (260 <= len(seq) <= 680) or seq in seen_seq or _contained_in(seq, existing_haplotypes):
             continue
         if seq.count("N") / len(seq) > 0.02:
             continue

@@ -1,8 +1,8 @@
-# Single source of truth for Coleoptera Open-Set COI & Cryptic NUMT Benchmark
+# Coleoptera Open-Set COI & Cryptic NUMT Benchmark
+# Read by the code: project.seed, taxonomy.major_families and biogeography (country lists).
+# The other sections document values that are set in the scripts named beside them.
 project:
   name: "coleoptera_coi_openset"
-  target_journal: "Molecular Ecology Resources"
-  backup_journal: "Methods in Ecology and Evolution"
   seed: 2026
   disk_budget_gb: 2.0
 
@@ -90,29 +90,34 @@ biogeography:
       - "South Africa"
 
 quality_filters:
-  min_folmer_coverage_bp: 640
-  max_ambiguous_n_fraction: 0.01
+  # Set in experiments/lib/data/amplicon_slicer.py and fetch_ncbi_coleoptera.py
+  min_folmer_coverage_bp: 650   # at most 6 bp 5' and 2 bp 3' terminal padding
+  max_internal_ambiguous_bp: 2
   require_intact_orf_table5_for_true_mt: true
   deduplicate_identical_within_species: true
 
 splits:
   # Strict hierarchical & biogeographic hold-out (NEVER random sequence split)
-  closed_set_species_test_haplotype_frac: 0.20  # Only for multi-specimen seen species (distinct haplotypes/accessions)
-  unseen_species_frac_per_family: 0.15          # Entire species held out; genus remains in reference
-  unseen_genus_frac_per_family: 0.10            # Entire genus held out; subfamily/family remains in reference
-  calibration_frac_from_reference: 0.15         # Held-out calibration split (mimicking species/genus hold-out) for conformal thresholds
+  # Set in experiments/lib/data/build_benchmark_splits.py (Protocol A)
+  unseen_genus_frac_per_family: {test: 0.10, calibration: 0.08}    # families with >= 5 (test) or >= 8 (calibration) genera
+  unseen_species_frac_per_genus: {test: 0.18, calibration: 0.12}   # genera with >= 4 species
+  unseen_species_prob_small_genus: {test: 0.25, calibration: 0.15} # genera with 2-3 species: one species held out
+  closed_set_haplotype_frac: {test: 0.20, calibration: 0.15}       # species with >= 4 haplotypes
+  closed_set_prob_small_species: {test: 0.50, calibration: 0.30}   # species with 2-3 haplotypes: one haplotype held out
 
 numt_module:
-  source: "NCBI RefSeq nuclear chromosomes vs complete mitogenomes"
-  min_alignment_len_bp: 300
-  min_pct_identity: 70.0
-  max_pct_identity: 98.5  # Exclude unmasked true mtDNA assembly contamination (>98.5% identical to own mitogenome)
+  # Set in experiments/lib/data/mine_refseq_numts.py and experiments/expand_chromosome_numts.py
+  source: "52 nuclear genome assemblies (27 RefSeq + 25 chromosome-level GenBank) vs Coleoptera Folmer-658 COI"
+  min_scaffold_len_bp: 100000
+  min_alignment_len_bp: 250
+  min_pct_identity: 65.0
+  max_pct_identity: 99.5
   categories:
     - "obvious_numt"      # Contains internal stop codons (table 5) or frameshift indels
-    - "cryptic_numt"      # Intact reading frame (0 stop codons, 0 frameshifts in table 5) — hardest biological trap
+    - "cryptic_numt"      # Intact reading frame (0 stop codons, 0 frameshifts in table 5)
 
 evaluation:
-  fdr_alpha_targets: [0.01, 0.02, 0.05, 0.10]
+  fdr_alpha_targets: [0.01, 0.05]
   bootstrap_iterations: 10000
   confidence_level: 0.95
   baselines:

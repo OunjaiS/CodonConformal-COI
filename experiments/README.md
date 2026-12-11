@@ -22,16 +22,22 @@ which `tests/test_equivalence_with_experiments.py` checks against this code.
 | `lib/` | Data, baseline and evaluation modules used by the scripts |
 | `archive/` | Superseded development scripts (milestones 2-4, V2), not needed to reproduce the manuscript |
 
-The three NCBI harvesting steps called a local E-utilities helper that is not part of this repository; all analyses
-start from the frozen files in `data/processed/`.
+The NCBI harvesting scripts use `lib/data/ncbi_eutils.py` (optional environment variables `NCBI_API_KEY`, `NCBI_EMAIL`).
+They query live databases and may return different records from the frozen snapshot; all analyses start from the frozen
+files in `data/processed/`.
 
 ## Re-running notes (checked 2026-12-11)
 
 * A full re-run of `run_v4_protocols_abc.py` -> `make_figures.py` in a clean copy reproduced every result table
   exactly (apart from timing columns), with two exceptions:
-  * SINTAX baselines: `vsearch --sintax` draws random bootstrap subsamples and no seed was fixed, so SINTAX rows in
-    Protocols B and D vary slightly between runs (H-score by at most 4.4 points). All other methods are deterministic.
+  * SINTAX baselines: `vsearch --sintax` draws random bootstrap subsamples and no seed was fixed, so SINTAX rows
+    vary between runs (H-score by at most 0.6 points in Protocol A and 5.1 points in Protocols B and D). The frozen
+    SINTAX rows are kept in `outputs/tables/`. All other methods are deterministic.
   * `run_v4_protocols_abc.py` copies the BarcodeBERT/Coord-LoRA ablation rows (A5-A6) from the table written by
     `run_v3_benchmark.py`. Run it once after `run_v3_benchmark.py` and `run_v3b_calibration_and_numt_cleanup.py`; run on
     its own output it drops those rows.
 * Figures 1-7 regenerate pixel-identical from the frozen tables in `outputs/tables/`.
+* Coordinate corrections (2026-12-11): the anchoring search now tests query starts up to 15 codons upstream of the Folmer
+  region for reads of at most 657 bp, and the Protocol D Smith-Waterman comparison keeps IUPAC ambiguity codes. The whole
+  chain (`run_v3_benchmark.py` -> `run_v8_numt_window_audit.py`) was then re-run. Protocol A-C accuracy values did not
+  change except SINTAX; Protocol D rows and all timing columns in `outputs/tables/` come from this re-run.

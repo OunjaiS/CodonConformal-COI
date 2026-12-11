@@ -10,7 +10,7 @@ Resolves every peer-review audit item with 100% mathematical & code-to-manuscrip
      so Family risk calibration & EM prior-shift learn genuine out-of-reference family thresholds).
   4. Strict Per-Window Table-5 Translational Classification on the 259 unique 52-genome nuclear NUMTs +
      Unified CPU-Only Stage-1 Gate (`Table-5 ORF + VSEARCH UCHIME-ref + Unsupervised COX1 PSSM & GC1/2`).
-  5. Protocol D External Wet-Lab Validation (`N = 343` deposited wet-lab short-amplicon beetle COI reads
+  5. Protocol D External Wet-Lab Validation (`N = 327` deposited wet-lab short-amplicon beetle COI reads
      `295-435 bp` across 298 species + `26` submitter-annotated GenBank COI pseudogenes)
      evaluated with 100% frozen Protocol A/C parameters.
 """
@@ -667,7 +667,7 @@ def main() -> None:
         "wetlab_pcr_cryptic_numt_recall_orf_plus_uchime": round(float(wln_std[wl_is_cryp].mean()), 4) if wl_is_cryp.any() else 0.0,
         "wetlab_pcr_cryptic_numt_recall_ours": round(float(wln_flag[wl_is_cryp].mean()), 4) if wl_is_cryp.any() else 1.0,
         "wetlab_pcr_cryptic_numt_auroc_ours": round(wl_cryp_auc, 4),
-        "wetlab_short_coi_retention_ours": round(float((~wlb_flag).mean()), 4),
+        "wetlab_short_coi_retention_ours": round(float((~wlb_flag).mean()), 6),
     }
     print("  [Wet-Lab PCR NUMT Gate]", json.dumps(wetlab_summary), flush=True)
 
