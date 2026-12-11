@@ -1,0 +1,93 @@
+# CodonConformal-COI
+
+**Codon-Aware Coordinate Anchoring, Risk-Calibrated Assignment, and Biophysical NUMT Screening for Short-Amplicon Coleoptera COI Metabarcoding**
+
+**Author:** Sarawut Ounjai, PhD ([ORCID: 0000-0002-9961-8825](https://orcid.org/0000-0002-9961-8825) • `ounjai.sa@gmail.com`)  
+**License:** MIT
+
+---
+
+## Overview
+
+`CodonConformal-COI` is a CPU-only Python framework for Coleoptera mitochondrial `COI-5P` DNA barcoding and short-amplicon metabarcoding (`Leray 313 bp`, `BF3/BR2 418 bp`, `Folmer 658 bp`, and heterogeneous primer-trimmed mini-barcodes `>= 250 bp`):
+
+1. **Blind 219-Site `COX1` Amino-Acid PSSM Coordinate Anchoring:** Recovers 0-based Folmer nucleotide coordinates without primer metadata (`93.3%` exact 0-bp and `94.5%` within 3-bp concordance with full Smith–Waterman protein alignment across `343` deposited wet-lab mini-barcodes; `100.0%` on canonical `313/418/658 bp` slices), mitigating 5' positional offset and non-overlapping 4-mer phase shift (`345 mod 4 = 1`).
+2. **Pre-Phylogenetic Artefact Gate:** Combines Invertebrate Mitochondrial Code (`Table 5`) open-reading-frame screening, `VSEARCH UCHIME-ref` chimera filtering, and an unsupervised 219-site `COX1` PSSM + transmembrane `GC1/GC2` score calibrated on mitochondrial calibration haplotypes (`96.2%` quantile) to screen cryptic in-frame nuclear pseudogenes (NUMTs) upstream of multi-sample read-abundance filters (`metaMATE` / `MRCT`).
+3. **Beta-Posterior Target-FDR Calibration & Heuristic Saerens–EM Label-Shift Weighting:** Targets a user-specified False Discovery Rate (`alpha`, default `5%`, `1 - delta = 0.85`) top-down across `Family -> Genus -> Species` using singleton-safe sister-taxon codon margins fused with CPU congeneric 8-mer profiles, with optional unlabeled Saerens–EM weighting under biogeographic novelty shift.
+4. **Tree-Independent at Runtime, Tree-Ready Downstream (`--export-dark-taxa-dir`):** Exports authenticated dark-taxa haplotypes (abstained conservatively at Species or Genus) into family-partitioned FASTA files ready for downstream phylogenetic placement onto curated multi-gene Coleoptera mitogenome backbones (e.g., `EPA-ng` / `IQ-TREE`).
+
+---
+
+## Installation (CPU only; macOS, Linux, Windows WSL)
+
+Requires Python 3.11-3.13, [`uv`](https://docs.astral.sh/uv/) and `vsearch` on `PATH` (`brew install vsearch` or `conda install -c bioconda vsearch`).
+
+```bash
+uv sync                      # the codonconformal-coi package and command
+uv sync --extra experiments  # + figure and data-harvesting dependencies
+uv sync --extra ml           # + BarcodeBERT / Coord-LoRA comparisons (PyTorch)
+```
+
+## Usage
+
+```bash
+uv run codonconformal-coi \
+  --query examples/demo_queries.fasta \
+  --alpha 0.05 \
+  --prior-shift \
+  --export-dark-taxa-dir outputs/demo_dark_taxa_by_family \
+  -o outputs/demo_predictions.tsv
+```
+
+The reference and calibration records are read from `data/processed/coleoptera_coi_benchmark_v1.parquet` (change with `--reference`). Each query gets a Stage-1 status (`PASS_AUTHENTIC_MTDNA`, `REJECT_OBVIOUS_NUMT_OR_FRAMESHIFT`, `REJECT_PCR_CHIMERA` or `REJECT_CRYPTIC_NUMT_BIOPHYSICAL`), its inferred Folmer offset, and Family, Genus and Species labels with calibrated probabilities; ranks that do not reach the threshold for the target FDR are `UNASSIGNED`. `--prior-shift` enables the heuristic label-shift re-weighting for surveys with many unseen taxa. The FDR target is met approximately, not guaranteed (see the manuscript, Sections 2.5 and 4.4). Run `uv run codonconformal-coi --help` for all options.
+
+From Python:
+
+```python
+from codonconformal_coi import ClassifierSettings, ReferenceData, classify
+
+data = ReferenceData.from_parquet("data/processed/coleoptera_coi_benchmark_v1.parquet")
+results, profile = classify(ids, sequences, data, ClassifierSettings(alpha=0.05))
+```
+
+## Tests
+
+```bash
+uv sync --extra ml --group dev
+uv run pytest            # 41 tests, about 3 minutes; -m "not slow" for the fast unit tests only
+uv run ruff check src tests
+```
+
+`tests/test_cli_regression.py` checks the command against recorded demo output, and `tests/test_equivalence_with_experiments.py` checks that every stage of the package (anchoring, features, 8-mer profile, calibration and assignment) reproduces the code that generated the manuscript results exactly.
+
+## Repository Layout
+
+| Path | Contents |
+|---|---|
+| `src/codonconformal_coi/` | The package: `translation`, `anchoring`, `gate` (Stage-1 artefact gate), `features`, `kmer` (8-mer naive Bayes), `calibration`, `pipeline`, `cli` |
+| `tests/` | Unit, regression and equivalence tests |
+| `experiments/` | Research code that produced the manuscript's results, kept as run (see `experiments/README.md`); `experiments/archive/` holds superseded development scripts |
+| `data/processed/` | Frozen benchmark, NUMT catalogues and Protocol D tables (SHA-256 checksums in the manuscript) |
+| `outputs/tables/`, `outputs/figures/` | Result tables and Figures 1-7 |
+
+## Reproducing the Manuscript Results
+
+Run from the repository root after `uv sync --extra experiments --extra ml`, in this order (later steps read earlier outputs). The full chain takes about 45 minutes on an 8-core Apple M1. SINTAX baseline rows vary slightly between runs because `vsearch --sintax` is not seeded; see `experiments/README.md` for this and other re-running notes.
+
+| Step | Command | Writes |
+|---|---|---|
+| Protocols A-C, ablation, 10,000-replicate cluster bootstrap | `uv run python experiments/run_v4_protocols_abc.py` | `outputs/tables/V3_*` |
+| Protocol D (wet-lab amplicons, PCR NUMTs) | `uv run python experiments/run_v4_protocol_d.py` | `outputs/tables/V4_*` |
+| Five-seed re-split audit and sensitivity sweep | `uv run python experiments/run_v5_resplit_and_sensitivity.py && uv run python experiments/run_v6_audit_summaries.py` | `outputs/tables/V5_*`, `V6_*` |
+| Window-matched BarcodeBERT control (Table S6) | `uv run python experiments/run_v7_window_matched_control.py` | `outputs/tables/V7_*` |
+| Figures 1-7 | `uv run python experiments/make_figures.py` | `outputs/figures/` |
+
+## Licences and Data Provenance
+
+* Code (`src/`, `experiments/`, `tests/`, `configs/`, `examples/`): MIT License (`LICENSE`).
+* Derived data tables, result tables and figures (`data/`, `outputs/`): Creative Commons Attribution 4.0 International (CC BY 4.0). All sequences are public NCBI Nucleotide, RefSeq and Datasets Assembly records (accessions are stored in the Parquet files) and remain subject to NCBI's data usage policies.
+* `checkpoints/` holds LoRA adapter weights fine-tuned from `bioscan-ml/BarcodeBERT`; the base model is downloaded separately from Hugging Face under its own licence.
+
+## Citation
+
+See `CITATION.cff`.

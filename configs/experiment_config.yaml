@@ -1,0 +1,123 @@
+# Single source of truth for Coleoptera Open-Set COI & Cryptic NUMT Benchmark
+project:
+  name: "coleoptera_coi_openset"
+  target_journal: "Molecular Ecology Resources"
+  backup_journal: "Methods in Ecology and Evolution"
+  seed: 2026
+  disk_budget_gb: 2.0
+
+amplicons:
+  # Coordinates relative to canonical 658 bp Folmer COI-5P region (1-based inclusive; 0-based slice in code)
+  # Reference: Folmer et al. (1994) LCO1490/HCO2198 = 1..658 (invertebrate mitochondrial genetic code table 5)
+  folmer_658:
+    start_0based: 0
+    end_0based: 658
+    length_bp: 658
+    primers: "LCO1490 / HCO2198"
+  bf3_br2_418:
+    # Elbrecht et al. (2019) BF3 / BR2 internal 418 bp fragment at 3' end of Folmer region (positions 241..658)
+    start_0based: 240
+    end_0based: 658
+    length_bp: 418
+    primers: "BF3 (CCHGAYATRGCHTTYCCHCG) / BR2 (TCDGGRTGNCCRAARAAYCA)"
+  leray_313:
+    # Leray et al. (2013) mlCOIintF / jgHCO2198 internal 313 bp fragment at 3' end (positions 346..658; note 345 mod 4 = 1!)
+    start_0based: 345
+    end_0based: 658
+    length_bp: 313
+    primers: "mlCOIintF (GGWACWGGWTGAACWGTWTAYCCYCC) / jgHCO2198"
+
+taxonomy:
+  order: "Coleoptera"
+  genetic_code_table: 5  # Invertebrate Mitochondrial Code
+  ranks: ["family", "subfamily", "genus", "species"]
+  major_families:
+    - "Curculionidae"
+    - "Chrysomelidae"
+    - "Carabidae"
+    - "Staphylinidae"
+    - "Scarabaeidae"
+    - "Dytiscidae"
+    - "Cerambycidae"
+    - "Coccinellidae"
+    - "Elateridae"
+    - "Tenebrionidae"
+    - "Nitidulidae"
+    - "Buprestidae"
+
+biogeography:
+  holarctic_temperate_reference:
+    - "Canada"
+    - "USA"
+    - "Germany"
+    - "Finland"
+    - "United Kingdom"
+    - "France"
+    - "Norway"
+    - "Sweden"
+    - "Austria"
+    - "Italy"
+    - "Spain"
+    - "Japan"
+    - "South Korea"
+  tropical_megadiverse_holdout:
+    oriental_se_asia:
+      - "Thailand"
+      - "Malaysia"
+      - "Indonesia"
+      - "Vietnam"
+      - "Philippines"
+      - "Laos"
+      - "Cambodia"
+      - "Myanmar"
+      - "Brunei"
+      - "Singapore"
+      - "Papua New Guinea"
+    neotropical:
+      - "Costa Rica"
+      - "Panama"
+      - "Brazil"
+      - "Ecuador"
+      - "Peru"
+      - "Colombia"
+      - "French Guiana"
+    afrotropical_malagasy:
+      - "Madagascar"
+      - "Cameroon"
+      - "Gabon"
+      - "Kenya"
+      - "Tanzania"
+      - "South Africa"
+
+quality_filters:
+  min_folmer_coverage_bp: 640
+  max_ambiguous_n_fraction: 0.01
+  require_intact_orf_table5_for_true_mt: true
+  deduplicate_identical_within_species: true
+
+splits:
+  # Strict hierarchical & biogeographic hold-out (NEVER random sequence split)
+  closed_set_species_test_haplotype_frac: 0.20  # Only for multi-specimen seen species (distinct haplotypes/accessions)
+  unseen_species_frac_per_family: 0.15          # Entire species held out; genus remains in reference
+  unseen_genus_frac_per_family: 0.10            # Entire genus held out; subfamily/family remains in reference
+  calibration_frac_from_reference: 0.15         # Held-out calibration split (mimicking species/genus hold-out) for conformal thresholds
+
+numt_module:
+  source: "NCBI RefSeq nuclear chromosomes vs complete mitogenomes"
+  min_alignment_len_bp: 300
+  min_pct_identity: 70.0
+  max_pct_identity: 98.5  # Exclude unmasked true mtDNA assembly contamination (>98.5% identical to own mitogenome)
+  categories:
+    - "obvious_numt"      # Contains internal stop codons (table 5) or frameshift indels
+    - "cryptic_numt"      # Intact reading frame (0 stop codons, 0 frameshifts in table 5) — hardest biological trap
+
+evaluation:
+  fdr_alpha_targets: [0.01, 0.02, 0.05, 0.10]
+  bootstrap_iterations: 10000
+  confidence_level: 0.95
+  baselines:
+    - "vsearch_lca"
+    - "vsearch_sintax"
+    - "barcodebert_vanilla_raw"
+    - "barcodebert_coordinate_aligned"
+    - "barcodebert_lora_contrastive_conformal"

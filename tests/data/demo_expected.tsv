@@ -1,0 +1,8 @@
+query_id	length_bp	inferred_folmer_offset	span_codons	stage1_status	s_numt_score	tau_numt_threshold	pred_family	prob_family	pred_genus	prob_genus	pred_species	prob_species
+NC_024633_closed_species	313	345	104	PASS_AUTHENTIC_MTDNA	0.2384	0.7071	Tenebrionidae	1.0	Tenebrio	0.9977	Tenebrio molitor	0.9804
+NC_041101_closed_species	313	345	104	PASS_AUTHENTIC_MTDNA	0.4477	0.7071	Tenebrionidae	1.0	Zophobas	0.9929	Zophobas atratus	0.982
+NC_022935_dark_unseen_species	313	345	104	PASS_AUTHENTIC_MTDNA	0.271	0.7071	Chrysomelidae	0.9981	Diabrotica	0.8369	UNASSIGNED	0.0277
+NC_028606_dark_unseen_species	313	345	104	PASS_AUTHENTIC_MTDNA	0.3106	0.7071	Staphylinidae	0.9992	UNASSIGNED	0.6138	UNASSIGNED	0.0023
+NC_012765_dark_unseen_genus	313	345	104	PASS_AUTHENTIC_MTDNA	0.3585	0.7071	Buprestidae	0.9637	UNASSIGNED	0.163	UNASSIGNED	0.0068
+NC_013252_dark_unseen_genus	313	345	104	PASS_AUTHENTIC_MTDNA	0.2808	0.7071	Scarabaeidae	0.7214	UNASSIGNED	0.2138	UNASSIGNED	0.0027
+CHIMERA_0001_pcr_chimera	313	345	104	REJECT_PCR_CHIMERA	0.6611	0.7071	FILTERED_ARTEFACT	1.0	FILTERED_ARTEFACT	0.974	FILTERED_ARTEFACT	0.3829

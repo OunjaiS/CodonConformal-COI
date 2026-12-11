@@ -1,0 +1,145 @@
+{
+  "raw_verified_records_before_dedup": 17216,
+  "cross_species_shared_haplotypes_removed": 64,
+  "final_unique_haplotypes": 11172,
+  "unique_families": 73,
+  "unique_genera": 1976,
+  "unique_species": 5442,
+  "mitogenome_anchor_records": 927,
+  "protocol_A_global_splits": {
+    "ref_train": 5316,
+    "test_unseen_species": 1287,
+    "calib_unseen_species": 1120,
+    "test_unseen_genus": 1043,
+    "test_closed_set": 966,
+    "calib_closed_set": 753,
+    "calib_unseen_genus": 687
+  },
+  "protocol_B_biogeography_splits": {
+    "ref_holarctic": 4061,
+    "excluded_unannotated": 3146,
+    "test_tropical_shift": 2723,
+    "calib_holarctic_unseen_genus": 531,
+    "calib_holarctic_unseen_species": 495,
+    "calib_holarctic_closed": 216
+  },
+  "tropical_shift_true_unseen_species_fraction": 0.9934,
+  "tropical_shift_true_unseen_genus_fraction": 0.6232,
+  "protocol_C_artefacts": {
+    "pcr_chimera": 500,
+    "obvious_numt": 99,
+    "cryptic_numt": 71
+  },
+  "refseq_numts_host_species_count": 20,
+  "sha256_benchmark_parquet": "b6b02c087957966212b2447736d50548b9c1625cc7639bc0e22ace7c97983117",
+  "sha256_artefacts_parquet": "4dd167a0afbbb2c8433e24b699d7469eedc8f05f9472adc80ecd0796c547390a",
+  "parquet_files": {
+    "benchmark": {
+      "path": "data/processed/coleoptera_coi_benchmark_v1.parquet",
+      "n_rows": 11172,
+      "sha256": "b6b02c087957966212b2447736d50548b9c1625cc7639bc0e22ace7c97983117"
+    },
+    "nuclear_numts_52genomes": {
+      "path": "data/processed/coleoptera_52genomes_clean_unique_numts_v3.parquet",
+      "n_rows": 259,
+      "sha256": "6ac99fddecc1c0f15caa8ae629725bd9fb56c491c1f256f142bf608bb4929138"
+    },
+    "pcr_chimeras_and_v1_artefacts": {
+      "path": "data/processed/coleoptera_test5_artefacts_v1.parquet",
+      "n_rows": 670,
+      "n_pcr_chimeras_used_in_protocol_C": 500,
+      "n_legacy_v1_refseq_numts": 170,
+      "sha256": "4dd167a0afbbb2c8433e24b699d7469eedc8f05f9472adc80ecd0796c547390a"
+    },
+    "wetlab_protocol_D": {
+      "path": "data/processed/coleoptera_wetlab_external_validation_v4.parquet",
+      "n_rows": 369,
+      "sha256": "59b650be85d8431e0533b8ece001347a3e03a30647788d642345e6cc1460616b"
+    }
+  },
+  "sha256_benchmark_parquet_full": "b6b02c087957966212b2447736d50548b9c1625cc7639bc0e22ace7c97983117",
+  "sha256_52genomes_numts_parquet_full": "6ac99fddecc1c0f15caa8ae629725bd9fb56c491c1f256f142bf608bb4929138",
+  "sha256_wetlab_protocolD_parquet_full": "59b650be85d8431e0533b8ece001347a3e03a30647788d642345e6cc1460616b",
+  "protocol_B_v4_final_splits": {
+    "total_benchmark_haplotypes": 11172,
+    "excluded_lacking_country_or_coordinates": 3146,
+    "included_biogeography_annotated_total": 8026,
+    "ref_holarctic": 4043,
+    "calib_holarctic_total": 1260,
+    "calib_holarctic_unseen_family_sequences": 32,
+    "calib_holarctic_unseen_families_held_out": 4,
+    "calib_holarctic_unseen_family_names": [
+      "Dermestidae",
+      "Lampyridae",
+      "Lucanidae",
+      "Meloidae"
+    ],
+    "test_tropical_shift": 2723
+  },
+  "five_seed_resplit_summary": {
+    "seeds": [
+      101,
+      102,
+      103,
+      104,
+      105
+    ],
+    "n_ref_min": 3701,
+    "n_ref_max": 4165,
+    "n_calib_min": 3152,
+    "n_calib_max": 3530,
+    "n_test_min": 3477,
+    "n_test_max": 4198,
+    "leray313_genus_h_ours_mean": 0.8156,
+    "leray313_genus_h_ours_sd": 0.027,
+    "leray313_genus_fdr_ours_mean": 0.0534,
+    "leray313_genus_fdr_ours_min": 0.0294,
+    "leray313_genus_fdr_ours_max": 0.0872,
+    "leray313_genus_h_vsearch_crc_mean": 0.7064,
+    "leray313_genus_h_vsearch_crc_sd": 0.0427,
+    "leray313_genus_fdr_vsearch_crc_mean": 0.0539,
+    "leray313_species_h_ours_mean": 0.7584,
+    "leray313_species_h_ours_sd": 0.0491,
+    "leray313_species_fdr_ours_mean": 0.0522,
+    "leray313_species_fdr_ours_min": 0.0409,
+    "leray313_species_fdr_ours_max": 0.0656,
+    "leray313_species_h_vsearch_crc_mean": 0.5558,
+    "leray313_species_h_vsearch_crc_sd": 0.3373,
+    "leray313_species_fdr_vsearch_crc_min": 0.0,
+    "leray313_species_fdr_vsearch_crc_max": 0.0824,
+    "leray313_species_vsearch_crc_nonzero_seeds": 4
+  },
+  "untouched_5seed_summary": {
+    "seeds": [
+      101,
+      102,
+      103,
+      104,
+      105
+    ],
+    "n_ref_min": 3701,
+    "n_ref_max": 4165,
+    "n_calib_min": 3152,
+    "n_calib_max": 3530,
+    "n_test_min": 3477,
+    "n_test_max": 4198,
+    "leray313_genus_h_ours_mean": 0.8156,
+    "leray313_genus_h_ours_sd": 0.027,
+    "leray313_genus_fdr_ours_mean": 0.0534,
+    "leray313_genus_fdr_ours_min": 0.0294,
+    "leray313_genus_fdr_ours_max": 0.0872,
+    "leray313_genus_h_vsearch_crc_mean": 0.7064,
+    "leray313_genus_h_vsearch_crc_sd": 0.0427,
+    "leray313_genus_fdr_vsearch_crc_mean": 0.0539,
+    "leray313_species_h_ours_mean": 0.7584,
+    "leray313_species_h_ours_sd": 0.0491,
+    "leray313_species_fdr_ours_mean": 0.0522,
+    "leray313_species_fdr_ours_min": 0.0409,
+    "leray313_species_fdr_ours_max": 0.0656,
+    "leray313_species_h_vsearch_crc_mean": 0.5558,
+    "leray313_species_h_vsearch_crc_sd": 0.3373,
+    "leray313_species_fdr_vsearch_crc_min": 0.0,
+    "leray313_species_fdr_vsearch_crc_max": 0.0824,
+    "leray313_species_vsearch_crc_nonzero_seeds": 4
+  }
+}

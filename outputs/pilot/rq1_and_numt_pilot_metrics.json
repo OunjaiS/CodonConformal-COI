@@ -1,0 +1,14 @@
+{
+  "n_unique_haplotypes": 84,
+  "bf3_418_raw_self_cosine": 0.4709,
+  "bf3_418_aligned_self_cosine": 0.8849,
+  "bf3_418_raw_top1_retrieval": 0.0595,
+  "bf3_418_aligned_top1_retrieval": 0.7143,
+  "leray_313_raw_self_cosine": 0.3204,
+  "leray_313_aligned_self_cosine": 0.8001,
+  "leray_313_raw_top1_retrieval": 0.0595,
+  "leray_313_aligned_top1_retrieval": 0.4643,
+  "pilot_refseq_numts_total": 1,
+  "pilot_refseq_numts_cryptic_inframe": 0,
+  "pilot_refseq_numts_obvious": 1
+}

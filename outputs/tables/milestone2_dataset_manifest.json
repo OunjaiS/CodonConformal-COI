@@ -1,0 +1,36 @@
+{
+  "raw_verified_records_before_dedup": 17216,
+  "cross_species_shared_haplotypes_removed": 64,
+  "final_unique_haplotypes": 11172,
+  "unique_families": 73,
+  "unique_genera": 1976,
+  "unique_species": 5442,
+  "mitogenome_anchor_records": 927,
+  "protocol_A_global_splits": {
+    "ref_train": 5316,
+    "test_unseen_species": 1287,
+    "calib_unseen_species": 1120,
+    "test_unseen_genus": 1043,
+    "test_closed_set": 966,
+    "calib_closed_set": 753,
+    "calib_unseen_genus": 687
+  },
+  "protocol_B_biogeography_splits": {
+    "ref_holarctic": 4061,
+    "excluded_unannotated": 3146,
+    "test_tropical_shift": 2723,
+    "calib_holarctic_unseen_genus": 531,
+    "calib_holarctic_unseen_species": 495,
+    "calib_holarctic_closed": 216
+  },
+  "tropical_shift_true_unseen_species_fraction": 0.9934,
+  "tropical_shift_true_unseen_genus_fraction": 0.6232,
+  "protocol_C_artefacts": {
+    "pcr_chimera": 500,
+    "obvious_numt": 99,
+    "cryptic_numt": 71
+  },
+  "refseq_numts_host_species_count": 20,
+  "sha256_benchmark_parquet": "b6b02c087957966212b2447736d50548b9c1625cc7639bc0e22ace7c97983117",
+  "sha256_artefacts_parquet": "4dd167a0afbbb2c8433e24b699d7469eedc8f05f9472adc80ecd0796c547390a"
+}

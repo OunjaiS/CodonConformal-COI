@@ -1,0 +1,54 @@
+{
+  "n_wetlab_short_amplicons": 343,
+  "length_min_bp": 300,
+  "length_median_bp": 325,
+  "length_max_bp": 432,
+  "n_lt350_leray_like": 194,
+  "n_ge350_bf3_like": 149,
+  "n_species": 276,
+  "n_genera": 226,
+  "n_families": 32,
+  "in_ref_species_count": 54,
+  "in_ref_genus_count": 134,
+  "unseen_species_fraction": 0.8426,
+  "unseen_genus_fraction": 0.6093,
+  "blind_pssm_exact_0bp_concordance": 0.9329,
+  "blind_pssm_within_3bp_concordance": 0.9446,
+  "prior_shift_meta": {
+    "family": {
+      "pi_unseen_calib": 0.01,
+      "pi_unseen_target_est": 0.1966,
+      "tau": 0.0051
+    },
+    "genus": {
+      "pi_unseen_calib": 0.2684,
+      "pi_unseen_target_est": 0.6986,
+      "tau": 0.926
+    },
+    "species": {
+      "pi_unseen_calib": 0.7059,
+      "pi_unseen_target_est": 0.8824,
+      "tau": 0.9501
+    }
+  },
+  "n_wetlab_pcr_numts_total": 26,
+  "n_wetlab_pcr_numts_obvious": 21,
+  "n_wetlab_pcr_numts_cryptic_inframe": 5,
+  "wetlab_pcr_numt_total_recall_orf_plus_uchime": 0.8077,
+  "wetlab_pcr_numt_total_recall_ours": 0.9231,
+  "wetlab_pcr_cryptic_numt_recall_orf_plus_uchime": 0.0,
+  "wetlab_pcr_cryptic_numt_recall_ours": 0.6,
+  "wetlab_pcr_cryptic_numt_auroc_ours": 0.8863,
+  "wetlab_short_coi_retention_ours": 0.9155,
+  "wetlab_pcr_numt_total_ci95_wilson": [
+    0.7586,
+    0.9786
+  ],
+  "wetlab_pcr_cryptic_numt_ci95_wilson": [
+    0.2307,
+    0.8824
+  ],
+  "wetlab_short_coi_retention_orf_plus_uchime": 0.9883,
+  "wetlab_short_coi_retained_count_orf_plus_uchime": 339,
+  "wetlab_short_coi_retained_count_ours": 314
+}

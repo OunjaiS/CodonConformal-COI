@@ -1,0 +1,16 @@
+parameter,value,protocol,rank_or_target,fdr_or_retention,recall,h_score
+conf_level_1_minus_delta,0.8,Protocol_A_Leray313,species,0.064,0.4689,0.6357
+conf_level_1_minus_delta,0.8,Protocol_A_Leray313,genus,0.0569,0.7142,0.8104
+conf_level_1_minus_delta,0.85,Protocol_A_Leray313,species,0.0651,0.4607,0.6281
+conf_level_1_minus_delta,0.85,Protocol_A_Leray313,genus,0.0565,0.7111,0.8088
+conf_level_1_minus_delta,0.9,Protocol_A_Leray313,species,0.061,0.4462,0.6147
+conf_level_1_minus_delta,0.9,Protocol_A_Leray313,genus,0.056,0.7106,0.8089
+conf_level_1_minus_delta,0.95,Protocol_A_Leray313,species,0.0571,0.4441,0.6129
+conf_level_1_minus_delta,0.95,Protocol_A_Leray313,genus,0.0507,0.7057,0.8081
+tau_numt_quantile_unified_gate,0.95,Protocol_C_Leray313_UnifiedGate,cryptic_numt_vs_mt_retention,0.921,0.5333,0.6755
+tau_numt_quantile_unified_gate,0.962,Protocol_C_Leray313_UnifiedGate,cryptic_numt_vs_mt_retention,0.9356,0.5167,0.6657
+tau_numt_quantile_unified_gate,0.975,Protocol_C_Leray313_UnifiedGate,cryptic_numt_vs_mt_retention,0.9472,0.5,0.6545
+tau_numt_quantile_unified_gate,0.99,Protocol_C_Leray313_UnifiedGate,cryptic_numt_vs_mt_retention,0.9725,0.3417,0.5057
+em_odds_ratio_clip_max,2.5,Protocol_B_Tropical_Leray313,genus,0.0745,0.23,0.3736
+em_odds_ratio_clip_max,3.5,Protocol_B_Tropical_Leray313,genus,0.0684,0.1725,0.294
+em_odds_ratio_clip_max,5.0,Protocol_B_Tropical_Leray313,genus,0.0769,0.0234,0.0457

@@ -1,0 +1,2072 @@
+{
+  "blind_offset": {
+    "folmer_658": {
+      "true_offset": 0,
+      "exact_0bp_offset_accuracy": 1.0,
+      "within_3bp_offset_accuracy": 1.0,
+      "anchor_throughput_seq_per_s": 137.4
+    },
+    "bf3_br2_418": {
+      "true_offset": 240,
+      "exact_0bp_offset_accuracy": 1.0,
+      "within_3bp_offset_accuracy": 1.0,
+      "anchor_throughput_seq_per_s": 140.4
+    },
+    "leray_313": {
+      "true_offset": 345,
+      "exact_0bp_offset_accuracy": 1.0,
+      "within_3bp_offset_accuracy": 1.0,
+      "anchor_throughput_seq_per_s": 146.2
+    }
+  },
+  "prior_shift": {
+    "folmer_658": {
+      "family": {
+        "pi_unseen_calib": 0.0254,
+        "pi_unseen_target_est": 0.4184,
+        "tau": 0.7585
+      },
+      "genus": {
+        "pi_unseen_calib": 0.4365,
+        "pi_unseen_target_est": 0.8904,
+        "tau": 0.8836
+      },
+      "species": {
+        "pi_unseen_calib": 0.8286,
+        "pi_unseen_target_est": 0.98,
+        "tau": 0.9257
+      }
+    },
+    "bf3_br2_418": {
+      "family": {
+        "pi_unseen_calib": 0.0254,
+        "pi_unseen_target_est": 0.0789,
+        "tau": 0.6106
+      },
+      "genus": {
+        "pi_unseen_calib": 0.4365,
+        "pi_unseen_target_est": 0.9393,
+        "tau": 0.8356
+      },
+      "species": {
+        "pi_unseen_calib": 0.8286,
+        "pi_unseen_target_est": 0.98,
+        "tau": 0.9138
+      }
+    },
+    "leray_313": {
+      "family": {
+        "pi_unseen_calib": 0.0254,
+        "pi_unseen_target_est": 0.144,
+        "tau": 0.7359
+      },
+      "genus": {
+        "pi_unseen_calib": 0.4365,
+        "pi_unseen_target_est": 0.9655,
+        "tau": 0.7991
+      },
+      "species": {
+        "pi_unseen_calib": 0.8286,
+        "pi_unseen_target_est": 0.98,
+        "tau": 0.9126
+      }
+    }
+  },
+  "aurc_curves": {
+    "CodonConformal_genus": {
+      "aurc": 0.1328,
+      "points": [
+        {
+          "coverage": 0.0152,
+          "fdr": 0.0,
+          "selective_acc": 1.0
+        },
+        {
+          "coverage": 0.0361,
+          "fdr": 0.0,
+          "selective_acc": 1.0
+        },
+        {
+          "coverage": 0.057,
+          "fdr": 0.0,
+          "selective_acc": 1.0
+        },
+        {
+          "coverage": 0.078,
+          "fdr": 0.0195,
+          "selective_acc": 0.9805
+        },
+        {
+          "coverage": 0.0989,
+          "fdr": 0.0184,
+          "selective_acc": 0.9816
+        },
+        {
+          "coverage": 0.1198,
+          "fdr": 0.0177,
+          "selective_acc": 0.9823
+        },
+        {
+          "coverage": 0.1408,
+          "fdr": 0.0151,
+          "selective_acc": 0.9849
+        },
+        {
+          "coverage": 0.1617,
+          "fdr": 0.015,
+          "selective_acc": 0.985
+        },
+        {
+          "coverage": 0.1826,
+          "fdr": 0.0133,
+          "selective_acc": 0.9867
+        },
+        {
+          "coverage": 0.2039,
+          "fdr": 0.0119,
+          "selective_acc": 0.9881
+        },
+        {
+          "coverage": 0.2245,
+          "fdr": 0.0108,
+          "selective_acc": 0.9892
+        },
+        {
+          "coverage": 0.2458,
+          "fdr": 0.0111,
+          "selective_acc": 0.9889
+        },
+        {
+          "coverage": 0.2667,
+          "fdr": 0.0114,
+          "selective_acc": 0.9886
+        },
+        {
+          "coverage": 0.2876,
+          "fdr": 0.0105,
+          "selective_acc": 0.9895
+        },
+        {
+          "coverage": 0.3086,
+          "fdr": 0.0098,
+          "selective_acc": 0.9902
+        },
+        {
+          "coverage": 0.3295,
+          "fdr": 0.011,
+          "selective_acc": 0.989
+        },
+        {
+          "coverage": 0.3504,
+          "fdr": 0.0121,
+          "selective_acc": 0.9879
+        },
+        {
+          "coverage": 0.3729,
+          "fdr": 0.0122,
+          "selective_acc": 0.9878
+        },
+        {
+          "coverage": 0.3923,
+          "fdr": 0.0124,
+          "selective_acc": 0.9876
+        },
+        {
+          "coverage": 0.4132,
+          "fdr": 0.0132,
+          "selective_acc": 0.9868
+        },
+        {
+          "coverage": 0.4342,
+          "fdr": 0.0196,
+          "selective_acc": 0.9804
+        },
+        {
+          "coverage": 0.4551,
+          "fdr": 0.024,
+          "selective_acc": 0.976
+        },
+        {
+          "coverage": 0.476,
+          "fdr": 0.0344,
+          "selective_acc": 0.9656
+        },
+        {
+          "coverage": 0.497,
+          "fdr": 0.047,
+          "selective_acc": 0.953
+        },
+        {
+          "coverage": 0.5179,
+          "fdr": 0.0568,
+          "selective_acc": 0.9432
+        },
+        {
+          "coverage": 0.5388,
+          "fdr": 0.0755,
+          "selective_acc": 0.9245
+        },
+        {
+          "coverage": 0.5598,
+          "fdr": 0.0927,
+          "selective_acc": 0.9073
+        },
+        {
+          "coverage": 0.5807,
+          "fdr": 0.1134,
+          "selective_acc": 0.8866
+        },
+        {
+          "coverage": 0.6016,
+          "fdr": 0.1306,
+          "selective_acc": 0.8694
+        },
+        {
+          "coverage": 0.6229,
+          "fdr": 0.1486,
+          "selective_acc": 0.8514
+        },
+        {
+          "coverage": 0.6438,
+          "fdr": 0.1668,
+          "selective_acc": 0.8332
+        },
+        {
+          "coverage": 0.665,
+          "fdr": 0.187,
+          "selective_acc": 0.813
+        },
+        {
+          "coverage": 0.6857,
+          "fdr": 0.2071,
+          "selective_acc": 0.7929
+        },
+        {
+          "coverage": 0.7066,
+          "fdr": 0.2246,
+          "selective_acc": 0.7754
+        },
+        {
+          "coverage": 0.7275,
+          "fdr": 0.244,
+          "selective_acc": 0.756
+        },
+        {
+          "coverage": 0.7488,
+          "fdr": 0.2605,
+          "selective_acc": 0.7395
+        },
+        {
+          "coverage": 0.7694,
+          "fdr": 0.278,
+          "selective_acc": 0.722
+        },
+        {
+          "coverage": 0.7904,
+          "fdr": 0.2921,
+          "selective_acc": 0.7079
+        },
+        {
+          "coverage": 0.8113,
+          "fdr": 0.3044,
+          "selective_acc": 0.6956
+        },
+        {
+          "coverage": 0.8322,
+          "fdr": 0.3172,
+          "selective_acc": 0.6828
+        },
+        {
+          "coverage": 0.8532,
+          "fdr": 0.3318,
+          "selective_acc": 0.6682
+        },
+        {
+          "coverage": 0.8741,
+          "fdr": 0.345,
+          "selective_acc": 0.655
+        },
+        {
+          "coverage": 0.895,
+          "fdr": 0.3583,
+          "selective_acc": 0.6417
+        },
+        {
+          "coverage": 0.916,
+          "fdr": 0.3703,
+          "selective_acc": 0.6297
+        },
+        {
+          "coverage": 0.9369,
+          "fdr": 0.3799,
+          "selective_acc": 0.6201
+        },
+        {
+          "coverage": 0.9578,
+          "fdr": 0.3921,
+          "selective_acc": 0.6079
+        },
+        {
+          "coverage": 0.9788,
+          "fdr": 0.4033,
+          "selective_acc": 0.5967
+        },
+        {
+          "coverage": 1.0,
+          "fdr": 0.416,
+          "selective_acc": 0.584
+        }
+      ]
+    },
+    "CodonConformal_species": {
+      "aurc": 0.3906,
+      "points": [
+        {
+          "coverage": 0.0152,
+          "fdr": 0.04,
+          "selective_acc": 0.96
+        },
+        {
+          "coverage": 0.0361,
+          "fdr": 0.0588,
+          "selective_acc": 0.9412
+        },
+        {
+          "coverage": 0.057,
+          "fdr": 0.0426,
+          "selective_acc": 0.9574
+        },
+        {
+          "coverage": 0.078,
+          "fdr": 0.0389,
+          "selective_acc": 0.9611
+        },
+        {
+          "coverage": 0.0989,
+          "fdr": 0.0399,
+          "selective_acc": 0.9601
+        },
+        {
+          "coverage": 0.1198,
+          "fdr": 0.0481,
+          "selective_acc": 0.9519
+        },
+        {
+          "coverage": 0.1411,
+          "fdr": 0.0667,
+          "selective_acc": 0.9333
+        },
+        {
+          "coverage": 0.1617,
+          "fdr": 0.0675,
+          "selective_acc": 0.9325
+        },
+        {
+          "coverage": 0.1826,
+          "fdr": 0.0748,
+          "selective_acc": 0.9252
+        },
+        {
+          "coverage": 0.2036,
+          "fdr": 0.073,
+          "selective_acc": 0.927
+        },
+        {
+          "coverage": 0.2245,
+          "fdr": 0.073,
+          "selective_acc": 0.927
+        },
+        {
+          "coverage": 0.2458,
+          "fdr": 0.0889,
+          "selective_acc": 0.9111
+        },
+        {
+          "coverage": 0.2667,
+          "fdr": 0.1013,
+          "selective_acc": 0.8987
+        },
+        {
+          "coverage": 0.2876,
+          "fdr": 0.1139,
+          "selective_acc": 0.8861
+        },
+        {
+          "coverage": 0.3086,
+          "fdr": 0.1445,
+          "selective_acc": 0.8555
+        },
+        {
+          "coverage": 0.3295,
+          "fdr": 0.1805,
+          "selective_acc": 0.8195
+        },
+        {
+          "coverage": 0.3504,
+          "fdr": 0.2234,
+          "selective_acc": 0.7766
+        },
+        {
+          "coverage": 0.3714,
+          "fdr": 0.2606,
+          "selective_acc": 0.7394
+        },
+        {
+          "coverage": 0.3923,
+          "fdr": 0.2954,
+          "selective_acc": 0.7046
+        },
+        {
+          "coverage": 0.4132,
+          "fdr": 0.3304,
+          "selective_acc": 0.6696
+        },
+        {
+          "coverage": 0.4342,
+          "fdr": 0.3592,
+          "selective_acc": 0.6408
+        },
+        {
+          "coverage": 0.4551,
+          "fdr": 0.3887,
+          "selective_acc": 0.6113
+        },
+        {
+          "coverage": 0.476,
+          "fdr": 0.4149,
+          "selective_acc": 0.5851
+        },
+        {
+          "coverage": 0.497,
+          "fdr": 0.4383,
+          "selective_acc": 0.5617
+        },
+        {
+          "coverage": 0.5185,
+          "fdr": 0.4605,
+          "selective_acc": 0.5395
+        },
+        {
+          "coverage": 0.5388,
+          "fdr": 0.4809,
+          "selective_acc": 0.5191
+        },
+        {
+          "coverage": 0.5598,
+          "fdr": 0.5003,
+          "selective_acc": 0.4997
+        },
+        {
+          "coverage": 0.5807,
+          "fdr": 0.5183,
+          "selective_acc": 0.4817
+        },
+        {
+          "coverage": 0.6016,
+          "fdr": 0.5345,
+          "selective_acc": 0.4655
+        },
+        {
+          "coverage": 0.6229,
+          "fdr": 0.5499,
+          "selective_acc": 0.4501
+        },
+        {
+          "coverage": 0.6438,
+          "fdr": 0.5641,
+          "selective_acc": 0.4359
+        },
+        {
+          "coverage": 0.6647,
+          "fdr": 0.5778,
+          "selective_acc": 0.4222
+        },
+        {
+          "coverage": 0.6857,
+          "fdr": 0.5907,
+          "selective_acc": 0.4093
+        },
+        {
+          "coverage": 0.7066,
+          "fdr": 0.6028,
+          "selective_acc": 0.3972
+        },
+        {
+          "coverage": 0.7275,
+          "fdr": 0.6138,
+          "selective_acc": 0.3862
+        },
+        {
+          "coverage": 0.7485,
+          "fdr": 0.6246,
+          "selective_acc": 0.3754
+        },
+        {
+          "coverage": 0.7694,
+          "fdr": 0.6345,
+          "selective_acc": 0.3655
+        },
+        {
+          "coverage": 0.7904,
+          "fdr": 0.6441,
+          "selective_acc": 0.3559
+        },
+        {
+          "coverage": 0.8113,
+          "fdr": 0.6533,
+          "selective_acc": 0.3467
+        },
+        {
+          "coverage": 0.8322,
+          "fdr": 0.662,
+          "selective_acc": 0.338
+        },
+        {
+          "coverage": 0.8532,
+          "fdr": 0.6703,
+          "selective_acc": 0.3297
+        },
+        {
+          "coverage": 0.8741,
+          "fdr": 0.6782,
+          "selective_acc": 0.3218
+        },
+        {
+          "coverage": 0.895,
+          "fdr": 0.6858,
+          "selective_acc": 0.3142
+        },
+        {
+          "coverage": 0.916,
+          "fdr": 0.6926,
+          "selective_acc": 0.3074
+        },
+        {
+          "coverage": 0.9369,
+          "fdr": 0.6992,
+          "selective_acc": 0.3008
+        },
+        {
+          "coverage": 0.9578,
+          "fdr": 0.7057,
+          "selective_acc": 0.2943
+        },
+        {
+          "coverage": 0.9788,
+          "fdr": 0.712,
+          "selective_acc": 0.288
+        },
+        {
+          "coverage": 1.0,
+          "fdr": 0.7181,
+          "selective_acc": 0.2819
+        }
+      ]
+    },
+    "VSEARCH_species": {
+      "aurc": 0.4252,
+      "points": [
+        {
+          "coverage": 0.1029,
+          "fdr": 0.0413,
+          "selective_acc": 0.9587
+        },
+        {
+          "coverage": 0.1927,
+          "fdr": 0.063,
+          "selective_acc": 0.937
+        },
+        {
+          "coverage": 0.2321,
+          "fdr": 0.0889,
+          "selective_acc": 0.9111
+        },
+        {
+          "coverage": 0.2542,
+          "fdr": 0.1002,
+          "selective_acc": 0.8998
+        },
+        {
+          "coverage": 0.2697,
+          "fdr": 0.1136,
+          "selective_acc": 0.8864
+        },
+        {
+          "coverage": 0.2897,
+          "fdr": 0.1277,
+          "selective_acc": 0.8723
+        },
+        {
+          "coverage": 0.3104,
+          "fdr": 0.1496,
+          "selective_acc": 0.8504
+        },
+        {
+          "coverage": 0.3295,
+          "fdr": 0.186,
+          "selective_acc": 0.814
+        },
+        {
+          "coverage": 0.3553,
+          "fdr": 0.2357,
+          "selective_acc": 0.7643
+        },
+        {
+          "coverage": 0.378,
+          "fdr": 0.2761,
+          "selective_acc": 0.7239
+        },
+        {
+          "coverage": 0.3941,
+          "fdr": 0.3041,
+          "selective_acc": 0.6959
+        },
+        {
+          "coverage": 0.4172,
+          "fdr": 0.3396,
+          "selective_acc": 0.6604
+        },
+        {
+          "coverage": 0.4393,
+          "fdr": 0.3715,
+          "selective_acc": 0.6285
+        },
+        {
+          "coverage": 0.4584,
+          "fdr": 0.3951,
+          "selective_acc": 0.6049
+        },
+        {
+          "coverage": 0.4879,
+          "fdr": 0.4285,
+          "selective_acc": 0.5715
+        },
+        {
+          "coverage": 0.5046,
+          "fdr": 0.4468,
+          "selective_acc": 0.5532
+        },
+        {
+          "coverage": 0.5312,
+          "fdr": 0.4746,
+          "selective_acc": 0.5254
+        },
+        {
+          "coverage": 0.5564,
+          "fdr": 0.4978,
+          "selective_acc": 0.5022
+        },
+        {
+          "coverage": 0.5762,
+          "fdr": 0.515,
+          "selective_acc": 0.485
+        },
+        {
+          "coverage": 0.5959,
+          "fdr": 0.5305,
+          "selective_acc": 0.4695
+        },
+        {
+          "coverage": 0.6208,
+          "fdr": 0.5494,
+          "selective_acc": 0.4506
+        },
+        {
+          "coverage": 0.6402,
+          "fdr": 0.5626,
+          "selective_acc": 0.4374
+        },
+        {
+          "coverage": 0.6654,
+          "fdr": 0.5791,
+          "selective_acc": 0.4209
+        },
+        {
+          "coverage": 0.6911,
+          "fdr": 0.5944,
+          "selective_acc": 0.4056
+        },
+        {
+          "coverage": 0.7093,
+          "fdr": 0.6044,
+          "selective_acc": 0.3956
+        },
+        {
+          "coverage": 0.7309,
+          "fdr": 0.6156,
+          "selective_acc": 0.3844
+        },
+        {
+          "coverage": 0.7603,
+          "fdr": 0.6305,
+          "selective_acc": 0.3695
+        },
+        {
+          "coverage": 0.7852,
+          "fdr": 0.6422,
+          "selective_acc": 0.3578
+        },
+        {
+          "coverage": 0.8067,
+          "fdr": 0.6517,
+          "selective_acc": 0.3483
+        },
+        {
+          "coverage": 0.8316,
+          "fdr": 0.6622,
+          "selective_acc": 0.3378
+        },
+        {
+          "coverage": 0.8553,
+          "fdr": 0.6715,
+          "selective_acc": 0.3285
+        },
+        {
+          "coverage": 0.882,
+          "fdr": 0.6815,
+          "selective_acc": 0.3185
+        },
+        {
+          "coverage": 0.9056,
+          "fdr": 0.6894,
+          "selective_acc": 0.3106
+        },
+        {
+          "coverage": 0.9284,
+          "fdr": 0.6971,
+          "selective_acc": 0.3029
+        },
+        {
+          "coverage": 0.9436,
+          "fdr": 0.7019,
+          "selective_acc": 0.2981
+        },
+        {
+          "coverage": 0.96,
+          "fdr": 0.707,
+          "selective_acc": 0.293
+        },
+        {
+          "coverage": 0.9794,
+          "fdr": 0.7125,
+          "selective_acc": 0.2875
+        },
+        {
+          "coverage": 1.0,
+          "fdr": 0.7184,
+          "selective_acc": 0.2816
+        }
+      ]
+    },
+    "SINTAX_species": {
+      "aurc": 0.516,
+      "points": [
+        {
+          "coverage": 0.2919,
+          "fdr": 0.1154,
+          "selective_acc": 0.8846
+        },
+        {
+          "coverage": 0.3089,
+          "fdr": 0.1415,
+          "selective_acc": 0.8585
+        },
+        {
+          "coverage": 0.3301,
+          "fdr": 0.1765,
+          "selective_acc": 0.8235
+        },
+        {
+          "coverage": 0.3513,
+          "fdr": 0.2168,
+          "selective_acc": 0.7832
+        },
+        {
+          "coverage": 0.3732,
+          "fdr": 0.2569,
+          "selective_acc": 0.7431
+        },
+        {
+          "coverage": 0.3935,
+          "fdr": 0.2922,
+          "selective_acc": 0.7078
+        },
+        {
+          "coverage": 0.4163,
+          "fdr": 0.3287,
+          "selective_acc": 0.6713
+        },
+        {
+          "coverage": 0.4366,
+          "fdr": 0.36,
+          "selective_acc": 0.64
+        },
+        {
+          "coverage": 0.459,
+          "fdr": 0.39,
+          "selective_acc": 0.61
+        },
+        {
+          "coverage": 0.4836,
+          "fdr": 0.4203,
+          "selective_acc": 0.5797
+        },
+        {
+          "coverage": 0.5055,
+          "fdr": 0.4454,
+          "selective_acc": 0.5546
+        },
+        {
+          "coverage": 0.5258,
+          "fdr": 0.4668,
+          "selective_acc": 0.5332
+        },
+        {
+          "coverage": 0.5476,
+          "fdr": 0.4881,
+          "selective_acc": 0.5119
+        },
+        {
+          "coverage": 0.5622,
+          "fdr": 0.5013,
+          "selective_acc": 0.4987
+        },
+        {
+          "coverage": 0.5974,
+          "fdr": 0.5307,
+          "selective_acc": 0.4693
+        },
+        {
+          "coverage": 0.6159,
+          "fdr": 0.5448,
+          "selective_acc": 0.4552
+        },
+        {
+          "coverage": 0.638,
+          "fdr": 0.5606,
+          "selective_acc": 0.4394
+        },
+        {
+          "coverage": 0.6629,
+          "fdr": 0.5767,
+          "selective_acc": 0.4233
+        },
+        {
+          "coverage": 0.6921,
+          "fdr": 0.5945,
+          "selective_acc": 0.4055
+        },
+        {
+          "coverage": 0.7221,
+          "fdr": 0.6113,
+          "selective_acc": 0.3887
+        },
+        {
+          "coverage": 0.7612,
+          "fdr": 0.6313,
+          "selective_acc": 0.3687
+        },
+        {
+          "coverage": 0.8043,
+          "fdr": 0.6507,
+          "selective_acc": 0.3493
+        },
+        {
+          "coverage": 0.8474,
+          "fdr": 0.6685,
+          "selective_acc": 0.3315
+        },
+        {
+          "coverage": 0.8959,
+          "fdr": 0.6864,
+          "selective_acc": 0.3136
+        },
+        {
+          "coverage": 0.9351,
+          "fdr": 0.6995,
+          "selective_acc": 0.3005
+        },
+        {
+          "coverage": 0.973,
+          "fdr": 0.7113,
+          "selective_acc": 0.2887
+        },
+        {
+          "coverage": 0.9973,
+          "fdr": 0.7183,
+          "selective_acc": 0.2817
+        },
+        {
+          "coverage": 1.0,
+          "fdr": 0.7191,
+          "selective_acc": 0.2809
+        }
+      ]
+    },
+    "RDP_species": {
+      "aurc": 0.5182,
+      "points": [
+        {
+          "coverage": 0.2967,
+          "fdr": 0.1237,
+          "selective_acc": 0.8763
+        },
+        {
+          "coverage": 0.3089,
+          "fdr": 0.1434,
+          "selective_acc": 0.8566
+        },
+        {
+          "coverage": 0.3313,
+          "fdr": 0.1822,
+          "selective_acc": 0.8178
+        },
+        {
+          "coverage": 0.3516,
+          "fdr": 0.2148,
+          "selective_acc": 0.7852
+        },
+        {
+          "coverage": 0.3723,
+          "fdr": 0.2518,
+          "selective_acc": 0.7482
+        },
+        {
+          "coverage": 0.3935,
+          "fdr": 0.2907,
+          "selective_acc": 0.7093
+        },
+        {
+          "coverage": 0.4138,
+          "fdr": 0.3233,
+          "selective_acc": 0.6767
+        },
+        {
+          "coverage": 0.4363,
+          "fdr": 0.3574,
+          "selective_acc": 0.6426
+        },
+        {
+          "coverage": 0.4557,
+          "fdr": 0.3848,
+          "selective_acc": 0.6152
+        },
+        {
+          "coverage": 0.4769,
+          "fdr": 0.4116,
+          "selective_acc": 0.5884
+        },
+        {
+          "coverage": 0.5046,
+          "fdr": 0.4438,
+          "selective_acc": 0.5562
+        },
+        {
+          "coverage": 0.5264,
+          "fdr": 0.4669,
+          "selective_acc": 0.5331
+        },
+        {
+          "coverage": 0.5519,
+          "fdr": 0.4909,
+          "selective_acc": 0.5091
+        },
+        {
+          "coverage": 0.5652,
+          "fdr": 0.503,
+          "selective_acc": 0.497
+        },
+        {
+          "coverage": 0.5813,
+          "fdr": 0.5167,
+          "selective_acc": 0.4833
+        },
+        {
+          "coverage": 0.612,
+          "fdr": 0.5409,
+          "selective_acc": 0.4591
+        },
+        {
+          "coverage": 0.6283,
+          "fdr": 0.5529,
+          "selective_acc": 0.4471
+        },
+        {
+          "coverage": 0.6514,
+          "fdr": 0.5687,
+          "selective_acc": 0.4313
+        },
+        {
+          "coverage": 0.6748,
+          "fdr": 0.5836,
+          "selective_acc": 0.4164
+        },
+        {
+          "coverage": 0.7008,
+          "fdr": 0.5991,
+          "selective_acc": 0.4009
+        },
+        {
+          "coverage": 0.7315,
+          "fdr": 0.6159,
+          "selective_acc": 0.3841
+        },
+        {
+          "coverage": 0.7561,
+          "fdr": 0.6284,
+          "selective_acc": 0.3716
+        },
+        {
+          "coverage": 0.7834,
+          "fdr": 0.6414,
+          "selective_acc": 0.3586
+        },
+        {
+          "coverage": 0.8158,
+          "fdr": 0.6556,
+          "selective_acc": 0.3444
+        },
+        {
+          "coverage": 0.8492,
+          "fdr": 0.6692,
+          "selective_acc": 0.3308
+        },
+        {
+          "coverage": 0.8799,
+          "fdr": 0.6807,
+          "selective_acc": 0.3193
+        },
+        {
+          "coverage": 0.9096,
+          "fdr": 0.6911,
+          "selective_acc": 0.3089
+        },
+        {
+          "coverage": 0.9381,
+          "fdr": 0.7005,
+          "selective_acc": 0.2995
+        },
+        {
+          "coverage": 0.96,
+          "fdr": 0.7073,
+          "selective_acc": 0.2927
+        },
+        {
+          "coverage": 0.98,
+          "fdr": 0.7133,
+          "selective_acc": 0.2867
+        },
+        {
+          "coverage": 1.0,
+          "fdr": 0.7191,
+          "selective_acc": 0.2809
+        }
+      ]
+    },
+    "CoordLoRA_species": {
+      "aurc": 0.4064,
+      "points": [
+        {
+          "coverage": 0.0152,
+          "fdr": 0.02,
+          "selective_acc": 0.98
+        },
+        {
+          "coverage": 0.0361,
+          "fdr": 0.0252,
+          "selective_acc": 0.9748
+        },
+        {
+          "coverage": 0.0573,
+          "fdr": 0.0635,
+          "selective_acc": 0.9365
+        },
+        {
+          "coverage": 0.078,
+          "fdr": 0.0973,
+          "selective_acc": 0.9027
+        },
+        {
+          "coverage": 0.0989,
+          "fdr": 0.089,
+          "selective_acc": 0.911
+        },
+        {
+          "coverage": 0.1198,
+          "fdr": 0.0861,
+          "selective_acc": 0.9139
+        },
+        {
+          "coverage": 0.1408,
+          "fdr": 0.0862,
+          "selective_acc": 0.9138
+        },
+        {
+          "coverage": 0.1617,
+          "fdr": 0.0863,
+          "selective_acc": 0.9137
+        },
+        {
+          "coverage": 0.1826,
+          "fdr": 0.0963,
+          "selective_acc": 0.9037
+        },
+        {
+          "coverage": 0.2036,
+          "fdr": 0.0984,
+          "selective_acc": 0.9016
+        },
+        {
+          "coverage": 0.2245,
+          "fdr": 0.1027,
+          "selective_acc": 0.8973
+        },
+        {
+          "coverage": 0.2458,
+          "fdr": 0.1185,
+          "selective_acc": 0.8815
+        },
+        {
+          "coverage": 0.2667,
+          "fdr": 0.1388,
+          "selective_acc": 0.8612
+        },
+        {
+          "coverage": 0.2876,
+          "fdr": 0.1603,
+          "selective_acc": 0.8397
+        },
+        {
+          "coverage": 0.3086,
+          "fdr": 0.1799,
+          "selective_acc": 0.8201
+        },
+        {
+          "coverage": 0.3295,
+          "fdr": 0.2063,
+          "selective_acc": 0.7937
+        },
+        {
+          "coverage": 0.3504,
+          "fdr": 0.2416,
+          "selective_acc": 0.7584
+        },
+        {
+          "coverage": 0.372,
+          "fdr": 0.2798,
+          "selective_acc": 0.7202
+        },
+        {
+          "coverage": 0.3923,
+          "fdr": 0.3148,
+          "selective_acc": 0.6852
+        },
+        {
+          "coverage": 0.4132,
+          "fdr": 0.3473,
+          "selective_acc": 0.6527
+        },
+        {
+          "coverage": 0.4342,
+          "fdr": 0.3774,
+          "selective_acc": 0.6226
+        },
+        {
+          "coverage": 0.4551,
+          "fdr": 0.4047,
+          "selective_acc": 0.5953
+        },
+        {
+          "coverage": 0.4763,
+          "fdr": 0.4293,
+          "selective_acc": 0.5707
+        },
+        {
+          "coverage": 0.497,
+          "fdr": 0.4518,
+          "selective_acc": 0.5482
+        },
+        {
+          "coverage": 0.5179,
+          "fdr": 0.4722,
+          "selective_acc": 0.5278
+        },
+        {
+          "coverage": 0.5388,
+          "fdr": 0.4916,
+          "selective_acc": 0.5084
+        },
+        {
+          "coverage": 0.5598,
+          "fdr": 0.51,
+          "selective_acc": 0.49
+        },
+        {
+          "coverage": 0.5813,
+          "fdr": 0.5282,
+          "selective_acc": 0.4718
+        },
+        {
+          "coverage": 0.6016,
+          "fdr": 0.5441,
+          "selective_acc": 0.4559
+        },
+        {
+          "coverage": 0.6229,
+          "fdr": 0.5597,
+          "selective_acc": 0.4403
+        },
+        {
+          "coverage": 0.6438,
+          "fdr": 0.574,
+          "selective_acc": 0.426
+        },
+        {
+          "coverage": 0.6647,
+          "fdr": 0.5869,
+          "selective_acc": 0.4131
+        },
+        {
+          "coverage": 0.6863,
+          "fdr": 0.5999,
+          "selective_acc": 0.4001
+        },
+        {
+          "coverage": 0.7066,
+          "fdr": 0.6114,
+          "selective_acc": 0.3886
+        },
+        {
+          "coverage": 0.7275,
+          "fdr": 0.6226,
+          "selective_acc": 0.3774
+        },
+        {
+          "coverage": 0.7485,
+          "fdr": 0.6332,
+          "selective_acc": 0.3668
+        },
+        {
+          "coverage": 0.7694,
+          "fdr": 0.6427,
+          "selective_acc": 0.3573
+        },
+        {
+          "coverage": 0.7904,
+          "fdr": 0.6518,
+          "selective_acc": 0.3482
+        },
+        {
+          "coverage": 0.8113,
+          "fdr": 0.6604,
+          "selective_acc": 0.3396
+        },
+        {
+          "coverage": 0.8322,
+          "fdr": 0.6686,
+          "selective_acc": 0.3314
+        },
+        {
+          "coverage": 0.8532,
+          "fdr": 0.6767,
+          "selective_acc": 0.3233
+        },
+        {
+          "coverage": 0.8741,
+          "fdr": 0.6845,
+          "selective_acc": 0.3155
+        },
+        {
+          "coverage": 0.895,
+          "fdr": 0.6919,
+          "selective_acc": 0.3081
+        },
+        {
+          "coverage": 0.916,
+          "fdr": 0.6989,
+          "selective_acc": 0.3011
+        },
+        {
+          "coverage": 0.9369,
+          "fdr": 0.7056,
+          "selective_acc": 0.2944
+        },
+        {
+          "coverage": 0.9578,
+          "fdr": 0.7121,
+          "selective_acc": 0.2879
+        },
+        {
+          "coverage": 0.9788,
+          "fdr": 0.7182,
+          "selective_acc": 0.2818
+        },
+        {
+          "coverage": 1.0,
+          "fdr": 0.7242,
+          "selective_acc": 0.2758
+        }
+      ]
+    },
+    "VSEARCH_genus": {
+      "aurc": 0.1775,
+      "points": [
+        {
+          "coverage": 0.1029,
+          "fdr": 0.0059,
+          "selective_acc": 0.9941
+        },
+        {
+          "coverage": 0.1927,
+          "fdr": 0.0063,
+          "selective_acc": 0.9937
+        },
+        {
+          "coverage": 0.2321,
+          "fdr": 0.0078,
+          "selective_acc": 0.9922
+        },
+        {
+          "coverage": 0.2542,
+          "fdr": 0.0095,
+          "selective_acc": 0.9905
+        },
+        {
+          "coverage": 0.2697,
+          "fdr": 0.0101,
+          "selective_acc": 0.9899
+        },
+        {
+          "coverage": 0.2897,
+          "fdr": 0.0105,
+          "selective_acc": 0.9895
+        },
+        {
+          "coverage": 0.3104,
+          "fdr": 0.0108,
+          "selective_acc": 0.9892
+        },
+        {
+          "coverage": 0.3295,
+          "fdr": 0.0184,
+          "selective_acc": 0.9816
+        },
+        {
+          "coverage": 0.3553,
+          "fdr": 0.0205,
+          "selective_acc": 0.9795
+        },
+        {
+          "coverage": 0.378,
+          "fdr": 0.0337,
+          "selective_acc": 0.9663
+        },
+        {
+          "coverage": 0.3941,
+          "fdr": 0.0477,
+          "selective_acc": 0.9523
+        },
+        {
+          "coverage": 0.4172,
+          "fdr": 0.0611,
+          "selective_acc": 0.9389
+        },
+        {
+          "coverage": 0.4393,
+          "fdr": 0.0773,
+          "selective_acc": 0.9227
+        },
+        {
+          "coverage": 0.4584,
+          "fdr": 0.0893,
+          "selective_acc": 0.9107
+        },
+        {
+          "coverage": 0.4879,
+          "fdr": 0.1113,
+          "selective_acc": 0.8887
+        },
+        {
+          "coverage": 0.5046,
+          "fdr": 0.1239,
+          "selective_acc": 0.8761
+        },
+        {
+          "coverage": 0.5312,
+          "fdr": 0.1422,
+          "selective_acc": 0.8578
+        },
+        {
+          "coverage": 0.5564,
+          "fdr": 0.1598,
+          "selective_acc": 0.8402
+        },
+        {
+          "coverage": 0.5762,
+          "fdr": 0.1738,
+          "selective_acc": 0.8262
+        },
+        {
+          "coverage": 0.5959,
+          "fdr": 0.1858,
+          "selective_acc": 0.8142
+        },
+        {
+          "coverage": 0.6208,
+          "fdr": 0.2077,
+          "selective_acc": 0.7923
+        },
+        {
+          "coverage": 0.6402,
+          "fdr": 0.2218,
+          "selective_acc": 0.7782
+        },
+        {
+          "coverage": 0.6654,
+          "fdr": 0.2421,
+          "selective_acc": 0.7579
+        },
+        {
+          "coverage": 0.6911,
+          "fdr": 0.2651,
+          "selective_acc": 0.7349
+        },
+        {
+          "coverage": 0.7093,
+          "fdr": 0.2789,
+          "selective_acc": 0.7211
+        },
+        {
+          "coverage": 0.7309,
+          "fdr": 0.2956,
+          "selective_acc": 0.7044
+        },
+        {
+          "coverage": 0.7603,
+          "fdr": 0.316,
+          "selective_acc": 0.684
+        },
+        {
+          "coverage": 0.7852,
+          "fdr": 0.3288,
+          "selective_acc": 0.6712
+        },
+        {
+          "coverage": 0.8067,
+          "fdr": 0.3411,
+          "selective_acc": 0.6589
+        },
+        {
+          "coverage": 0.8316,
+          "fdr": 0.355,
+          "selective_acc": 0.645
+        },
+        {
+          "coverage": 0.8553,
+          "fdr": 0.3668,
+          "selective_acc": 0.6332
+        },
+        {
+          "coverage": 0.882,
+          "fdr": 0.3801,
+          "selective_acc": 0.6199
+        },
+        {
+          "coverage": 0.9056,
+          "fdr": 0.3889,
+          "selective_acc": 0.6111
+        },
+        {
+          "coverage": 0.9284,
+          "fdr": 0.4,
+          "selective_acc": 0.6
+        },
+        {
+          "coverage": 0.9436,
+          "fdr": 0.4084,
+          "selective_acc": 0.5916
+        },
+        {
+          "coverage": 0.96,
+          "fdr": 0.4172,
+          "selective_acc": 0.5828
+        },
+        {
+          "coverage": 0.9794,
+          "fdr": 0.4278,
+          "selective_acc": 0.5722
+        },
+        {
+          "coverage": 1.0,
+          "fdr": 0.4363,
+          "selective_acc": 0.5637
+        }
+      ]
+    },
+    "SINTAX_genus": {
+      "aurc": 0.2079,
+      "points": [
+        {
+          "coverage": 0.3307,
+          "fdr": 0.0119,
+          "selective_acc": 0.9881
+        },
+        {
+          "coverage": 0.351,
+          "fdr": 0.013,
+          "selective_acc": 0.987
+        },
+        {
+          "coverage": 0.3717,
+          "fdr": 0.0171,
+          "selective_acc": 0.9829
+        },
+        {
+          "coverage": 0.3923,
+          "fdr": 0.0193,
+          "selective_acc": 0.9807
+        },
+        {
+          "coverage": 0.4141,
+          "fdr": 0.0249,
+          "selective_acc": 0.9751
+        },
+        {
+          "coverage": 0.436,
+          "fdr": 0.0299,
+          "selective_acc": 0.9701
+        },
+        {
+          "coverage": 0.4572,
+          "fdr": 0.0358,
+          "selective_acc": 0.9642
+        },
+        {
+          "coverage": 0.4772,
+          "fdr": 0.0496,
+          "selective_acc": 0.9504
+        },
+        {
+          "coverage": 0.4985,
+          "fdr": 0.0645,
+          "selective_acc": 0.9355
+        },
+        {
+          "coverage": 0.52,
+          "fdr": 0.0817,
+          "selective_acc": 0.9183
+        },
+        {
+          "coverage": 0.5449,
+          "fdr": 0.1069,
+          "selective_acc": 0.8931
+        },
+        {
+          "coverage": 0.5628,
+          "fdr": 0.1202,
+          "selective_acc": 0.8798
+        },
+        {
+          "coverage": 0.585,
+          "fdr": 0.1369,
+          "selective_acc": 0.8631
+        },
+        {
+          "coverage": 0.6083,
+          "fdr": 0.1556,
+          "selective_acc": 0.8444
+        },
+        {
+          "coverage": 0.6377,
+          "fdr": 0.1822,
+          "selective_acc": 0.8178
+        },
+        {
+          "coverage": 0.6581,
+          "fdr": 0.2019,
+          "selective_acc": 0.7981
+        },
+        {
+          "coverage": 0.6808,
+          "fdr": 0.2219,
+          "selective_acc": 0.7781
+        },
+        {
+          "coverage": 0.7054,
+          "fdr": 0.2426,
+          "selective_acc": 0.7574
+        },
+        {
+          "coverage": 0.7303,
+          "fdr": 0.2634,
+          "selective_acc": 0.7366
+        },
+        {
+          "coverage": 0.7576,
+          "fdr": 0.2823,
+          "selective_acc": 0.7177
+        },
+        {
+          "coverage": 0.784,
+          "fdr": 0.3026,
+          "selective_acc": 0.6974
+        },
+        {
+          "coverage": 0.8116,
+          "fdr": 0.3226,
+          "selective_acc": 0.6774
+        },
+        {
+          "coverage": 0.841,
+          "fdr": 0.3449,
+          "selective_acc": 0.6551
+        },
+        {
+          "coverage": 0.8744,
+          "fdr": 0.3661,
+          "selective_acc": 0.6339
+        },
+        {
+          "coverage": 0.9078,
+          "fdr": 0.388,
+          "selective_acc": 0.612
+        },
+        {
+          "coverage": 0.9348,
+          "fdr": 0.4054,
+          "selective_acc": 0.5946
+        },
+        {
+          "coverage": 0.9596,
+          "fdr": 0.4202,
+          "selective_acc": 0.5798
+        },
+        {
+          "coverage": 0.9797,
+          "fdr": 0.4317,
+          "selective_acc": 0.5683
+        },
+        {
+          "coverage": 1.0,
+          "fdr": 0.4433,
+          "selective_acc": 0.5567
+        }
+      ]
+    },
+    "RDP_genus": {
+      "aurc": 0.229,
+      "points": [
+        {
+          "coverage": 0.3356,
+          "fdr": 0.0118,
+          "selective_acc": 0.9882
+        },
+        {
+          "coverage": 0.3525,
+          "fdr": 0.0155,
+          "selective_acc": 0.9845
+        },
+        {
+          "coverage": 0.3729,
+          "fdr": 0.0171,
+          "selective_acc": 0.9829
+        },
+        {
+          "coverage": 0.3941,
+          "fdr": 0.0177,
+          "selective_acc": 0.9823
+        },
+        {
+          "coverage": 0.4144,
+          "fdr": 0.0212,
+          "selective_acc": 0.9788
+        },
+        {
+          "coverage": 0.4375,
+          "fdr": 0.0236,
+          "selective_acc": 0.9764
+        },
+        {
+          "coverage": 0.4557,
+          "fdr": 0.0273,
+          "selective_acc": 0.9727
+        },
+        {
+          "coverage": 0.4763,
+          "fdr": 0.0363,
+          "selective_acc": 0.9637
+        },
+        {
+          "coverage": 0.4985,
+          "fdr": 0.0548,
+          "selective_acc": 0.9452
+        },
+        {
+          "coverage": 0.5212,
+          "fdr": 0.0757,
+          "selective_acc": 0.9243
+        },
+        {
+          "coverage": 0.5413,
+          "fdr": 0.097,
+          "selective_acc": 0.903
+        },
+        {
+          "coverage": 0.5607,
+          "fdr": 0.1185,
+          "selective_acc": 0.8815
+        },
+        {
+          "coverage": 0.5853,
+          "fdr": 0.1462,
+          "selective_acc": 0.8538
+        },
+        {
+          "coverage": 0.6092,
+          "fdr": 0.1748,
+          "selective_acc": 0.8252
+        },
+        {
+          "coverage": 0.6305,
+          "fdr": 0.1983,
+          "selective_acc": 0.8017
+        },
+        {
+          "coverage": 0.6559,
+          "fdr": 0.2248,
+          "selective_acc": 0.7752
+        },
+        {
+          "coverage": 0.6693,
+          "fdr": 0.2389,
+          "selective_acc": 0.7611
+        },
+        {
+          "coverage": 0.7002,
+          "fdr": 0.2691,
+          "selective_acc": 0.7309
+        },
+        {
+          "coverage": 0.7151,
+          "fdr": 0.2826,
+          "selective_acc": 0.7174
+        },
+        {
+          "coverage": 0.7345,
+          "fdr": 0.2999,
+          "selective_acc": 0.7001
+        },
+        {
+          "coverage": 0.7546,
+          "fdr": 0.3181,
+          "selective_acc": 0.6819
+        },
+        {
+          "coverage": 0.7725,
+          "fdr": 0.3323,
+          "selective_acc": 0.6677
+        },
+        {
+          "coverage": 0.7919,
+          "fdr": 0.3483,
+          "selective_acc": 0.6517
+        },
+        {
+          "coverage": 0.8143,
+          "fdr": 0.3662,
+          "selective_acc": 0.6338
+        },
+        {
+          "coverage": 0.8343,
+          "fdr": 0.38,
+          "selective_acc": 0.62
+        },
+        {
+          "coverage": 0.861,
+          "fdr": 0.3978,
+          "selective_acc": 0.6022
+        },
+        {
+          "coverage": 0.8862,
+          "fdr": 0.4146,
+          "selective_acc": 0.5854
+        },
+        {
+          "coverage": 0.9093,
+          "fdr": 0.4294,
+          "selective_acc": 0.5706
+        },
+        {
+          "coverage": 0.9299,
+          "fdr": 0.4414,
+          "selective_acc": 0.5586
+        },
+        {
+          "coverage": 0.9512,
+          "fdr": 0.4533,
+          "selective_acc": 0.5467
+        },
+        {
+          "coverage": 0.97,
+          "fdr": 0.4639,
+          "selective_acc": 0.5361
+        },
+        {
+          "coverage": 0.9876,
+          "fdr": 0.4731,
+          "selective_acc": 0.5269
+        },
+        {
+          "coverage": 1.0,
+          "fdr": 0.4797,
+          "selective_acc": 0.5203
+        }
+      ]
+    },
+    "CoordLoRA_genus": {
+      "aurc": 0.1752,
+      "points": [
+        {
+          "coverage": 0.0152,
+          "fdr": 0.0,
+          "selective_acc": 1.0
+        },
+        {
+          "coverage": 0.0361,
+          "fdr": 0.0,
+          "selective_acc": 1.0
+        },
+        {
+          "coverage": 0.057,
+          "fdr": 0.0053,
+          "selective_acc": 0.9947
+        },
+        {
+          "coverage": 0.078,
+          "fdr": 0.0039,
+          "selective_acc": 0.9961
+        },
+        {
+          "coverage": 0.0989,
+          "fdr": 0.0031,
+          "selective_acc": 0.9969
+        },
+        {
+          "coverage": 0.1198,
+          "fdr": 0.0051,
+          "selective_acc": 0.9949
+        },
+        {
+          "coverage": 0.1408,
+          "fdr": 0.0065,
+          "selective_acc": 0.9935
+        },
+        {
+          "coverage": 0.1617,
+          "fdr": 0.0094,
+          "selective_acc": 0.9906
+        },
+        {
+          "coverage": 0.1826,
+          "fdr": 0.0116,
+          "selective_acc": 0.9884
+        },
+        {
+          "coverage": 0.2036,
+          "fdr": 0.0119,
+          "selective_acc": 0.9881
+        },
+        {
+          "coverage": 0.2245,
+          "fdr": 0.0135,
+          "selective_acc": 0.9865
+        },
+        {
+          "coverage": 0.2458,
+          "fdr": 0.0123,
+          "selective_acc": 0.9877
+        },
+        {
+          "coverage": 0.2667,
+          "fdr": 0.0125,
+          "selective_acc": 0.9875
+        },
+        {
+          "coverage": 0.2876,
+          "fdr": 0.0116,
+          "selective_acc": 0.9884
+        },
+        {
+          "coverage": 0.3086,
+          "fdr": 0.0147,
+          "selective_acc": 0.9853
+        },
+        {
+          "coverage": 0.3295,
+          "fdr": 0.0157,
+          "selective_acc": 0.9843
+        },
+        {
+          "coverage": 0.3507,
+          "fdr": 0.019,
+          "selective_acc": 0.981
+        },
+        {
+          "coverage": 0.3714,
+          "fdr": 0.0253,
+          "selective_acc": 0.9747
+        },
+        {
+          "coverage": 0.3923,
+          "fdr": 0.0333,
+          "selective_acc": 0.9667
+        },
+        {
+          "coverage": 0.4138,
+          "fdr": 0.0411,
+          "selective_acc": 0.9589
+        },
+        {
+          "coverage": 0.4342,
+          "fdr": 0.0559,
+          "selective_acc": 0.9441
+        },
+        {
+          "coverage": 0.4551,
+          "fdr": 0.0733,
+          "selective_acc": 0.9267
+        },
+        {
+          "coverage": 0.476,
+          "fdr": 0.0937,
+          "selective_acc": 0.9063
+        },
+        {
+          "coverage": 0.497,
+          "fdr": 0.1172,
+          "selective_acc": 0.8828
+        },
+        {
+          "coverage": 0.5185,
+          "fdr": 0.1451,
+          "selective_acc": 0.8549
+        },
+        {
+          "coverage": 0.5388,
+          "fdr": 0.1633,
+          "selective_acc": 0.8367
+        },
+        {
+          "coverage": 0.5598,
+          "fdr": 0.1789,
+          "selective_acc": 0.8211
+        },
+        {
+          "coverage": 0.5807,
+          "fdr": 0.2022,
+          "selective_acc": 0.7978
+        },
+        {
+          "coverage": 0.6016,
+          "fdr": 0.2184,
+          "selective_acc": 0.7816
+        },
+        {
+          "coverage": 0.6229,
+          "fdr": 0.2377,
+          "selective_acc": 0.7623
+        },
+        {
+          "coverage": 0.6438,
+          "fdr": 0.2568,
+          "selective_acc": 0.7432
+        },
+        {
+          "coverage": 0.665,
+          "fdr": 0.2751,
+          "selective_acc": 0.7249
+        },
+        {
+          "coverage": 0.6857,
+          "fdr": 0.2912,
+          "selective_acc": 0.7088
+        },
+        {
+          "coverage": 0.7066,
+          "fdr": 0.3074,
+          "selective_acc": 0.6926
+        },
+        {
+          "coverage": 0.7275,
+          "fdr": 0.3198,
+          "selective_acc": 0.6802
+        },
+        {
+          "coverage": 0.7491,
+          "fdr": 0.3345,
+          "selective_acc": 0.6655
+        },
+        {
+          "coverage": 0.7694,
+          "fdr": 0.3478,
+          "selective_acc": 0.6522
+        },
+        {
+          "coverage": 0.7904,
+          "fdr": 0.3574,
+          "selective_acc": 0.6426
+        },
+        {
+          "coverage": 0.8113,
+          "fdr": 0.3687,
+          "selective_acc": 0.6313
+        },
+        {
+          "coverage": 0.8322,
+          "fdr": 0.3817,
+          "selective_acc": 0.6183
+        },
+        {
+          "coverage": 0.8532,
+          "fdr": 0.3944,
+          "selective_acc": 0.6056
+        },
+        {
+          "coverage": 0.8741,
+          "fdr": 0.4072,
+          "selective_acc": 0.5928
+        },
+        {
+          "coverage": 0.895,
+          "fdr": 0.4183,
+          "selective_acc": 0.5817
+        },
+        {
+          "coverage": 0.916,
+          "fdr": 0.4299,
+          "selective_acc": 0.5701
+        },
+        {
+          "coverage": 0.9369,
+          "fdr": 0.442,
+          "selective_acc": 0.558
+        },
+        {
+          "coverage": 0.9578,
+          "fdr": 0.4539,
+          "selective_acc": 0.5461
+        },
+        {
+          "coverage": 0.9788,
+          "fdr": 0.4656,
+          "selective_acc": 0.5344
+        },
+        {
+          "coverage": 1.0,
+          "fdr": 0.4766,
+          "selective_acc": 0.5234
+        }
+      ]
+    }
+  }
+}
