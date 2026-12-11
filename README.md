@@ -15,16 +15,16 @@
 
 ## Overview
 
-`CodonConformal-COI` is a CPU-only Python framework for Coleoptera mitochondrial `COI-5P` DNA barcoding and short-amplicon metabarcoding (`Leray 313 bp`, `BF3/BR2 418 bp`, `Folmer 658 bp`, and heterogeneous primer-trimmed mini-barcodes `>= 250 bp`):
+`CodonConformal-COI` is a codon-explicit, non-neural Python framework for Coleoptera mitochondrial `COI-5P` DNA barcoding and short-amplicon metabarcoding (`Leray 313 bp`, `BF3/BR2 418 bp`, `Folmer 658 bp`, and heterogeneous primer-trimmed mini-barcodes `>= 250 bp`):
 
 1. **Blind 219-Site `COX1` Amino-Acid PSSM Coordinate Anchoring:** Recovers 0-based Folmer nucleotide coordinates without primer metadata (`93.3%` exact 0-bp and `94.5%` within 3-bp concordance with full Smith–Waterman protein alignment across `343` deposited wet-lab mini-barcodes; `100.0%` on canonical `313/418/658 bp` slices), resolving coordinate mismatch when internal fragments of mixed or unknown primer windows are queried against full-length `658 bp` references.
 2. **Pre-Phylogenetic Artefact Gate:** Combines Invertebrate Mitochondrial Code (`Table 5`) open-reading-frame screening, `VSEARCH UCHIME-ref` chimera filtering, and an unsupervised 219-site `COX1` PSSM + transmembrane `GC1/GC2` score calibrated on mitochondrial calibration haplotypes (`96.2%` quantile) to screen cryptic in-frame nuclear pseudogenes (NUMTs) upstream of multi-sample read-abundance filters (`metaMATE` / `MRCT`).
-3. **Beta-Posterior Target-FDR Calibration & Heuristic Saerens–EM Label-Shift Weighting:** Targets a user-specified False Discovery Rate (`alpha`, default `5%`, `1 - delta = 0.85`) top-down across `Family -> Genus -> Species` using singleton-safe sister-taxon codon margins fused with CPU congeneric 8-mer profiles, with optional unlabeled Saerens–EM weighting under biogeographic novelty shift.
+3. **Beta-Posterior Target-FDR Calibration & Heuristic Saerens–EM Label-Shift Weighting:** Targets a user-specified False Discovery Rate (`alpha`, default `5%`, `1 - delta = 0.85`) top-down across `Family -> Genus -> Species` using singleton-safe sister-taxon codon margins fused with congeneric 8-mer profiles, with optional unlabeled Saerens–EM weighting under biogeographic novelty shift.
 4. **Tree-Independent at Runtime, Tree-Ready Downstream (`--export-dark-taxa-dir`):** Exports authenticated dark-taxa haplotypes (abstained conservatively at Species or Genus) into family-partitioned FASTA files ready for downstream phylogenetic placement onto curated multi-gene Coleoptera mitogenome backbones (e.g., `EPA-ng` / `IQ-TREE`).
 
 ---
 
-## Installation (CPU only; macOS, Linux, Windows WSL)
+## Installation (macOS, Linux, Windows WSL)
 
 Requires Python 3.11-3.13, [`uv`](https://docs.astral.sh/uv/) and `vsearch` on `PATH` (`brew install vsearch` or `conda install -c bioconda vsearch`).
 

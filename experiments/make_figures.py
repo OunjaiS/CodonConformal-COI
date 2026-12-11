@@ -69,8 +69,8 @@ def make_fig1(df_bench: pd.DataFrame, res_a: pd.DataFrame, out_dir: Path) -> Non
     series = [
         ("BarcodeBERT_Vanilla_Top1", "BarcodeBERT (Vanilla, Full-Length Reference)", "#CC79A7", "--", "o"),
         ("BarcodeBERT_PSSM_Aligned_Top1", "BarcodeBERT (Zero-Shot PSSM-Anchored)", "#009E73", "-.", "s"),
-        ("CoordLoRA_BarcodeBERT_Top1", "Coord-LoRA BarcodeBERT (GPU Fine-Tuned)", "#0072B2", "--", "v"),
-        ("CodonConformal_Top1_Blind", "CodonConformal-COI (CPU-Only Blind, Ours)", "#D55E00", "-", "^"),
+        ("CoordLoRA_BarcodeBERT_Top1", "Coord-LoRA BarcodeBERT (LoRA Fine-Tuned)", "#0072B2", "--", "v"),
+        ("CodonConformal_Top1_Blind", "CodonConformal-COI (Codon-Explicit Blind, Ours)", "#D55E00", "-", "^"),
         ("VSEARCH_LCA", "VSEARCH + LCA (97% Cutoff)", "#56B4E9", ":", "d"),
     ]
     x = np.arange(len(amps))
@@ -101,13 +101,13 @@ def make_fig2(res_a: pd.DataFrame, diag_json: dict, out_dir: Path) -> None:
 
     curves = diag_json["aurc_curves"]
     sp_series = [
-        ("CodonConformal_species", "CodonConformal-COI (CPU)", "#D55E00", "-"),
+        ("CodonConformal_species", "CodonConformal-COI (Ours)", "#D55E00", "-"),
         ("VSEARCH_species", "Conformal-VSEARCH", "#56B4E9", "-."),
         ("RDP_species", "Conformal-RDP 8-mer", "#009E73", ":"),
         ("SINTAX_species", "Conformal-SINTAX", "#E69F00", "--"),
     ]
     if "CoordLoRA_species" in curves:
-        sp_series.insert(1, ("CoordLoRA_species", "Coord-LoRA BERT (GPU)", "#0072B2", "--"))
+        sp_series.insert(1, ("CoordLoRA_species", "Coord-LoRA BarcodeBERT", "#0072B2", "--"))
     for key, base_lbl, col, ls in sp_series:
         if key not in curves:
             continue
@@ -123,8 +123,8 @@ def make_fig2(res_a: pd.DataFrame, diag_json: dict, out_dir: Path) -> None:
     ax0.grid(alpha=0.25)
 
     for key, lbl, col, ls in [
-        ("CodonConformal_genus", f"CodonConformal-COI (CPU) [AURC={curves['CodonConformal_genus']['aurc']:.3f}]", "#D55E00", "-"),
-        ("CoordLoRA_genus", f"Coord-LoRA BERT (GPU) [AURC={curves['CoordLoRA_genus']['aurc']:.3f}]", "#0072B2", "--"),
+        ("CodonConformal_genus", f"CodonConformal-COI (Ours) [AURC={curves['CodonConformal_genus']['aurc']:.3f}]", "#D55E00", "-"),
+        ("CoordLoRA_genus", f"Coord-LoRA BarcodeBERT [AURC={curves['CoordLoRA_genus']['aurc']:.3f}]", "#0072B2", "--"),
         ("VSEARCH_genus", f"Conformal-VSEARCH [AURC={curves['VSEARCH_genus']['aurc']:.3f}]", "#56B4E9", "-."),
         ("RDP_genus", f"Conformal-RDP 8-mer [AURC={curves['RDP_genus']['aurc']:.3f}]", "#009E73", ":"),
         ("SINTAX_genus", f"Conformal-SINTAX [AURC={curves['SINTAX_genus']['aurc']:.3f}]", "#E69F00", "--"),
@@ -147,7 +147,7 @@ def make_fig2(res_a: pd.DataFrame, diag_json: dict, out_dir: Path) -> None:
         ("VSEARCH_CRC_5pct", "Conformal-VSEARCH (5%)", "#56B4E9"),
         ("RDP_CRC_5pct", "Conformal-RDP 8-mer (5%)", "#009E73"),
         ("SINTAX_CRC_5pct", "Conformal-SINTAX (5%)", "#E69F00"),
-        ("CoordLoRA_BarcodeBERT_CRC_5pct", "Coord-LoRA BERT (5%, GPU)", "#0072B2"),
+        ("CoordLoRA_BarcodeBERT_CRC_5pct", "Coord-LoRA BarcodeBERT (5%)", "#0072B2"),
         ("CodonConformal_CRC_5pct", "CodonConformal-COI (5%, Ours)", "#D55E00"),
     ]
     for j, (mkey, lbl, col) in enumerate(bar_methods):
@@ -181,7 +181,7 @@ def make_fig3(boot_df: pd.DataFrame, ab_df: pd.DataFrame, out_dir: Path) -> None
         ("VSEARCH_CRC_5pct", "genus", "Conformal-VSEARCH (5% Target) [Genus]"),
         ("SINTAX_CRC_5pct", "genus", "Conformal-SINTAX (5% Target) [Genus]"),
         ("RDP_CRC_5pct", "genus", "Conformal-RDP 8-mer (5% Target) [Genus]"),
-        ("CoordLoRA_BarcodeBERT_CRC_5pct", "genus", "Coord-LoRA BERT (5% Target, GPU) [Genus]"),
+        ("CoordLoRA_BarcodeBERT_CRC_5pct", "genus", "Coord-LoRA BarcodeBERT (5% Target) [Genus]"),
     ]
     rows_plot = []
     for bname, rk, disp in ordered_pairs:
@@ -221,9 +221,9 @@ def make_fig3(boot_df: pd.DataFrame, ab_df: pd.DataFrame, out_dir: Path) -> None
         "A1: Overall\nNT",
         "A2: + Codon\nPos12/3",
         "A3: + Table-5\nAA",
-        "A4: + 8-mer\n(CPU Full)",
-        "A5: + Frozen\nBERT (GPU)",
-        "A6: + LoRA\nBERT (GPU)",
+        "A4: + 8-mer\n(Full Model)",
+        "A5: + Frozen\nBERT (29.1M)",
+        "A6: + LoRA\nBERT (29.1M)",
     ]
     xa = np.arange(len(stages))
     sub_ab = ab_df[ab_df["amplicon"] == "leray_313"]
@@ -231,7 +231,7 @@ def make_fig3(boot_df: pd.DataFrame, ab_df: pd.DataFrame, out_dir: Path) -> None
     gn_h = [float(sub_ab[(sub_ab["ablation_stage"] == s) & (sub_ab["rank"] == "genus")]["crc5_harmonic_h_score"].iloc[0]) * 100 for s in stages]
     ax2.plot(xa, sp_h, marker="o", linewidth=2.1, color="#D55E00", label="Species H-Score (5% Target Calibration)")
     ax2.plot(xa, gn_h, marker="s", linewidth=2.1, color="#0072B2", label="Genus H-Score (5% Target Calibration)")
-    ax2.axvline(3.5, color="#009E73", linestyle=":", linewidth=1.4, label="CPU-Only (A1-A4) vs. Neural (A5-A6)")
+    ax2.axvline(3.5, color="#009E73", linestyle=":", linewidth=1.4, label="Non-Neural (A1-A4) vs. Neural (A5-A6)")
     ax2.set_xticks(xa)
     ax2.set_xticklabels(st_lbls, fontsize=7.6)
     ax2.set_ylim(max(0.0, min(sp_h + gn_h) - 8), min(100.0, max(sp_h + gn_h) + 8))
