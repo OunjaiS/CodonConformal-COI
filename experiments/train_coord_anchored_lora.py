@@ -11,9 +11,9 @@ self-attention and projection head to partial 5'-masked mini-barcodes and realis
 
 from __future__ import annotations
 
-from pathlib import Path
 import sys
 import time
+from pathlib import Path
 
 import numpy as np
 import pandas as pd

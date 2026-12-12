@@ -18,8 +18,8 @@ from __future__ import annotations
 
 import hashlib
 import json
-from pathlib import Path
 import sys
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -29,8 +29,10 @@ from sklearn.preprocessing import StandardScaler
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from experiments.run_v3b_calibration_and_numt_cleanup import fit_codon_conformal_hybrid  # noqa: E402
+from experiments.lib.data.amplicon_slicer import translate_table5_safe  # noqa: E402
+from experiments.lib.evaluation.conformal_hierarchy import compute_rank_metrics  # noqa: E402
 from experiments.lib.evaluation.prior_shift_conformal import calibrate_prior_shift_fdr_threshold  # noqa: E402
+from experiments.lib.models.rdp_uchime_baselines import RDPNaiveBayes8mer, run_vsearch_uchime_ref  # noqa: E402
 from experiments.run_v3_benchmark import (  # noqa: E402
     AA_TO_IDX,
     RANKS_V3,
@@ -41,10 +43,8 @@ from experiments.run_v3_benchmark import (  # noqa: E402
     pssm_blind_anchor_batch,
     pssm_blind_anchor_single,
 )
+from experiments.run_v3b_calibration_and_numt_cleanup import fit_codon_conformal_hybrid  # noqa: E402
 from experiments.run_v4_protocols_abc import _window_has_stop_or_frameshift  # noqa: E402
-from experiments.lib.data.amplicon_slicer import translate_table5_safe  # noqa: E402
-from experiments.lib.evaluation.conformal_hierarchy import compute_rank_metrics  # noqa: E402
-from experiments.lib.models.rdp_uchime_baselines import RDPNaiveBayes8mer, run_vsearch_uchime_ref  # noqa: E402
 
 
 def sha256_file(p: Path) -> str:

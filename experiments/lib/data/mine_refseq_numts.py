@@ -15,13 +15,12 @@ from __future__ import annotations
 import argparse
 import gzip
 import json
-from pathlib import Path
 import shutil
 import subprocess
 import sys
 import tempfile
+from pathlib import Path
 from typing import Any
-import urllib.request
 
 import pandas as pd
 
@@ -192,7 +191,7 @@ def mine_numts_from_assemblies(
 
                 raw_hits: list[dict[str, Any]] = []
                 if blast_tsv.exists():
-                    with open(blast_tsv, "r", encoding="utf-8") as fb:
+                    with open(blast_tsv, encoding="utf-8") as fb:
                         for line in fb:
                             cols = line.rstrip("\n").split("\t")
                             if len(cols) < 13:

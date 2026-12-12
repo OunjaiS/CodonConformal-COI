@@ -18,20 +18,24 @@ Resolves every peer-review audit item with 100% mathematical & code-to-manuscrip
 from __future__ import annotations
 
 import json
-from pathlib import Path
 import sys
 import time
+from pathlib import Path
 
-from Bio.Seq import Seq
 import numpy as np
 import pandas as pd
-from sklearn.metrics import average_precision_score, roc_auc_score
 import torch
+from Bio.Seq import Seq
+from sklearn.metrics import average_precision_score, roc_auc_score
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from experiments.run_v3b_calibration_and_numt_cleanup import fit_codon_conformal_hybrid  # noqa: E402
+from experiments.lib.data.amplicon_slicer import _ALIGNER, TRIBOLIUM_FOLMER_219AA, translate_table5_safe  # noqa: E402
+from experiments.lib.evaluation.conformal_hierarchy import compute_rank_metrics, paired_cluster_bootstrap_ci  # noqa: E402
+from experiments.lib.models.barcodebert_diagnostics import BarcodeBertEmbedder  # noqa: E402
+from experiments.lib.models.rdp_uchime_baselines import RDPNaiveBayes8mer, run_vsearch_uchime_ref  # noqa: E402
+from experiments.lib.models.vsearch_baselines import run_vsearch_lca, run_vsearch_sintax  # noqa: E402
 from experiments.run_v3_benchmark import (  # noqa: E402
     AA_TO_IDX,
     RANKS_V3,
@@ -46,11 +50,7 @@ from experiments.run_v3_benchmark import (  # noqa: E402
     pssm_blind_anchor_batch,
     pssm_blind_anchor_single,
 )
-from experiments.lib.data.amplicon_slicer import TRIBOLIUM_FOLMER_219AA, _ALIGNER, translate_table5_safe  # noqa: E402
-from experiments.lib.evaluation.conformal_hierarchy import compute_rank_metrics, paired_cluster_bootstrap_ci  # noqa: E402
-from experiments.lib.models.barcodebert_diagnostics import BarcodeBertEmbedder  # noqa: E402
-from experiments.lib.models.rdp_uchime_baselines import RDPNaiveBayes8mer, run_vsearch_uchime_ref  # noqa: E402
-from experiments.lib.models.vsearch_baselines import run_vsearch_lca, run_vsearch_sintax  # noqa: E402
+from experiments.run_v3b_calibration_and_numt_cleanup import fit_codon_conformal_hybrid  # noqa: E402
 
 
 def _window_has_stop_or_frameshift(raw_seq: str) -> bool:
@@ -252,8 +252,12 @@ def main() -> None:
     pd.DataFrame(noise_rows).to_csv(tdir / "V3_Noise_and_PrimerJitter_StressTest.csv", index=False)
 
     # 10,000x Species-Cluster Paired Bootstrap CIs
-    h_fn = lambda p, t, ir: compute_rank_metrics(p, t, ir)["harmonic_h_score"]
-    f_fn = lambda p, t, ir: compute_rank_metrics(p, t, ir)["empirical_fdr"]
+    def h_fn(p, t, ir):
+        return compute_rank_metrics(p, t, ir)["harmonic_h_score"]
+
+    def f_fn(p, t, ir):
+        return compute_rank_metrics(p, t, ir)["empirical_fdr"]
+
     boot_rows = []
     for amp in ("leray_313", "bf3_br2_418", "folmer_658"):
         sa = full_pa[full_pa["amplicon"] == amp]

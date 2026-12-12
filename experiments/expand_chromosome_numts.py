@@ -9,13 +9,13 @@ and merges with the 27 RefSeq assemblies into `coleoptera_52genomes_nuclear_numt
 from __future__ import annotations
 
 import json
-from pathlib import Path
 import shutil
 import subprocess
 import sys
 import tempfile
-from typing import Any
 import urllib.request
+from pathlib import Path
+from typing import Any
 
 import pandas as pd
 

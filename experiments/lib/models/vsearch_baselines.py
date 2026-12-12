@@ -7,13 +7,13 @@ run reproducibly on 8 Apple M1 cores at full native speed.
 
 from __future__ import annotations
 
-from collections import Counter
-from pathlib import Path
 import re
 import subprocess
 import tempfile
-import pandas as pd
+from collections import Counter
+from pathlib import Path
 
+import pandas as pd
 
 RANK_IDENTITY_CUTOFFS = {
     "species": 97.0,
@@ -91,7 +91,7 @@ def run_vsearch_sintax(
         )
 
         parsed: dict[int, dict[str, object]] = {}
-        with open(out_tsv, "r", encoding="utf-8") as fo:
+        with open(out_tsv, encoding="utf-8") as fo:
             for line in fo:
                 cols = line.rstrip("\n").split("\t")
                 q_idx = int(cols[0].split("|")[0][1:])
@@ -193,7 +193,7 @@ def run_vsearch_lca(
 
         hits_by_q: dict[int, list[tuple[str, float]]] = {}
         if out_b6.exists():
-            with open(out_b6, "r", encoding="utf-8") as fb:
+            with open(out_b6, encoding="utf-8") as fb:
                 for line in fb:
                     cols = line.rstrip("\n").split("\t")
                     qi = int(cols[0][1:])

@@ -17,8 +17,8 @@ from __future__ import annotations
 
 import hashlib
 import json
-from pathlib import Path
 import sys
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -26,24 +26,23 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from experiments.run_v3b_calibration_and_numt_cleanup import fit_codon_conformal_hybrid  # noqa: E402
+from experiments.lib.data.amplicon_slicer import translate_table5_safe  # noqa: E402
+from experiments.lib.evaluation.conformal_hierarchy import compute_rank_metrics  # noqa: E402
+from experiments.lib.models.rdp_uchime_baselines import RDPNaiveBayes8mer  # noqa: E402
+from experiments.lib.models.vsearch_baselines import run_vsearch_lca  # noqa: E402
 from experiments.run_v3_benchmark import (  # noqa: E402
     AA_TO_IDX,
     RANKS_V3,
     assign_hierarchically_v3,
     calibrate_beta_ucb_fdr_threshold,
-    compute_aurc,
     extract_codon_and_foundation_features,
     fit_coleoptera_pssm,
     precompute_biophysical_sim_matrices,
     pssm_blind_anchor_batch,
     pssm_blind_anchor_single,
 )
+from experiments.run_v3b_calibration_and_numt_cleanup import fit_codon_conformal_hybrid  # noqa: E402
 from experiments.run_v4_protocols_abc import _window_has_stop_or_frameshift  # noqa: E402
-from experiments.lib.data.amplicon_slicer import translate_table5_safe  # noqa: E402
-from experiments.lib.evaluation.conformal_hierarchy import compute_rank_metrics  # noqa: E402
-from experiments.lib.models.rdp_uchime_baselines import RDPNaiveBayes8mer  # noqa: E402
-from experiments.lib.models.vsearch_baselines import run_vsearch_lca  # noqa: E402
 
 
 def wilson_ci95(k: int, n: int) -> tuple[float, float]:
@@ -123,7 +122,6 @@ def main() -> None:
 
     df = pd.read_parquet(pq_bench)
     clean_numts = pd.read_parquet(pq_numts)
-    wetlab_df = pd.read_parquet(pq_wetlab)
 
     # =========================================================================
     # 1. FIVE-SEED LEAK-FREE TAXONOMY-DISJOINT RE-SPLIT AUDIT (D2 / N1)

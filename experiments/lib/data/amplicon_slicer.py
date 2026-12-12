@@ -13,10 +13,10 @@ Once anchored to 0..658:
 from __future__ import annotations
 
 from dataclasses import dataclass
+
 from Bio.Align import PairwiseAligner
 from Bio.Data import CodonTable
 from Bio.Seq import Seq
-
 
 TRIBOLIUM_FOLMER_219AA = (
     "TLYFIFGAWAGMVGTSLSILIRAELGHPGALIGDDQIYNVIVTAHAFIMIFFMVMPIMIG"
@@ -148,7 +148,7 @@ def anchor_and_slice_folmer(
     if len(folmer_aa) != 219:
         return None
 
-    valid_codons = [(a, b) for a, b in zip(folmer_aa, TRIBOLIUM_FOLMER_219AA) if a != "X"]
+    valid_codons = [(a, b) for a, b in zip(folmer_aa, TRIBOLIUM_FOLMER_219AA, strict=False) if a != "X"]
     if len(valid_codons) < 210:
         return None
     aa_identity = sum(a == b for a, b in valid_codons) / len(valid_codons)

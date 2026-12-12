@@ -11,13 +11,13 @@ Implements:
 
 from __future__ import annotations
 
-from pathlib import Path
 import subprocess
 import tempfile
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 from scipy.sparse import csr_matrix
-
 
 _BASE_LUT = np.full(256, -1, dtype=np.int16)
 _BASE_LUT[ord("A")] = 0
@@ -52,7 +52,7 @@ class RDPNaiveBayes8mer:
         self.sp_to_family_idx: np.ndarray | None = None
         self.family_names: np.ndarray | None = None
 
-    def fit(self, ref_df: pd.DataFrame, seq_col: str = "folmer_658") -> "RDPNaiveBayes8mer":
+    def fit(self, ref_df: pd.DataFrame, seq_col: str = "folmer_658") -> RDPNaiveBayes8mer:
         sp_cat = pd.Categorical(ref_df["species"])
         self.species_names = np.asarray(sp_cat.categories, dtype=object)
         sp_codes = sp_cat.codes.astype(np.int32)
@@ -237,7 +237,7 @@ def run_vsearch_uchime_ref(
 
         parsed: dict[int, tuple[float, bool]] = {}
         if out_tsv.exists():
-            with open(out_tsv, "r", encoding="utf-8") as fo:
+            with open(out_tsv, encoding="utf-8") as fo:
                 for line in fo:
                     cols = line.rstrip("\n").split("\t")
                     if len(cols) >= 18:

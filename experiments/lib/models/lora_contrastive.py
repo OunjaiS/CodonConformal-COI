@@ -12,20 +12,20 @@ Addresses RQ1 & RQ2 in RESEARCH_PLAN.md:
 
 from __future__ import annotations
 
+import os
+import time
 from dataclasses import dataclass
 from itertools import product
-import os
 from pathlib import Path
-import time
 
 os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
 
 import numpy as np
 import pandas as pd
-from peft import LoraConfig, get_peft_model
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
+from peft import LoraConfig, get_peft_model
 from transformers import AutoConfig, AutoModel
 
 
@@ -179,9 +179,10 @@ def load_amplicon_lora_checkpoint(ckpt_path: Path, device: torch.device | None =
 def train_amplicon_invariant_lora(
     ref_df: pd.DataFrame,
     out_dir: Path,
-    cfg: TrainConfig = TrainConfig(),
+    cfg: TrainConfig | None = None,
 ) -> AmpliconInvariantBarcodeBERT:
     """Trains Multi-Amplicon Contrastive LoRA with resumable per-epoch checkpointing."""
+    cfg = cfg if cfg is not None else TrainConfig()
     out_dir.mkdir(parents=True, exist_ok=True)
     ckpt_file = out_dir / "amplicon_lora_checkpoint.pt"
     device = torch.device("mps" if torch.backends.mps.is_available() else "cpu")

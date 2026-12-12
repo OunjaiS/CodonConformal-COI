@@ -12,19 +12,20 @@ Executes end-to-end with incremental Parquet checkpoints and < 1.5 GB total disk
 
 from __future__ import annotations
 
-from pathlib import Path
 import sys
+from pathlib import Path
+
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 import pandas as pd  # noqa: E402
+
 from experiments.lib.data import ncbi_eutils  # noqa: E402
 from experiments.lib.data.build_benchmark_splits import build_splits_and_table1  # noqa: E402
 from experiments.lib.data.fetch_ncbi_coleoptera import harvest_uid_batches  # noqa: E402
 from experiments.lib.data.mine_refseq_numts import mine_numts_from_assemblies  # noqa: E402
-
 
 COI_BASE = (
     '(COX1[Gene Name] OR COI[Gene Name] OR CO1[Gene Name] OR "cytochrome c oxidase subunit I"[Title] '

@@ -16,13 +16,12 @@ Reuses precomputed neural foundation-model predictions (`BarcodeBERT` and `Coord
 from __future__ import annotations
 
 import json
-from pathlib import Path
 import sys
 import time
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from scipy.stats import beta as sp_beta
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import average_precision_score, roc_auc_score
 from sklearn.preprocessing import StandardScaler
@@ -30,6 +29,10 @@ from sklearn.preprocessing import StandardScaler
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from experiments.lib.data.amplicon_slicer import translate_table5_safe  # noqa: E402
+from experiments.lib.evaluation.conformal_hierarchy import compute_rank_metrics, paired_cluster_bootstrap_ci  # noqa: E402
+from experiments.lib.evaluation.prior_shift_conformal import calibrate_prior_shift_fdr_threshold  # noqa: E402
+from experiments.lib.models.rdp_uchime_baselines import RDPNaiveBayes8mer, run_vsearch_uchime_ref  # noqa: E402
 from experiments.run_v3_benchmark import (  # noqa: E402
     AA_TO_IDX,
     RANKS_V3,
@@ -43,11 +46,6 @@ from experiments.run_v3_benchmark import (  # noqa: E402
     pssm_blind_anchor_batch,
     pssm_blind_anchor_single,
 )
-from experiments.lib.data.amplicon_slicer import translate_table5_safe  # noqa: E402
-from experiments.lib.evaluation.conformal_hierarchy import compute_rank_metrics, paired_cluster_bootstrap_ci  # noqa: E402
-from experiments.lib.evaluation.prior_shift_conformal import calibrate_prior_shift_fdr_threshold  # noqa: E402
-from experiments.lib.models.rdp_uchime_baselines import RDPNaiveBayes8mer, run_vsearch_uchime_ref  # noqa: E402
-from experiments.lib.models.vsearch_baselines import run_vsearch_lca, run_vsearch_sintax  # noqa: E402
 
 
 def clean_52genome_numts(raw_numts: pd.DataFrame) -> tuple[pd.DataFrame, list[str]]:
@@ -300,8 +298,12 @@ def main() -> None:
     pd.DataFrame(noise_rows).to_csv(tdir / "V3_Noise_and_PrimerJitter_StressTest.csv", index=False)
 
     # Recompute 10,000x Bootstrap CIs against all comparators
-    h_fn = lambda p, t, ir: compute_rank_metrics(p, t, ir)["harmonic_h_score"]
-    f_fn = lambda p, t, ir: compute_rank_metrics(p, t, ir)["empirical_fdr"]
+    def h_fn(p, t, ir):
+        return compute_rank_metrics(p, t, ir)["harmonic_h_score"]
+
+    def f_fn(p, t, ir):
+        return compute_rank_metrics(p, t, ir)["empirical_fdr"]
+
     boot_rows = []
     for amp in ("leray_313", "bf3_br2_418", "folmer_658"):
         sa = full_pa[full_pa["amplicon"] == amp]

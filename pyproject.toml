@@ -65,7 +65,7 @@ markers = [
 line-length = 120
 target-version = "py311"
 src = ["src", "tests"]
-extend-exclude = ["experiments", "scripts"]
+extend-exclude = ["experiments/archive", "scripts"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "NPY"]

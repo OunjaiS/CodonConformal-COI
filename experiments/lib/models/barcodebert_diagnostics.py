@@ -14,11 +14,11 @@ Empirically tests RQ1 from RESEARCH_PLAN.md:
 from __future__ import annotations
 
 import argparse
-from itertools import product
 import os
-from pathlib import Path
 import sys
-from typing import Iterable
+from collections.abc import Iterable
+from itertools import product
+from pathlib import Path
 
 # Use standard HTTPS CDN downloads rather than Xet CAS reconstruction
 os.environ.setdefault("HF_HUB_DISABLE_XET", "1")

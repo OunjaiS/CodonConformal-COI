@@ -10,21 +10,20 @@ Builds `data/processed/coleoptera_wetlab_external_validation_v4.parquet` contain
 
 from __future__ import annotations
 
-from io import StringIO
-from pathlib import Path
 import re
 import sys
+from io import StringIO
+from pathlib import Path
 
+import pandas as pd
 from Bio import SeqIO
 from Bio.Seq import Seq
-import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from experiments.lib.data import ncbi_eutils  # noqa: E402
-from experiments.lib.data.amplicon_slicer import TRIBOLIUM_FOLMER_219AA, _ALIGNER, translate_table5_safe  # noqa: E402
-
+from experiments.lib.data.amplicon_slicer import _ALIGNER, TRIBOLIUM_FOLMER_219AA, translate_table5_safe  # noqa: E402
 
 #: Entrez queries for Protocol D (also listed in the Supporting Information guide, Table S4).
 QUERY_SHORT_SEQUENCING = (

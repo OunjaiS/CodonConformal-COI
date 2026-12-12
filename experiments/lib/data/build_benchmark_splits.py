@@ -24,6 +24,7 @@ from __future__ import annotations
 import hashlib
 import json
 from pathlib import Path
+
 import numpy as np
 import pandas as pd
 import yaml
@@ -84,7 +85,7 @@ def build_splits_and_table1(
     # Step 2: Protocol A — Stratified Family-Level Hierarchical Splits (Zero Taxonomic Leakage)
     split_global = pd.Series("ref_train", index=df.index)
 
-    for fam, fam_df in df.groupby("family"):
+    for _fam, fam_df in df.groupby("family"):
         genera = sorted(fam_df["genus"].unique())
         rng.shuffle(genera)
         n_gen = len(genera)
@@ -172,7 +173,7 @@ def build_splits_and_table1(
             split_bio.at[idx] = "ref_holarctic"
 
     # Also hold out ~12% multi-species Holarctic species for calib_holarctic_unseen_species & closed haplotypes
-    for gen, gdf in df[split_bio == "ref_holarctic"].groupby("genus"):
+    for _gen, gdf in df[split_bio == "ref_holarctic"].groupby("genus"):
         spp = sorted(gdf["species"].unique())
         rng.shuffle(spp)
         if len(spp) >= 3:

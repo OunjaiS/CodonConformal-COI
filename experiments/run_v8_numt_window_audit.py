@@ -45,7 +45,7 @@ def gate_eval(seqs: list[str], hosts: np.ndarray, pident: np.ndarray, ctrl_score
            "n_cryptic_host_species": int(len(set(hosts[cryp])))}
     if cryp.sum() == 0:
         return out
-    cs = [s for s, c in zip(seqs, cryp) if c]
+    cs = [s for s, c in zip(seqs, cryp, strict=False) if c]
     sc = np.array([numt_score(s, PROFILE)[1] for s in cs])
     uch = run_uchime_ref(ref, cs)["uchime_flag"].to_numpy()
     flag = uch | (sc > tau)
@@ -91,9 +91,9 @@ if __name__ == "__main__":
         pub = [s[:658] if col == "folmer_658" else s[-span:] for s in numts["sequence"]]
         keep = np.array([len(s) >= min_len for s in pub])
         result["published_3prime_slices"][col] = {"tau": round(tau, 4), "control_retention_score_only": round(retention, 4),
-                                                   **gate_eval([s for s, k in zip(pub, keep) if k], hosts_all[keep], pid_all[keep], ctrl, tau, ref)}
+                                                   **gate_eval([s for s, k in zip(pub, keep, strict=False) if k], hosts_all[keep], pid_all[keep], ctrl, tau, ref)}
         # 2. Folmer-coordinate windows on loci covering the window
-        cs = [coordinate_slice(s, int(a), int(b), w0, w1) for s, a, b in zip(numts["sequence"], numts["folmer_qstart"], numts["folmer_qend"])]
+        cs = [coordinate_slice(s, int(a), int(b), w0, w1) for s, a, b in zip(numts["sequence"], numts["folmer_qstart"], numts["folmer_qend"], strict=False)]
         cov = np.array([c is not None for c in cs])
         sliced_by_window[col] = cs
         result["coordinate_windows"][col] = gate_eval([c for c in cs if c is not None], hosts_all[cov], pid_all[cov], ctrl, tau, ref)
@@ -110,12 +110,12 @@ if __name__ == "__main__":
         rows.append(row)
     paired = pd.DataFrame(rows)
     paired.to_csv(TABLES / "V8_NUMT_Paired_Windows.csv", index=False)
-    f, b, l = (paired[f"ipsc_free_{c}"] for c in WINDOWS)
+    f658, b418, l313 = (paired[f"ipsc_free_{c}"] for c in WINDOWS)
     result["paired_full_span"] = {
         "n_loci": int(len(paired)),
-        "ipsc_free_folmer_658": int(f.sum()), "ipsc_free_bf3_br2_418": int(b.sum()), "ipsc_free_leray_313": int(l.sum()),
-        "gained_in_418_not_658": int((b & ~f).sum()), "gained_in_313_not_658": int((l & ~f).sum()),
-        "lost_in_313_but_free_in_658": int((~l & f).sum()),
+        "ipsc_free_folmer_658": int(f658.sum()), "ipsc_free_bf3_br2_418": int(b418.sum()), "ipsc_free_leray_313": int(l313.sum()),
+        "gained_in_418_not_658": int((b418 & ~f658).sum()), "gained_in_313_not_658": int((l313 & ~f658).sum()),
+        "lost_in_313_but_free_in_658": int((~l313 & f658).sum()),
     }
     (TABLES / "V8_NUMT_Window_Audit.json").write_text(json.dumps(result, indent=2))
     print(json.dumps(result["paired_full_span"], indent=2))

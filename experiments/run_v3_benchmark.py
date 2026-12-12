@@ -20,30 +20,29 @@ from __future__ import annotations
 
 import gc
 import json
-from pathlib import Path
 import sys
 import time
+from pathlib import Path
 
-from Bio.Seq import Seq
 import numpy as np
 import pandas as pd
+import torch
+from Bio.Seq import Seq
 from scipy.stats import beta as sp_beta
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import average_precision_score, roc_auc_score
 from sklearn.preprocessing import StandardScaler
-import torch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from experiments.lib.data.amplicon_slicer import TRIBOLIUM_FOLMER_219AA, _ALIGNER, translate_table5_safe  # noqa: E402
+from experiments.lib.data.amplicon_slicer import _ALIGNER, TRIBOLIUM_FOLMER_219AA, translate_table5_safe  # noqa: E402
 from experiments.lib.evaluation.conformal_hierarchy import compute_rank_metrics, paired_cluster_bootstrap_ci  # noqa: E402
 from experiments.lib.evaluation.prior_shift_conformal import estimate_target_unseen_prevalence_em  # noqa: E402
 from experiments.lib.models.barcodebert_diagnostics import BarcodeBertEmbedder  # noqa: E402
 from experiments.lib.models.lora_contrastive import embed_with_lora_model, load_amplicon_lora_checkpoint  # noqa: E402
 from experiments.lib.models.rdp_uchime_baselines import RDPNaiveBayes8mer, run_vsearch_uchime_ref  # noqa: E402
 from experiments.lib.models.vsearch_baselines import run_vsearch_lca, run_vsearch_sintax  # noqa: E402
-
 
 RANKS_V3 = ("family", "genus", "species")
 AA_ALPH = "ACDEFGHIKLMNPQRSTVWY*X"
@@ -874,7 +873,7 @@ def main() -> None:
     all_preds_a: list[pd.DataFrame] = []
     leray_hero_preds: pd.DataFrame | None = None
 
-    for amp_col, true_off in true_offsets.items():
+    for amp_col in true_offsets:
         ac = anchored_cache[amp_col]
         cal_qnt, cal_qaa = ac["cal_qnt"], ac["cal_qaa"]
         tst_qnt, tst_qaa = ac["tst_qnt"], ac["tst_qaa"]
@@ -886,7 +885,6 @@ def main() -> None:
         tp_vs = round(len(tst_a) / max(1e-3, time.perf_counter() - t0), 1)
         vs_cal_raw = run_vsearch_lca(ref_a, cal_a, ref_seq_col="folmer_658", query_seq_col=amp_col, use_fixed_cutoffs=False)
         vs_tst_raw = run_vsearch_lca(ref_a, tst_a, ref_seq_col="folmer_658", query_seq_col=amp_col, use_fixed_cutoffs=False)
-        vs_cal_p = {r: vs_cal_raw[r].tolist() for r in RANKS_V3}
         vs_tst_p = {r: vs_tst_raw[r].tolist() for r in RANKS_V3}
         vs_cal_sc = {r: np.where(vs_cal_raw[r] != "UNASSIGNED", vs_cal_raw["top_pident"] / 100.0, 0.0) for r in RANKS_V3}
         vs_tst_sc = {r: np.where(vs_tst_raw[r] != "UNASSIGNED", vs_tst_raw["top_pident"] / 100.0, 0.0) for r in RANKS_V3}
@@ -902,7 +900,6 @@ def main() -> None:
         tp_sx = round(len(tst_a) / max(1e-3, time.perf_counter() - t0), 1)
         sx_cal_0 = run_vsearch_sintax(ref_a, cal_a, ref_seq_col="folmer_658", query_seq_col=amp_col, cutoff=0.0)
         sx_tst_0 = run_vsearch_sintax(ref_a, tst_a, ref_seq_col="folmer_658", query_seq_col=amp_col, cutoff=0.0)
-        sx_cal_p = {r: sx_cal_0[r].tolist() for r in RANKS_V3}
         sx_tst_p = {r: sx_tst_0[r].tolist() for r in RANKS_V3}
         sx_cal_sc = {r: sx_cal_0[f"{r}_conf"].to_numpy() for r in RANKS_V3}
         sx_tst_sc = {r: sx_tst_0[f"{r}_conf"].to_numpy() for r in RANKS_V3}
@@ -1134,8 +1131,12 @@ def main() -> None:
     full_pa = pd.concat(all_preds_a, ignore_index=True)
     full_pa.to_parquet(out_runs / "v3_protocolA_all_predictions.parquet", index=False)
 
-    h_fn = lambda p, t, ir: compute_rank_metrics(p, t, ir)["harmonic_h_score"]
-    f_fn = lambda p, t, ir: compute_rank_metrics(p, t, ir)["empirical_fdr"]
+    def h_fn(p, t, ir):
+        return compute_rank_metrics(p, t, ir)["harmonic_h_score"]
+
+    def f_fn(p, t, ir):
+        return compute_rank_metrics(p, t, ir)["empirical_fdr"]
+
 
     boot_rows = []
     comparators = (

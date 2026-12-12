@@ -6,19 +6,23 @@ preserving the completed V4 Protocol A, B, and C outputs untouched.
 from __future__ import annotations
 
 import json
-from pathlib import Path
 import sys
+from pathlib import Path
 
-from Bio.Seq import Seq
 import numpy as np
 import pandas as pd
-from sklearn.metrics import roc_auc_score
 import torch
+from Bio.Seq import Seq
+from sklearn.metrics import roc_auc_score
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from experiments.run_v3b_calibration_and_numt_cleanup import fit_codon_conformal_hybrid  # noqa: E402
+from experiments.lib.data.amplicon_slicer import _ALIGNER, TRIBOLIUM_FOLMER_219AA, translate_table5_safe  # noqa: E402
+from experiments.lib.evaluation.conformal_hierarchy import compute_rank_metrics  # noqa: E402
+from experiments.lib.models.barcodebert_diagnostics import BarcodeBertEmbedder  # noqa: E402
+from experiments.lib.models.rdp_uchime_baselines import RDPNaiveBayes8mer, run_vsearch_uchime_ref  # noqa: E402
+from experiments.lib.models.vsearch_baselines import run_vsearch_lca, run_vsearch_sintax  # noqa: E402
 from experiments.run_v3_benchmark import (  # noqa: E402
     AA_TO_IDX,
     RANKS_V3,
@@ -29,12 +33,8 @@ from experiments.run_v3_benchmark import (  # noqa: E402
     pssm_blind_anchor_batch,
     pssm_blind_anchor_single,
 )
+from experiments.run_v3b_calibration_and_numt_cleanup import fit_codon_conformal_hybrid  # noqa: E402
 from experiments.run_v4_protocols_abc import _window_has_stop_or_frameshift  # noqa: E402
-from experiments.lib.data.amplicon_slicer import TRIBOLIUM_FOLMER_219AA, _ALIGNER, translate_table5_safe  # noqa: E402
-from experiments.lib.evaluation.conformal_hierarchy import compute_rank_metrics  # noqa: E402
-from experiments.lib.models.barcodebert_diagnostics import BarcodeBertEmbedder  # noqa: E402
-from experiments.lib.models.rdp_uchime_baselines import RDPNaiveBayes8mer, run_vsearch_uchime_ref  # noqa: E402
-from experiments.lib.models.vsearch_baselines import run_vsearch_lca, run_vsearch_sintax  # noqa: E402
 
 
 def _sw_oracle_offset(raw_seq: str) -> int:
