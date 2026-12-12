@@ -91,6 +91,10 @@ Run from the repository root after `uv sync --extra experiments --extra ml`, in 
 | NUMT window-construction audit (Table S3) | `uv run python experiments/run_v8_numt_window_audit.py` | `outputs/tables/V8_*` |
 | NUMT lineage audit (Section 3.6, Table 5 note) | `uv run python experiments/run_v9_numt_lineage_audit.py` | `outputs/tables/V9_*` |
 | NUMT own-species control (Section 3.6, Table S2) | `uv run python experiments/run_v10_numt_own_species_control.py` | `outputs/tables/V10_*` |
+| Cross-fitted calibration audit (Section 3.9, Table S10) | `uv run python experiments/run_v11_crossfit_calibration_audit.py` | `outputs/tables/V11_*` |
+| `coil` baseline (Section 3.9, Table S11; needs R, see `experiments/README.md`) | `uv run python experiments/run_v12_coil_baseline.py` | `outputs/tables/V12_*` |
+| Paired bootstrap of AURC differences (Sections 3.4, 3.9) | `uv run python experiments/run_v13_aurc_bootstrap.py` | `outputs/tables/V13_*` |
+| Sequence-label conflict scan (Section 3.9, Table S12) | `uv run python experiments/run_v14_label_error_scan.py` | `outputs/tables/V14_*` |
 | Figures 1-7 | `uv run python experiments/make_figures.py` | `outputs/figures/` |
 
 ## Licences and Data Provenance

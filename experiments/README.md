@@ -19,6 +19,10 @@ which `tests/test_equivalence_with_experiments.py` checks against this code.
 | `run_v8_numt_window_audit.py` | Protocol C NUMT window-construction audit: terminal slices vs. Folmer-coordinate cuts and paired full-span loci (Table S3) |
 | `run_v9_numt_lineage_audit.py` | Protocol C lineage audit: gate rejection of authentic Coccinellidae mtDNA, and *Harmonia axyridis* NUMTs vs. its own NCBI mitogenomes (`data/external/`) |
 | `run_v10_numt_own_species_control.py` | Protocol C own-species control: each NUMT host's own NCBI COI haplotypes (`data/external/numt_host_own_species_coi_ncbi.fasta`) scored by the gate; cryptic recall in hosts whose own mtDNA passes |
+| `run_v11_crossfit_calibration_audit.py` | Protocol A cross-fitting audit: Eq. (8) thresholds chosen on genus-grouped 5-fold out-of-fold or split-half calibration probabilities (Table S10) |
+| `run_v12_coil_baseline.py` | `coil` 1.2.4 profile-HMM baseline on Protocols C and D: default framing, `triple_translate`, and the profile score thresholded at the 96.2% calibration quantile (Table S11) |
+| `run_v13_aurc_bootstrap.py` | Species-cluster paired bootstrap (10,000 replicates) of Genus and Species AURC differences between A4 and the BarcodeBERT hybrids A5 and A6 |
+| `run_v14_label_error_scan.py` | Benchmark records whose Folmer-region sequence conflicts with their species or family label (Table S12); report only, no record removed |
 | `train_coord_anchored_lora.py` | Coord-LoRA fine-tuning of BarcodeBERT |
 | `make_figures.py` | Figures 1-7 |
 | `lib/` | Data, baseline and evaluation modules used by the scripts |
@@ -43,6 +47,15 @@ files in `data/processed/`.
   gate and shows that it rejects about half of authentic Coccinellidae haplotypes, so recall on *H. axyridis* NUMTs is a
   lineage effect. The `<94%` identity stratum was dropped from Table 5 and Figure 5: `pct_identity_mt` is identity to the
   closest BLAST query, which is the host species for only 12 of 39 hosts. No pipeline constant or threshold changed.
+* Post-hoc audits (2026-12-12): `run_v11_crossfit_calibration_audit.py` first reproduces the published Table 2 rows
+  (`in_sample`), then re-chooses thresholds on out-of-fold probabilities: Genus FDR falls to 3.0%-4.0% on all windows,
+  Species FDR stays above 5% on Leray-313 and BF3/BR2-418. `run_v12_coil_baseline.py` needs R with `coil` 1.2.4, which
+  was archived on CRAN; install it into a project-local library with
+  `Rscript -e 'dir.create(".rlib"); install.packages(c("ape","aphid","seqinr"), lib=".rlib", repos="https://cloud.r-project.org"); install.packages("https://cran.r-project.org/src/contrib/Archive/coil/coil_1.2.4.tar.gz", lib=".rlib", repos=NULL, type="source")'`.
+  Its coil scores are cached in `outputs/runs/v12_coil_scores.tsv`, so the tables rebuild without R; deleting the cache
+  recomputes them (about 1 h on 8 cores). `run_v13_aurc_bootstrap.py` recomputes A4-A6 scores, asserts the published AURC
+  and needs the `ml` extra and the BarcodeBERT weights. `run_v14_label_error_scan.py` flags 42 of 11,172 records; none is
+  removed or relabelled.
 * NUMT own-species control (2026-12-12): `run_v10_numt_own_species_control.py` scores 177 own-species COI haplotypes of
   29 NUMT hosts. Where the gate keeps all of a host's own haplotypes, cryptic recall is 11.1% / 16.7% / 22.6%
   (658 / 418 / 313 bp), below the 30.2%-35.6% outside *H. axyridis*. Re-fetch the NCBI records with `--fetch`.

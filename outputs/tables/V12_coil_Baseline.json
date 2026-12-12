@@ -1,0 +1,129 @@
+{
+  "coil_version": "1.2.4",
+  "trans_table": 5,
+  "calibration_quantile": 0.962,
+  "windows": {
+    "folmer_658": {
+      "n_cryptic_numts": 72,
+      "n_test_mt": 2330,
+      "coil_default_flags": {
+        "cryptic_recall": 0.7778,
+        "cryptic_recall_excl_harmonia": 0.6279,
+        "cryptic_recall_own_mt_retained_hosts": 0.6,
+        "n_loci_own_mt_retained_hosts": 5,
+        "n_hosts_own_mt_retained": 3,
+        "mt_retention": 0.2923,
+        "mt_coccinellidae_rejection": 0.7179,
+        "mt_other_rejection": 0.7074
+      },
+      "coil_triple_translate_flags": {
+        "cryptic_recall": 0.0,
+        "cryptic_recall_excl_harmonia": 0.0,
+        "cryptic_recall_own_mt_retained_hosts": 0.0,
+        "n_loci_own_mt_retained_hosts": 59,
+        "n_hosts_own_mt_retained": 20,
+        "mt_retention": 1.0,
+        "mt_coccinellidae_rejection": 0.0,
+        "mt_other_rejection": 0.0
+      },
+      "coil_score_calibrated": {
+        "aa_score_cutoff": -110.034,
+        "cryptic_recall": 0.4444,
+        "cryptic_recall_excl_harmonia": 0.3256,
+        "cryptic_recall_own_mt_retained_hosts": 0.1852,
+        "n_loci_own_mt_retained_hosts": 27,
+        "n_hosts_own_mt_retained": 16,
+        "mt_retention": 0.9541,
+        "mt_coccinellidae_rejection": 0.0128,
+        "mt_other_rejection": 0.0471
+      }
+    },
+    "bf3_br2_418": {
+      "n_cryptic_numts": 89,
+      "n_test_mt": 2330,
+      "coil_default_flags": {
+        "cryptic_recall": 0.2921,
+        "cryptic_recall_excl_harmonia": 0.3898,
+        "cryptic_recall_own_mt_retained_hosts": 0.1714,
+        "n_loci_own_mt_retained_hosts": 70,
+        "n_hosts_own_mt_retained": 23,
+        "mt_retention": 0.9455,
+        "mt_coccinellidae_rejection": 0.0,
+        "mt_other_rejection": 0.0564
+      },
+      "coil_triple_translate_flags": {
+        "cryptic_recall": 0.2247,
+        "cryptic_recall_excl_harmonia": 0.2881,
+        "cryptic_recall_own_mt_retained_hosts": 0.1286,
+        "n_loci_own_mt_retained_hosts": 70,
+        "n_hosts_own_mt_retained": 23,
+        "mt_retention": 0.9944,
+        "mt_coccinellidae_rejection": 0.0,
+        "mt_other_rejection": 0.0058
+      },
+      "coil_score_calibrated": {
+        "aa_score_cutoff": -341.159,
+        "cryptic_recall": 0.382,
+        "cryptic_recall_excl_harmonia": 0.322,
+        "cryptic_recall_own_mt_retained_hosts": 0.1351,
+        "n_loci_own_mt_retained_hosts": 37,
+        "n_hosts_own_mt_retained": 19,
+        "mt_retention": 0.9378,
+        "mt_coccinellidae_rejection": 0.0128,
+        "mt_other_rejection": 0.0639
+      }
+    },
+    "leray_313": {
+      "n_cryptic_numts": 120,
+      "n_test_mt": 2330,
+      "coil_default_flags": {
+        "cryptic_recall": 1.0,
+        "cryptic_recall_excl_harmonia": 1.0,
+        "cryptic_recall_own_mt_retained_hosts": null,
+        "n_loci_own_mt_retained_hosts": 0,
+        "n_hosts_own_mt_retained": 0,
+        "mt_retention": 0.0,
+        "mt_coccinellidae_rejection": 1.0,
+        "mt_other_rejection": 1.0
+      },
+      "coil_triple_translate_flags": {
+        "cryptic_recall": 1.0,
+        "cryptic_recall_excl_harmonia": 1.0,
+        "cryptic_recall_own_mt_retained_hosts": null,
+        "n_loci_own_mt_retained_hosts": 0,
+        "n_hosts_own_mt_retained": 0,
+        "mt_retention": 0.0,
+        "mt_coccinellidae_rejection": 1.0,
+        "mt_other_rejection": 1.0
+      },
+      "coil_score_calibrated": {
+        "aa_score_cutoff": -455.777,
+        "cryptic_recall": 0.3583,
+        "cryptic_recall_excl_harmonia": 0.3444,
+        "cryptic_recall_own_mt_retained_hosts": 0.2692,
+        "n_loci_own_mt_retained_hosts": 52,
+        "n_hosts_own_mt_retained": 20,
+        "mt_retention": 0.9571,
+        "mt_coccinellidae_rejection": 0.0,
+        "mt_other_rejection": 0.0444
+      }
+    }
+  },
+  "protocol_d": {
+    "coil_default_flags": {
+      "wetlab_mt_rejection": 0.6453,
+      "pcr_numt_cryptic_flagged": 2,
+      "pcr_numt_obvious_flagged": 21
+    },
+    "coil_triple_translate_flags": {
+      "wetlab_mt_rejection": 0.5719,
+      "pcr_numt_cryptic_flagged": 2,
+      "pcr_numt_obvious_flagged": 21
+    },
+    "n": {
+      "wetlab_short_amplicon": 327,
+      "wetlab_pcr_numt_obvious": 21,
+      "wetlab_pcr_numt_cryptic": 5
+    }
+  }
+}

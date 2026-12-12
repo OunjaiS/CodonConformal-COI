@@ -1,0 +1,33 @@
+{
+  "n_haplotypes": 11172,
+  "thresholds": {
+    "outlier_best_identity_below": 0.75,
+    "conflict_nn_identity_at_least": 0.97,
+    "conflict_own_family_below": 0.9,
+    "species_own_below": 0.9
+  },
+  "n_outliers": 1,
+  "n_family_conflicts": 1,
+  "n_species_conflicts": 40,
+  "n_candidates": 42,
+  "candidate_rate": 0.00376,
+  "candidates_by_split": {
+    "ref_train": 14,
+    "test_closed_set": 7,
+    "calib_unseen_species": 6,
+    "calib_closed_set": 5,
+    "test_unseen_genus": 5,
+    "test_unseen_species": 3,
+    "calib_unseen_genus": 2
+  },
+  "known_misidentified_detected": {
+    "MW085141": "species_conflict",
+    "PX608098": "species_conflict"
+  },
+  "best_identity_any_quantiles": {
+    "0.001": 0.7997,
+    "0.01": 0.8252,
+    "0.05": 0.8473,
+    "0.5": 0.9939
+  }
+}
