@@ -6,6 +6,7 @@ doi: "10.5281/zenodo.25079078"
 date-released: 2026-12-11
 license: MIT
 repository-code: "https://github.com/OunjaiS/CodonConformal-COI"
+url: "https://codonconformal-coi.pages.dev/"
 authors:
   - family-names: Ounjai
     given-names: Sarawut

@@ -36,6 +36,8 @@ ml = [
 ]
 
 [project.urls]
+Homepage = "https://codonconformal-coi.pages.dev/"
+Documentation = "https://codonconformal-coi.pages.dev/"
 Repository = "https://github.com/OunjaiS/CodonConformal-COI"
 
 [project.scripts]

@@ -157,7 +157,7 @@ def make_fig2(res_a: pd.DataFrame, diag_json: dict, out_dir: Path) -> None:
         ]
         xpos = xc + (j - 2) * w
         ax2.bar(xpos, vals, width=w, color=col, label=lbl)
-        for xp, vp in zip(xpos, vals):
+        for xp, vp in zip(xpos, vals, strict=True):
             if vp < 0.5:
                 ax2.text(xp, 1.4, "0", ha="center", va="bottom", fontsize=6.4, color="#555555")
     ax2.set_xticks(xc)
@@ -192,7 +192,7 @@ def make_fig3(boot_df: pd.DataFrame, ab_df: pd.DataFrame, out_dir: Path) -> None
     y = np.arange(len(rows_plot))
     ax1.axvline(0.0, color="#444444", linestyle="--", linewidth=1.0)
     ax1.axhline(2.5, color="#888888", linestyle=":", linewidth=1.0)
-    for i, (disp, rk, is_cal, r) in enumerate(rows_plot):
+    for i, (_disp, rk, is_cal, r) in enumerate(rows_plot):
         col = "#7F7F7F" if not is_cal else ("#D55E00" if rk == "species" else "#0072B2")
         ax1.errorbar(
             r["h_score_delta"] * 100.0,
@@ -300,12 +300,12 @@ def make_fig5(numt_json: dict, out_dir: Path) -> None:
     r_orf = [wins[a]["recall_cryptic_numt_orf_only"] * 100.0 for a in amps]
     r_uch = [wins[a]["recall_cryptic_numt_orf_plus_uchime"] * 100.0 for a in amps]
     r_all = [wins[a]["recall_cryptic_numt_ours_overall"] * 100.0 for a in amps]
-    r_div = [wins[a]["recall_cryptic_numt_ours_diverged_lt94"] * 100.0 for a in amps]
+    r_noh = [wins[a]["recall_cryptic_numt_ours_leave_harmonia_out"] * 100.0 for a in amps]
 
     ax1.bar(x - 1.5 * w, r_orf, width=w, color="#999999", label="Table-5 ORF Stop/Frameshift Filter (0%)")
     ax1.bar(x - 0.5 * w, r_uch, width=w, color="#56B4E9", label="ORF Filter + VSEARCH UCHIME-ref")
     ax1.bar(x + 0.5 * w, r_all, width=w, color="#009E73", label=f"PSSM+GC1/2 Gate (All {n_gen}-Genome Cryptic NUMTs)")
-    ax1.bar(x + 1.5 * w, r_div, width=w, color="#D55E00", label="PSSM+GC1/2 Gate (Diverged <94% Cryptic NUMTs)")
+    ax1.bar(x + 1.5 * w, r_noh, width=w, color="#D55E00", label="PSSM+GC1/2 Gate (Hosts Other Than $\\it{H.}$ $\\it{axyridis}$)")
     ax1.set_xticks(x)
     ax1.set_xticklabels([AMP_LABELS[a] for a in amps])
     ax1.set_ylim(0, 118)

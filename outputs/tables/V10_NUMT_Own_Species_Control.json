@@ -1,0 +1,190 @@
+{
+  "own_species_fasta": "numt_host_own_species_coi_ncbi.fasta",
+  "n_ncbi_records": 1016,
+  "n_own_haplotypes": 177,
+  "n_hosts_with_own_haplotypes": 29,
+  "n_hosts_total": 39,
+  "windows": {
+    "folmer_658": {
+      "recall_all_reproduced": 0.5833,
+      "recall_excl_harmonia_reproduced": 0.3023,
+      "own_mt_retained_hosts": {
+        "n_loci": 27,
+        "n_flagged": 3,
+        "recall": 0.1111,
+        "n_hosts": 16
+      },
+      "own_mt_rejected_hosts_excl_harmonia": {
+        "n_loci": 3,
+        "n_flagged": 3,
+        "recall": 1.0,
+        "n_hosts": 3
+      },
+      "no_own_mt_hosts": {
+        "n_loci": 13,
+        "n_flagged": 7,
+        "recall": 0.5385,
+        "n_hosts": 5
+      },
+      "own_mt_rejection_excl_coccinellidae": {
+        "n": 147,
+        "n_rejected": 3,
+        "rate": 0.0204
+      },
+      "own_mt_rejection_by_host": {
+        "Aethina tumida": 0.0,
+        "Agonum muelleri": 0.0,
+        "Agrilus planipennis": 0.0,
+        "Anoplophora glabripennis": 0.0,
+        "Atrecus affinis": 0.0,
+        "Carabus intricatus": 0.0,
+        "Carpophilus truncatus": 0.0,
+        "Coccinella septempunctata": 1.0,
+        "Dendroctonus ponderosae": 1.0,
+        "Dermestes undulatus": 0.0,
+        "Diabrotica undecimpunctata": 0.0,
+        "Diabrotica virgifera": 0.0,
+        "Diorhabda carinulata": 0.0,
+        "Euwallacea fornicatus": 0.0,
+        "Euwallacea similis": 0.0,
+        "Gnatocerus cornutus": 0.0,
+        "Gyrinus marinus": 0.0,
+        "Harmonia axyridis": 1.0,
+        "Ips typographus": 0.0,
+        "Leptinotarsa decemlineata": 0.0,
+        "Parapropus sericeus": 0.0,
+        "Perapion curtirostre": 0.0,
+        "Propylea quattuordecimpunctata": 1.0,
+        "Protaetia brevitarsis": 0.0,
+        "Pterostichus nigrita": 0.0,
+        "Pyrrhalta viburni": 0.0,
+        "Rhagium bifasciatum": 0.0,
+        "Tribolium castaneum": 0.0,
+        "Zophobas morio": 0.0
+      }
+    },
+    "bf3_br2_418": {
+      "recall_all_reproduced": 0.5506,
+      "recall_excl_harmonia_reproduced": 0.322,
+      "own_mt_retained_hosts": {
+        "n_loci": 36,
+        "n_flagged": 6,
+        "recall": 0.1667,
+        "n_hosts": 19
+      },
+      "own_mt_rejected_hosts_excl_harmonia": {
+        "n_loci": 4,
+        "n_flagged": 1,
+        "recall": 0.25,
+        "n_hosts": 3
+      },
+      "no_own_mt_hosts": {
+        "n_loci": 19,
+        "n_flagged": 12,
+        "recall": 0.6316,
+        "n_hosts": 6
+      },
+      "own_mt_rejection_excl_coccinellidae": {
+        "n": 147,
+        "n_rejected": 5,
+        "rate": 0.034
+      },
+      "own_mt_rejection_by_host": {
+        "Aethina tumida": 1.0,
+        "Agonum muelleri": 0.0,
+        "Agrilus planipennis": 0.0,
+        "Anoplophora glabripennis": 0.0,
+        "Atrecus affinis": 0.0,
+        "Carabus intricatus": 0.0,
+        "Carpophilus truncatus": 0.0,
+        "Coccinella septempunctata": 0.75,
+        "Dendroctonus ponderosae": 1.0,
+        "Dermestes undulatus": 0.0,
+        "Diabrotica undecimpunctata": 0.0,
+        "Diabrotica virgifera": 0.0,
+        "Diorhabda carinulata": 0.0,
+        "Euwallacea fornicatus": 0.0,
+        "Euwallacea similis": 0.0,
+        "Gnatocerus cornutus": 0.0,
+        "Gyrinus marinus": 0.0,
+        "Harmonia axyridis": 1.0,
+        "Ips typographus": 0.1667,
+        "Leptinotarsa decemlineata": 0.0,
+        "Parapropus sericeus": 0.0,
+        "Perapion curtirostre": 0.0,
+        "Propylea quattuordecimpunctata": 0.0,
+        "Protaetia brevitarsis": 0.0,
+        "Pterostichus nigrita": 0.0,
+        "Pyrrhalta viburni": 0.0,
+        "Rhagium bifasciatum": 0.0,
+        "Tribolium castaneum": 0.0,
+        "Zophobas morio": 0.0
+      }
+    },
+    "leray_313": {
+      "recall_all_reproduced": 0.5167,
+      "recall_excl_harmonia_reproduced": 0.3556,
+      "own_mt_retained_hosts": {
+        "n_loci": 53,
+        "n_flagged": 12,
+        "recall": 0.2264,
+        "n_hosts": 21
+      },
+      "own_mt_rejected_hosts_excl_harmonia": {
+        "n_loci": 4,
+        "n_flagged": 2,
+        "recall": 0.5,
+        "n_hosts": 3
+      },
+      "no_own_mt_hosts": {
+        "n_loci": 33,
+        "n_flagged": 18,
+        "recall": 0.5455,
+        "n_hosts": 9
+      },
+      "own_mt_rejection_excl_coccinellidae": {
+        "n": 147,
+        "n_rejected": 11,
+        "rate": 0.0748
+      },
+      "own_mt_rejection_by_host": {
+        "Aethina tumida": 0.0,
+        "Agonum muelleri": 0.0,
+        "Agrilus planipennis": 0.0,
+        "Anoplophora glabripennis": 0.0,
+        "Atrecus affinis": 0.0,
+        "Carabus intricatus": 0.0,
+        "Carpophilus truncatus": 0.0,
+        "Coccinella septempunctata": 0.9375,
+        "Dendroctonus ponderosae": 1.0,
+        "Dermestes undulatus": 0.0,
+        "Diabrotica undecimpunctata": 0.0,
+        "Diabrotica virgifera": 0.0,
+        "Diorhabda carinulata": 0.0,
+        "Euwallacea fornicatus": 1.0,
+        "Euwallacea similis": 0.0,
+        "Gnatocerus cornutus": 0.0,
+        "Gyrinus marinus": 0.0,
+        "Harmonia axyridis": 1.0,
+        "Ips typographus": 0.1667,
+        "Leptinotarsa decemlineata": 0.0,
+        "Parapropus sericeus": 0.0,
+        "Perapion curtirostre": 0.0,
+        "Propylea quattuordecimpunctata": 0.0,
+        "Protaetia brevitarsis": 0.0,
+        "Pterostichus nigrita": 0.0,
+        "Pyrrhalta viburni": 0.0,
+        "Rhagium bifasciatum": 0.0,
+        "Tribolium castaneum": 0.0,
+        "Zophobas morio": 0.0
+      }
+    }
+  },
+  "own_identity_excl_harmonia": {
+    "n_loci": 128,
+    "n_hosts": 28,
+    "n_at_least_97": 24,
+    "n_above_catalogue_by_1pt": 89,
+    "median": 0.9111
+  }
+}

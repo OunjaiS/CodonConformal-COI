@@ -5,11 +5,13 @@
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25079078-blue.svg)](https://doi.org/10.5281/zenodo.25079078)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.11–3.13](https://img.shields.io/badge/Python-3.11--3.13-3776AB.svg)](pyproject.toml)
+[![Interactive guide](https://img.shields.io/badge/Interactive%20guide-EN%20%7C%20TH-0d9488.svg)](https://codonconformal-coi.pages.dev/)
 
 **Short-Amplicon Beetle Metabarcoding: Codon-Aware Anchoring, Risk-Calibrated Assignment, and Nuclear Pseudogene Screening**
 
 **Author:** Sarawut Ounjai, PhD ([ORCID: 0000-0002-9961-8825](https://orcid.org/0000-0002-9961-8825) • `ounjai.sa@gmail.com`)  
-**License:** MIT
+**License:** MIT  
+**Interactive guide (English / Thai):** <https://codonconformal-coi.pages.dev/> — plain-language explainer with interactive labs and annotated figures
 
 ---
 
@@ -18,7 +20,7 @@
 `CodonConformal-COI` is a codon-explicit, non-neural Python framework for Coleoptera mitochondrial `COI-5P` DNA barcoding and short-amplicon metabarcoding (`Leray 313 bp`, `BF3/BR2 418 bp`, `Folmer 658 bp`, and heterogeneous primer-trimmed mini-barcodes `>= 250 bp`):
 
 1. **Blind 219-Site `COX1` Amino-Acid PSSM Coordinate Anchoring:** Recovers 0-based Folmer nucleotide coordinates without primer metadata (`327/327` exact 0-bp concordance with full Smith–Waterman protein alignment on deposited wet-lab mini-barcodes; up to 45 bp of residual 5′ primer tolerated; `100.0%` on canonical `313/418/658 bp` slices), resolving coordinate mismatch when internal fragments of mixed or unknown primer windows are queried against full-length `658 bp` references.
-2. **Pre-Phylogenetic Artefact Gate:** Combines Invertebrate Mitochondrial Code (`Table 5`) open-reading-frame screening, `VSEARCH UCHIME-ref` chimera filtering, and an unsupervised 219-site `COX1` PSSM + transmembrane `GC1/GC2` score calibrated on mitochondrial calibration haplotypes (`96.2%` quantile) to screen cryptic in-frame nuclear pseudogenes (NUMTs) upstream of multi-sample read-abundance filters (`metaMATE` / `MRCT`).
+2. **Pre-Phylogenetic Artefact Gate:** Combines Invertebrate Mitochondrial Code (`Table 5`) open-reading-frame screening, `VSEARCH UCHIME-ref` chimera filtering, and an unsupervised 219-site `COX1` PSSM + `GC1/GC2` score calibrated on mitochondrial calibration haplotypes (`96.2%` quantile) to screen cryptic in-frame nuclear pseudogenes (NUMTs) upstream of multi-sample read-abundance filters (`metaMATE` / `MRCT`).
 3. **Beta-Posterior Target-FDR Calibration & Heuristic Saerens–EM Label-Shift Weighting:** Targets a user-specified False Discovery Rate (`alpha`, default `5%`, `1 - delta = 0.85`) top-down across `Family -> Genus -> Species` using singleton-safe sister-taxon codon margins fused with congeneric 8-mer profiles, with optional unlabeled Saerens–EM weighting under biogeographic novelty shift.
 4. **Tree-Independent at Runtime, Tree-Ready Downstream (`--export-dark-taxa-dir`):** Exports authenticated dark-taxa haplotypes (abstained conservatively at Species or Genus) into family-partitioned FASTA files ready for downstream phylogenetic placement onto curated multi-gene Coleoptera mitogenome backbones (e.g., `EPA-ng` / `IQ-TREE`).
 
@@ -45,7 +47,7 @@ uv run codonconformal-coi \
   -o outputs/demo_predictions.tsv
 ```
 
-The reference and calibration records are read from `data/processed/coleoptera_coi_benchmark_v1.parquet` (change with `--reference`). Each query gets a Stage-1 status (`PASS_AUTHENTIC_MTDNA`, `REJECT_OBVIOUS_NUMT_OR_FRAMESHIFT`, `REJECT_PCR_CHIMERA` or `REJECT_CRYPTIC_NUMT_BIOPHYSICAL`), its inferred Folmer offset, and Family, Genus and Species labels with calibrated probabilities; ranks that do not reach the threshold for the target FDR are `UNASSIGNED`. `--prior-shift` enables the heuristic label-shift re-weighting for surveys with many unseen taxa. The FDR target is met approximately, not guaranteed (see the manuscript, Sections 2.5 and 4.4). Run `uv run codonconformal-coi --help` for all options.
+The reference and calibration records are read from `data/processed/coleoptera_coi_benchmark_v1.parquet` (change with `--reference`). Each query gets a Stage-1 status (`PASS_AUTHENTIC_MTDNA`, `REJECT_OBVIOUS_NUMT_OR_FRAMESHIFT`, `REJECT_PCR_CHIMERA` or `REJECT_CRYPTIC_NUMT_BIOPHYSICAL`), its inferred Folmer offset, and Family, Genus and Species labels with calibrated probabilities; ranks that do not reach the threshold for the target FDR are `UNASSIGNED`. `--prior-shift` enables the heuristic label-shift re-weighting for surveys with many unseen taxa. The FDR target is met approximately, not guaranteed (see the manuscript, Sections 2.5 and 4.4). The NUMT score is calibrated on pooled Coleoptera mtDNA and rejects about half of authentic Coccinellidae (ladybird) haplotypes, so `REJECT_CRYPTIC_NUMT_BIOPHYSICAL` calls in that family, and in other clades whose mtDNA composition departs from the beetle average, should not be trusted without clade-specific calibration (manuscript Section 3.6). In NUMT hosts whose own mtDNA the gate keeps, it flagged only 11%-23% of cryptic in-frame NUMTs, so a `PASS` does not rule out a NUMT. Run `uv run codonconformal-coi --help` for all options.
 
 From Python:
 
@@ -87,6 +89,8 @@ Run from the repository root after `uv sync --extra experiments --extra ml`, in 
 | Five-seed re-split audit and sensitivity sweep | `uv run python experiments/run_v5_resplit_and_sensitivity.py && uv run python experiments/run_v6_audit_summaries.py` | `outputs/tables/V5_*`, `V6_*` |
 | Window-matched BarcodeBERT control (Table S7) | `uv run python experiments/run_v7_window_matched_control.py` | `outputs/tables/V7_*` |
 | NUMT window-construction audit (Table S3) | `uv run python experiments/run_v8_numt_window_audit.py` | `outputs/tables/V8_*` |
+| NUMT lineage audit (Section 3.6, Table 5 note) | `uv run python experiments/run_v9_numt_lineage_audit.py` | `outputs/tables/V9_*` |
+| NUMT own-species control (Section 3.6, Table S2) | `uv run python experiments/run_v10_numt_own_species_control.py` | `outputs/tables/V10_*` |
 | Figures 1-7 | `uv run python experiments/make_figures.py` | `outputs/figures/` |
 
 ## Licences and Data Provenance

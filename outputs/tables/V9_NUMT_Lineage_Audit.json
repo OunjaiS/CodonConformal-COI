@@ -1,0 +1,69 @@
+{
+  "mitogenome_accessions": [
+    "OU611935.1",
+    "MT548777.1",
+    "KR108208.1"
+  ],
+  "windows": {
+    "folmer_658": {
+      "tau_numt": 0.5902,
+      "retention_reproduced": 0.9584,
+      "n_mt_ladybird": 78,
+      "n_mt_ladybird_rejected": 41,
+      "mt_ladybird_rejection": 0.5256,
+      "n_mt_other": 2252,
+      "n_mt_other_rejected": 56,
+      "mt_other_rejection": 0.0249
+    },
+    "bf3_br2_418": {
+      "tau_numt": 0.6585,
+      "retention_reproduced": 0.9373,
+      "n_mt_ladybird": 78,
+      "n_mt_ladybird_rejected": 40,
+      "mt_ladybird_rejection": 0.5128,
+      "n_mt_other": 2252,
+      "n_mt_other_rejected": 106,
+      "mt_other_rejection": 0.0471
+    },
+    "leray_313": {
+      "tau_numt": 0.7071,
+      "retention_reproduced": 0.9356,
+      "n_mt_ladybird": 78,
+      "n_mt_ladybird_rejected": 35,
+      "mt_ladybird_rejection": 0.4487,
+      "n_mt_other": 2252,
+      "n_mt_other_rejected": 115,
+      "mt_other_rejection": 0.0511
+    }
+  },
+  "harmonia_barcodes": {
+    "n_benchmark": 30,
+    "n_matching_own_mitogenome": 28,
+    "n_matching_rejected_658": 28,
+    "low_identity_records": {
+      "MW085141": 0.7994,
+      "PX608098": 0.7262
+    }
+  },
+  "harmonia_cryptic_numts_folmer": {
+    "n": 29,
+    "catalogue_identity_min": 86.17,
+    "catalogue_identity_max": 87.386,
+    "catalogue_best_query": [
+      "NC_085345|Oenopia_formosana"
+    ],
+    "own_identity_min": 0.9726,
+    "own_identity_median": 0.9924,
+    "own_identity_max": 1.0,
+    "n_own_identity_above_995": 12,
+    "n_scaffolds": 3,
+    "n_on_largest_scaffold": 27,
+    "largest_scaffold_span_mb": 5.8
+  },
+  "catalogue_best_query_same_species": {
+    "n_loci": 69,
+    "n_hosts": 12,
+    "n_loci_total": 259,
+    "n_hosts_total": 39
+  }
+}

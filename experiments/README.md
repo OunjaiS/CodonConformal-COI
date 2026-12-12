@@ -17,6 +17,8 @@ which `tests/test_equivalence_with_experiments.py` checks against this code.
 | `run_v5_resplit_and_sensitivity.py`, `run_v6_audit_summaries.py` | Five-seed re-split audit, sensitivity sweep, dataset manifest |
 | `run_v7_window_matched_control.py` | Window-matched BarcodeBERT control (Table S7) |
 | `run_v8_numt_window_audit.py` | Protocol C NUMT window-construction audit: terminal slices vs. Folmer-coordinate cuts and paired full-span loci (Table S3) |
+| `run_v9_numt_lineage_audit.py` | Protocol C lineage audit: gate rejection of authentic Coccinellidae mtDNA, and *Harmonia axyridis* NUMTs vs. its own NCBI mitogenomes (`data/external/`) |
+| `run_v10_numt_own_species_control.py` | Protocol C own-species control: each NUMT host's own NCBI COI haplotypes (`data/external/numt_host_own_species_coi_ncbi.fasta`) scored by the gate; cryptic recall in hosts whose own mtDNA passes |
 | `train_coord_anchored_lora.py` | Coord-LoRA fine-tuning of BarcodeBERT |
 | `make_figures.py` | Figures 1-7 |
 | `lib/` | Data, baseline and evaluation modules used by the scripts |
@@ -37,6 +39,13 @@ files in `data/processed/`.
     `run_v3_benchmark.py`. Run it once after `run_v3_benchmark.py` and `run_v3b_calibration_and_numt_cleanup.py`; run on
     its own output it drops those rows.
 * Figures 1-7 regenerate pixel-identical from the frozen tables in `outputs/tables/`.
+* NUMT lineage audit (2026-12-12): `run_v9_numt_lineage_audit.py` reproduces the published mitochondrial retention of the
+  gate and shows that it rejects about half of authentic Coccinellidae haplotypes, so recall on *H. axyridis* NUMTs is a
+  lineage effect. The `<94%` identity stratum was dropped from Table 5 and Figure 5: `pct_identity_mt` is identity to the
+  closest BLAST query, which is the host species for only 12 of 39 hosts. No pipeline constant or threshold changed.
+* NUMT own-species control (2026-12-12): `run_v10_numt_own_species_control.py` scores 177 own-species COI haplotypes of
+  29 NUMT hosts. Where the gate keeps all of a host's own haplotypes, cryptic recall is 11.1% / 16.7% / 22.6%
+  (658 / 418 / 313 bp), below the 30.2%-35.6% outside *H. axyridis*. Re-fetch the NCBI records with `--fetch`.
 * Coordinate corrections (2026-12-11): the anchoring search now tests query starts up to 15 codons upstream of the Folmer
   region for reads of at most 657 bp, and the Protocol D Smith-Waterman comparison keeps IUPAC ambiguity codes. The whole
   chain (`run_v3_benchmark.py` -> `run_v8_numt_window_audit.py`) was then re-run. Protocol A-C accuracy values did not
