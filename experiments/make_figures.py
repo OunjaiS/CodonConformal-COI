@@ -61,7 +61,7 @@ def make_fig1(df_bench: pd.DataFrame, res_a: pd.DataFrame, out_dir: Path) -> Non
     ax1.set_yticks(y)
     ax1.set_yticklabels(top_fams)
     ax1.set_xlabel("Geographically Annotated COI Haplotypes")
-    ax1.set_title("A. Biogeographic Disparity Across Top 10 Sampled Families")
+    ax1.set_title("(a) Biogeographic Disparity Across Top 10 Sampled Families")
     ax1.legend(loc="lower right", fontsize=8.0)
 
     amps = ["folmer_658", "bf3_br2_418", "leray_313"]
@@ -89,7 +89,7 @@ def make_fig1(df_bench: pd.DataFrame, res_a: pd.DataFrame, out_dir: Path) -> Non
     ax2.set_ylim(-4, 152)
     ax2.set_yticks([0, 20, 40, 60, 80, 100])
     ax2.set_ylabel("Closed-Set Species Recall (%)")
-    ax2.set_title("B. Reference-Window Dependence & Blind Recovery")
+    ax2.set_title("(b) Reference-Window Dependence & Blind Recovery")
     ax2.legend(loc="upper left", bbox_to_anchor=(0.01, 1.00), fontsize=7.4)
     ax2.grid(axis="y", alpha=0.25)
     fig.tight_layout()
@@ -118,7 +118,7 @@ def make_fig2(res_a: pd.DataFrame, diag_json: dict, out_dir: Path) -> None:
     ax0.set_xlabel("Assigned Query Coverage (%)")
     ax0.set_ylabel("Empirical False Discovery Rate (%)")
     ax0.set_ylim(-1, 62)
-    ax0.set_title("A. Leray-313 Risk-Coverage (Species)")
+    ax0.set_title("(a) Leray-313 Risk-Coverage (Species)")
     ax0.legend(loc="lower right", bbox_to_anchor=(0.99, 0.12), fontsize=6.9)
     ax0.grid(alpha=0.25)
 
@@ -135,7 +135,7 @@ def make_fig2(res_a: pd.DataFrame, diag_json: dict, out_dir: Path) -> None:
     ax1.set_xlabel("Assigned Query Coverage (%)")
     ax1.set_ylabel("Empirical False Discovery Rate (%)")
     ax1.set_ylim(-1, 38)
-    ax1.set_title("B. Leray-313 Risk-Coverage (Genus)")
+    ax1.set_title("(b) Leray-313 Risk-Coverage (Genus)")
     ax1.legend(loc="upper left", fontsize=7.1)
     ax1.grid(alpha=0.25)
 
@@ -164,7 +164,7 @@ def make_fig2(res_a: pd.DataFrame, diag_json: dict, out_dir: Path) -> None:
     ax2.set_xticklabels(cats, fontsize=8.4)
     ax2.set_ylim(0, 114)
     ax2.set_ylabel("Harmonic H-Score (%) Under 5% Target Calibration")
-    ax2.set_title("C. Open-Set H-Score (0 = Complete Abstention)")
+    ax2.set_title("(c) Open-Set H-Score (0 = Complete Abstention)")
     ax2.legend(loc="upper left", fontsize=6.9, ncol=1)
     fig.tight_layout()
     _save(fig, out_dir, "Fig2_OpenSet_RiskControl_ProtocolA")
@@ -206,7 +206,7 @@ def make_fig3(boot_df: pd.DataFrame, ab_df: pd.DataFrame, out_dir: Path) -> None
     ax1.set_yticks(y)
     ax1.set_yticklabels([x[0] for x in rows_plot], fontsize=7.6)
     ax1.set_xlabel("Delta H-Score (Percentage Points, CodonConformal - Comparator)")
-    ax1.set_title("A. Leray-313 Paired Cluster-Bootstrap 95% CIs (10,000x)")
+    ax1.set_title("(a) Leray-313 Paired Cluster-Bootstrap 95% CIs (10,000x)")
     ax1.grid(axis="x", alpha=0.25)
 
     stages = [
@@ -236,7 +236,7 @@ def make_fig3(boot_df: pd.DataFrame, ab_df: pd.DataFrame, out_dir: Path) -> None
     ax2.set_xticklabels(st_lbls, fontsize=7.6)
     ax2.set_ylim(max(0.0, min(sp_h + gn_h) - 8), min(100.0, max(sp_h + gn_h) + 8))
     ax2.set_ylabel("Harmonic H-Score (%) on Leray-313")
-    ax2.set_title("B. Component Ablation (A1-A6): Codon vs. Neural Features")
+    ax2.set_title("(b) Component Ablation (A1-A6): Codon vs. Neural Features")
     ax2.legend(loc="center left", bbox_to_anchor=(0.01, 0.45), fontsize=7.2)
     ax2.grid(axis="y", alpha=0.25)
     fig.tight_layout()
@@ -261,7 +261,7 @@ def make_fig4(trop_df: pd.DataFrame, out_dir: Path) -> None:
     ax1.set_xticks(x)
     ax1.set_xticklabels([AMP_LABELS[a] for a in amps])
     ax1.set_ylabel("Empirical Tropical Genus FDR (%)")
-    ax1.set_title("A. Unlabeled Prior-Shift Correction Under Tropical Shift")
+    ax1.set_title("(a) Unlabeled Prior-Shift Correction Under Tropical Shift")
     ax1.legend(loc="upper left", fontsize=7.7)
 
     sub_l = trop_df[trop_df["amplicon"] == "leray_313"]
@@ -283,7 +283,7 @@ def make_fig4(trop_df: pd.DataFrame, out_dir: Path) -> None:
     ax2.set_xticklabels(["Tropical Genus Backoff\n(62.3% Unseen Genera)", "Tropical Family Backoff\n(Leray-313, N=2,723)"])
     ax2.set_ylim(0, 96)
     ax2.set_ylabel("Harmonic H-Score (%)")
-    ax2.set_title("B. Hierarchical Assignment on Tropical Dark Taxa (Leray-313)")
+    ax2.set_title("(b) Hierarchical Assignment on Tropical Dark Taxa (Leray-313)")
     ax2.legend(loc="upper left", fontsize=7.9)
     fig.tight_layout()
     _save(fig, out_dir, "Fig4_Tropical_Biogeographic_Shift")
@@ -310,7 +310,7 @@ def make_fig5(numt_json: dict, out_dir: Path) -> None:
     ax1.set_xticklabels([AMP_LABELS[a] for a in amps])
     ax1.set_ylim(0, 118)
     ax1.set_ylabel("Cryptic In-Frame Nuclear NUMT Recall (%)")
-    ax1.set_title(f"A. Zero-Shot Cryptic NUMT Detection ({n_gen} Beetle Genomes)")
+    ax1.set_title(f"(a) Zero-Shot Cryptic NUMT Detection ({n_gen} Beetle Genomes)")
     ax1.legend(loc="upper right", fontsize=7.2)
 
     cats = ["Obvious\nNUMTs", "Cryptic In-Frame\nNUMTs", "PCR\nChimeras", "True Unseen\nmtDNA Retained"]
@@ -340,7 +340,7 @@ def make_fig5(numt_json: dict, out_dir: Path) -> None:
     ax2.set_xticklabels(cats)
     ax2.set_ylim(0, 132)
     ax2.set_ylabel("Detection / Retention Rate (%)")
-    ax2.set_title("B. Pre-Phylogenetic Artefact Gate vs. ORF + UCHIME-ref")
+    ax2.set_title("(b) Pre-Phylogenetic Artefact Gate vs. ORF + UCHIME-ref")
     ax2.legend(loc="upper center", fontsize=7.2, ncol=1)
     fig.tight_layout()
     _save(fig, out_dir, "Fig5_Cryptic_NUMT_and_Chimera_Gate")
@@ -357,7 +357,7 @@ def make_fig6(fam_df: pd.DataFrame, noise_df: pd.DataFrame, out_dir: Path) -> No
     ax1.set_xlim(0, 106)
     ax1.set_ylim(-0.6, len(f_sorted) + 1.1)
     ax1.set_xlabel("Harmonic H-Score (%) on Leray-313")
-    ax1.set_title("A. Taxonomic Performance Across 12 Sampled Families")
+    ax1.set_title("(a) Taxonomic Performance Across 12 Sampled Families")
     ax1.legend(loc="upper center", ncol=2, fontsize=7.6)
 
     conds = ["Clean_Leray_313", "Jitter_6bp_Noise_0.5pct", "Jitter_6bp_Noise_1.0pct"]
@@ -375,7 +375,7 @@ def make_fig6(fam_df: pd.DataFrame, noise_df: pd.DataFrame, out_dir: Path) -> No
     ax2.set_xticklabels(clbls, fontsize=8.3)
     ax2.set_ylim(0, 124)
     ax2.set_ylabel("Percentage (%)")
-    ax2.set_title("B. Blind Anchoring Under Primer Jitter & Base Noise")
+    ax2.set_title("(b) Blind Anchoring Under Primer Jitter & Base Noise")
     ax2.legend(loc="upper center", ncol=2, fontsize=7.4)
     fig.tight_layout()
     _save(fig, out_dir, "Fig6_Family_ErrorAnalysis_and_NoiseRobustness")
@@ -418,7 +418,7 @@ def make_fig7(wl_tax: pd.DataFrame, wl_sum: dict, out_dir: Path) -> None:
     ax1.set_xticklabels(cats_a, fontsize=8.2)
     ax1.set_ylim(0, 140)
     ax1.set_ylabel("Percentage (%)")
-    ax1.set_title(f"A. Deposited Wet-Lab Short COI Amplicons (N={wl_sum['n_wetlab_short_amplicons']:,}, {wl_sum['length_min_bp']}-{wl_sum['length_max_bp']} bp)")
+    ax1.set_title(f"(a) Deposited Wet-Lab Short COI Amplicons (N={wl_sum['n_wetlab_short_amplicons']:,}, {wl_sum['length_min_bp']}-{wl_sum['length_max_bp']} bp)")
     ax1.legend(loc="upper center", ncol=2, fontsize=6.8)
 
     # Panel B: Pure percentages only (no AUROC*100 mixed onto % axis!) + Wilson 95% CI error bar on n=5 cryptic NUMTs
@@ -461,7 +461,7 @@ def make_fig7(wl_tax: pd.DataFrame, wl_sum: dict, out_dir: Path) -> None:
     ax2.set_xticklabels(cats_b, fontsize=8.2)
     ax2.set_ylim(0, 128)
     ax2.set_ylabel("Detection / Retention Rate (%)")
-    ax2.set_title("B. Frozen Artefact Gate on Deposited PCR NUMTs")
+    ax2.set_title("(b) Frozen Artefact Gate on Deposited PCR NUMTs")
     ax2.legend(loc="upper center", fontsize=7.6)
     fig.tight_layout()
     _save(fig, out_dir, "Fig7_WetLab_External_Validation")
