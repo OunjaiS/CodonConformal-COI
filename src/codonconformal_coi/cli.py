@@ -11,7 +11,7 @@ from Bio import SeqIO
 
 from . import __version__
 from .calibration import DEFAULT_ALPHA, DEFAULT_CONF_LEVEL
-from .gate import STATUS_PASS
+from .gate import GC_WEIGHT, STATUS_PASS
 from .pipeline import AMPLICON_PROFILES, ClassifierSettings, ReferenceData, classify, dark_taxa_by_family
 
 DEFAULT_REFERENCE = Path("data/processed/coleoptera_coi_benchmark_v1.parquet")
@@ -21,6 +21,13 @@ def _probability(text: str) -> float:
     value = float(text)
     if not 0.0 < value < 1.0:
         raise argparse.ArgumentTypeError(f"must be between 0 and 1 (exclusive), got {value}")
+    return value
+
+
+def _non_negative(text: str) -> float:
+    value = float(text)
+    if not value >= 0.0:
+        raise argparse.ArgumentTypeError(f"must be 0 or greater, got {value}")
     return value
 
 
@@ -64,6 +71,20 @@ def build_parser() -> argparse.ArgumentParser:
         help="Re-weight thresholds with Saerens-EM label-shift estimation, for surveys with many unseen taxa (heuristic).",
     )
     p.add_argument(
+        "--numt-gc-weight",
+        type=_non_negative,
+        default=GC_WEIGHT,
+        help=(
+            f"Weight of the GC1/GC2 term of the NUMT score (default: {GC_WEIGHT}); 0 keeps only the amino-acid "
+            "term, recommended for clades with low first- and second-position GC such as Coccinellidae."
+        ),
+    )
+    p.add_argument(
+        "--cross-fit",
+        action="store_true",
+        help="Set FDR thresholds on genus-grouped 5-fold out-of-fold calibration probabilities (less optimistic).",
+    )
+    p.add_argument(
         "--export-dark-taxa-dir",
         type=Path,
         default=None,
@@ -89,7 +110,12 @@ def main(argv: list[str] | None = None) -> int:
     seqs = [str(r.seq).upper().strip() for r in records]
 
     settings = ClassifierSettings(
-        alpha=args.alpha, conf_level=args.conf_level, label_shift=args.prior_shift, profile=args.amplicon_profile
+        alpha=args.alpha,
+        conf_level=args.conf_level,
+        label_shift=args.prior_shift,
+        profile=args.amplicon_profile,
+        numt_gc_weight=args.numt_gc_weight,
+        cross_fit=args.cross_fit,
     )
     results, profile = classify(ids, seqs, ReferenceData.from_parquet(args.reference), settings)
 
@@ -110,7 +136,7 @@ def main(argv: list[str] | None = None) -> int:
     n_pass = int((results["stage1_status"] == STATUS_PASS).sum())
     msg = (
         f"[codonconformal-coi] {len(results)} queries (profile={profile}, alpha={args.alpha}, "
-        f"prior_shift={args.prior_shift}) in {time.perf_counter() - t0:.1f}s; passed gate {n_pass}/{len(results)}; "
+        f"prior_shift={args.prior_shift}, numt_gc_weight={args.numt_gc_weight}, cross_fit={args.cross_fit}) in {time.perf_counter() - t0:.1f}s; passed gate {n_pass}/{len(results)}; "
         f"results -> {args.output}"
     )
     if args.export_dark_taxa_dir is not None:

@@ -102,9 +102,9 @@ def make_fig2(res_a: pd.DataFrame, diag_json: dict, out_dir: Path) -> None:
     curves = diag_json["aurc_curves"]
     sp_series = [
         ("CodonConformal_species", "CodonConformal-COI (Ours)", "#D55E00", "-"),
-        ("VSEARCH_species", "Conformal-VSEARCH", "#56B4E9", "-."),
-        ("RDP_species", "Conformal-RDP 8-mer", "#009E73", ":"),
-        ("SINTAX_species", "Conformal-SINTAX", "#E69F00", "--"),
+        ("VSEARCH_species", "Calibrated-VSEARCH", "#56B4E9", "-."),
+        ("RDP_species", "Calibrated-RDP 8-mer", "#009E73", ":"),
+        ("SINTAX_species", "Calibrated-SINTAX", "#E69F00", "--"),
     ]
     if "CoordLoRA_species" in curves:
         sp_series.insert(1, ("CoordLoRA_species", "Coord-LoRA BarcodeBERT", "#0072B2", "--"))
@@ -125,9 +125,9 @@ def make_fig2(res_a: pd.DataFrame, diag_json: dict, out_dir: Path) -> None:
     for key, lbl, col, ls in [
         ("CodonConformal_genus", f"CodonConformal-COI (Ours) [AURC={curves['CodonConformal_genus']['aurc']:.3f}]", "#D55E00", "-"),
         ("CoordLoRA_genus", f"Coord-LoRA BarcodeBERT [AURC={curves['CoordLoRA_genus']['aurc']:.3f}]", "#0072B2", "--"),
-        ("VSEARCH_genus", f"Conformal-VSEARCH [AURC={curves['VSEARCH_genus']['aurc']:.3f}]", "#56B4E9", "-."),
-        ("RDP_genus", f"Conformal-RDP 8-mer [AURC={curves['RDP_genus']['aurc']:.3f}]", "#009E73", ":"),
-        ("SINTAX_genus", f"Conformal-SINTAX [AURC={curves['SINTAX_genus']['aurc']:.3f}]", "#E69F00", "--"),
+        ("VSEARCH_genus", f"Calibrated-VSEARCH [AURC={curves['VSEARCH_genus']['aurc']:.3f}]", "#56B4E9", "-."),
+        ("RDP_genus", f"Calibrated-RDP 8-mer [AURC={curves['RDP_genus']['aurc']:.3f}]", "#009E73", ":"),
+        ("SINTAX_genus", f"Calibrated-SINTAX [AURC={curves['SINTAX_genus']['aurc']:.3f}]", "#E69F00", "--"),
     ]:
         pts = curves[key]["points"]
         ax1.plot([p["coverage"] * 100 for p in pts], [p["fdr"] * 100 for p in pts], label=lbl, color=col, linestyle=ls, linewidth=2.0)
@@ -144,9 +144,9 @@ def make_fig2(res_a: pd.DataFrame, diag_json: dict, out_dir: Path) -> None:
     xc = np.arange(len(cats))
     w = 0.165
     bar_methods = [
-        ("VSEARCH_CRC_5pct", "Conformal-VSEARCH (5%)", "#56B4E9"),
-        ("RDP_CRC_5pct", "Conformal-RDP 8-mer (5%)", "#009E73"),
-        ("SINTAX_CRC_5pct", "Conformal-SINTAX (5%)", "#E69F00"),
+        ("VSEARCH_CRC_5pct", "Calibrated-VSEARCH (5%)", "#56B4E9"),
+        ("RDP_CRC_5pct", "Calibrated-RDP 8-mer (5%)", "#009E73"),
+        ("SINTAX_CRC_5pct", "Calibrated-SINTAX (5%)", "#E69F00"),
         ("CoordLoRA_BarcodeBERT_CRC_5pct", "Coord-LoRA BarcodeBERT (5%)", "#0072B2"),
         ("CodonConformal_CRC_5pct", "CodonConformal-COI (5%, Ours)", "#D55E00"),
     ]
@@ -177,10 +177,10 @@ def make_fig3(boot_df: pd.DataFrame, ab_df: pd.DataFrame, out_dir: Path) -> None
         ("VSEARCH_LCA", "species", "VSEARCH+LCA (Uncalib., FDR=11.3%) [Species]"),
         ("SINTAX_0.80", "species", "SINTAX 0.80 (Uncalib., FDR=18.3%) [Species]"),
         ("RDP_0.80", "species", "RDP 0.80 (Uncalib., FDR=20.4%) [Species]"),
-        ("VSEARCH_CRC_5pct", "species", "Conformal-VSEARCH (5% Target, H=0) [Species]"),
-        ("VSEARCH_CRC_5pct", "genus", "Conformal-VSEARCH (5% Target) [Genus]"),
-        ("SINTAX_CRC_5pct", "genus", "Conformal-SINTAX (5% Target) [Genus]"),
-        ("RDP_CRC_5pct", "genus", "Conformal-RDP 8-mer (5% Target) [Genus]"),
+        ("VSEARCH_CRC_5pct", "species", "Calibrated-VSEARCH (5% Target, H=0) [Species]"),
+        ("VSEARCH_CRC_5pct", "genus", "Calibrated-VSEARCH (5% Target) [Genus]"),
+        ("SINTAX_CRC_5pct", "genus", "Calibrated-SINTAX (5% Target) [Genus]"),
+        ("RDP_CRC_5pct", "genus", "Calibrated-RDP 8-mer (5% Target) [Genus]"),
         ("CoordLoRA_BarcodeBERT_CRC_5pct", "genus", "Coord-LoRA BarcodeBERT (5% Target) [Genus]"),
     ]
     rows_plot = []
@@ -441,17 +441,22 @@ def make_fig7(wl_tax: pd.DataFrame, wl_sum: dict, out_dir: Path) -> None:
     ax2.bar(xb - 0.18, v_std, width=0.34, color="#56B4E9", label="Table-5 ORF + VSEARCH UCHIME-ref")
     ax2.bar(xb + 0.18, v_ours, width=0.34, color="#D55E00", label="Frozen Artefact Gate (Ours)")
     if "wetlab_pcr_cryptic_numt_ci95_wilson" in wl_sum:
-        lo_c, hi_c = wl_sum["wetlab_pcr_cryptic_numt_ci95_wilson"]
-        pt_c = wl_sum["wetlab_pcr_cryptic_numt_recall_ours"]
-        ax2.errorbar(
-            1.18,
-            pt_c * 100.0,
-            yerr=[[max(0.0, (pt_c - lo_c) * 100.0)], [max(0.0, (hi_c - pt_c) * 100.0)]],
-            fmt="none",
-            ecolor="#222222",
-            capsize=4.0,
-            linewidth=1.4,
-        )
+        n_c = wl_sum["n_wetlab_pcr_numts_cryptic_inframe"]
+        pt_s = wl_sum["wetlab_pcr_cryptic_numt_recall_orf_plus_uchime"]
+        bars = [
+            (1.18, wl_sum["wetlab_pcr_cryptic_numt_recall_ours"], wl_sum["wetlab_pcr_cryptic_numt_ci95_wilson"]),
+            (0.82, pt_s, _wilson(round(pt_s * n_c), n_c)),
+        ]
+        for x, pt_c, (lo_c, hi_c) in bars:
+            ax2.errorbar(
+                x,
+                pt_c * 100.0,
+                yerr=[[max(0.0, (pt_c - lo_c) * 100.0)], [max(0.0, (hi_c - pt_c) * 100.0)]],
+                fmt="none",
+                ecolor="#222222",
+                capsize=4.0,
+                linewidth=1.4,
+            )
     ax2.set_xticks(xb)
     ax2.set_xticklabels(cats_b, fontsize=8.2)
     ax2.set_ylim(0, 128)
@@ -460,6 +465,14 @@ def make_fig7(wl_tax: pd.DataFrame, wl_sum: dict, out_dir: Path) -> None:
     ax2.legend(loc="upper center", fontsize=7.6)
     fig.tight_layout()
     _save(fig, out_dir, "Fig7_WetLab_External_Validation")
+
+
+def _wilson(k: int, n: int, z: float = 1.959964) -> tuple[float, float]:
+    """Wilson score 95% interval for k successes out of n."""
+    p = k / n
+    centre = (p + z * z / (2 * n)) / (1 + z * z / n)
+    half = z * np.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n)
+    return max(0.0, centre - half), min(1.0, centre + half)
 
 
 def main() -> None:

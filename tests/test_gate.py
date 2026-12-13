@@ -33,6 +33,15 @@ def test_numt_score_of_reference_haplotype_is_finite(clean_haplotype, profile):
     assert info["inferred_nt_offset"] == 345
 
 
+def test_gc_weight_scales_only_the_gc_term(clean_haplotype, profile):
+    read = clean_haplotype[345:]
+    _, aa_only, _ = gate.numt_score(read, profile, gc_weight=0.0)
+    _, default, _ = gate.numt_score(read, profile)
+    _, doubled, _ = gate.numt_score(read, profile, gc_weight=2 * gate.GC_WEIGHT)
+    assert 0.0 < aa_only <= default <= doubled
+    assert doubled - default == pytest.approx(default - aa_only)
+
+
 def test_frame_failure_gets_rejected_score(clean_haplotype, profile):
     frame_fail, score, _ = gate.numt_score(_insert_in_frame_stop(clean_haplotype, 150)[345:], profile)
     assert frame_fail and score == gate.REJECTED_SCORE

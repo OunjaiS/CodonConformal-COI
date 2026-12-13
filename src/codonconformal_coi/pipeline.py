@@ -11,7 +11,7 @@ import pandas as pd
 from .anchoring import ReferenceProfile, anchor_batch, fit_reference_profile
 from .calibration import DEFAULT_ALPHA, DEFAULT_CONF_LEVEL, calibrate_and_assign
 from .features import RANKS, rank_candidates_and_features
-from .gate import STATUS_PASS, calibrate_numt_threshold, gate_status, numt_score, run_uchime_ref
+from .gate import GC_WEIGHT, STATUS_PASS, calibrate_numt_threshold, gate_status, numt_score, run_uchime_ref
 from .kmer import UNASSIGNED, NaiveBayes8mer
 from .translation import translate_table5
 
@@ -42,6 +42,10 @@ class ClassifierSettings:
     conf_level: float = DEFAULT_CONF_LEVEL
     label_shift: bool = False
     profile: str = "auto"
+    #: Weight of the GC1/GC2 term of the NUMT score; 0 keeps only the amino-acid term.
+    numt_gc_weight: float = GC_WEIGHT
+    #: Set thresholds on genus-grouped out-of-fold calibration probabilities instead of in-sample ones.
+    cross_fit: bool = False
 
 
 @dataclass
@@ -87,8 +91,8 @@ def classify(
 
     # Stage 1: artefact gate.
     numt_cal = cal_df[cal_df["split_global"].isin(NUMT_CALIBRATION_SPLITS)][profile_col].tolist()
-    tau_numt = calibrate_numt_threshold(numt_cal, prof)
-    stage1 = [numt_score(s, prof) for s in query_seqs]
+    tau_numt = calibrate_numt_threshold(numt_cal, prof, gc_weight=settings.numt_gc_weight)
+    stage1 = [numt_score(s, prof, settings.numt_gc_weight) for s in query_seqs]
     chimera = run_uchime_ref(ref_df, query_seqs)["uchime_flag"].to_numpy(dtype=bool)
     status = [gate_status(ff, bool(chimera[i]), sc, tau_numt) for i, (ff, sc, _) in enumerate(stage1)]
 
@@ -114,6 +118,7 @@ def classify(
         alpha=settings.alpha,
         conf_level=settings.conf_level,
         label_shift=settings.label_shift,
+        cross_fit_groups=cal_df["genus"].to_numpy() if settings.cross_fit else None,
     )
 
     rows = []

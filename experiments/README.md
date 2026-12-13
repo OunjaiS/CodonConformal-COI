@@ -20,9 +20,11 @@ which `tests/test_equivalence_with_experiments.py` checks against this code.
 | `run_v9_numt_lineage_audit.py` | Protocol C lineage audit: gate rejection of authentic Coccinellidae mtDNA, and *Harmonia axyridis* NUMTs vs. its own NCBI mitogenomes (`data/external/`) |
 | `run_v10_numt_own_species_control.py` | Protocol C own-species control: each NUMT host's own NCBI COI haplotypes (`data/external/numt_host_own_species_coi_ncbi.fasta`) scored by the gate; cryptic recall in hosts whose own mtDNA passes |
 | `run_v11_crossfit_calibration_audit.py` | Protocol A cross-fitting audit: Eq. (8) thresholds chosen on genus-grouped 5-fold out-of-fold or split-half calibration probabilities (Table S10) |
-| `run_v12_coil_baseline.py` | `coil` 1.2.4 profile-HMM baseline on Protocols C and D: default framing, `triple_translate`, and the profile score thresholded at the 96.2% calibration quantile (Table S11) |
+| `run_v12_coil_baseline.py` | `coil` 1.2.4 profile-HMM baseline on Protocols C and D: default framing, `triple_translate`, and the profile score thresholded at the 96.2% calibration quantile (Table S13) |
 | `run_v13_aurc_bootstrap.py` | Species-cluster paired bootstrap (10,000 replicates) of Genus and Species AURC differences between A4 and the BarcodeBERT hybrids A5 and A6 |
 | `run_v14_label_error_scan.py` | Benchmark records whose Folmer-region sequence conflicts with their species or family label (Table S12); report only, no record removed |
+| `run_v15_coccinellidae_score_decomposition.py` | Splits the frozen gate score of the 2,330 unseen mitochondrial test haplotypes into its amino-acid and GC1/GC2 terms, Coccinellidae vs. other families, and compares the frozen gate with the same gate without its GC1/GC2 term on Protocols C and D (Table S14); post-hoc, no parameter changed |
+| `run_v16_ltt_threshold_comparison.py` | Protocol A: replaces the Eq. 8 Beta-posterior thresholds by Learn-Then-Test thresholds (binomial p-values, Bonferroni over the 601 candidates or fixed-sequence) with the same features and calibrator (Table S11); post-hoc, no parameter changed |
 | `train_coord_anchored_lora.py` | Coord-LoRA fine-tuning of BarcodeBERT |
 | `make_figures.py` | Figures 1-7 |
 | `lib/` | Data, baseline and evaluation modules used by the scripts |

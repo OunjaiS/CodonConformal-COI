@@ -3,6 +3,8 @@
 Compares each pipeline stage on Protocol A Leray-313 calibration and test reads.
 """
 
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 import pytest
@@ -19,6 +21,7 @@ old_v3b = pytest.importorskip("experiments.run_v3b_calibration_and_numt_cleanup"
 old_kmer = pytest.importorskip("experiments.lib.models.rdp_uchime_baselines")
 
 N_TEST = 300
+ROOT = Path(__file__).resolve().parents[1]
 
 
 @pytest.fixture(scope="module")
@@ -107,3 +110,12 @@ def test_full_pipeline_matches(reference, stages):
         pd.testing.assert_frame_equal(new.assignments, old_assigned)
         for r in RANKS:
             np.testing.assert_array_equal(new.probabilities[r], old_probs[r])
+
+    # --cross-fit reproduces the genus-grouped 5-fold thresholds of the cross-fitting audit (Table S10).
+    crossed = calibrate_and_assign(
+        n_cp, n_cf, n_qp, n_qf, cal, cal_in_ref, n_ck, n_qk, conf_level=0.85, cross_fit_groups=cal["genus"].to_numpy()
+    )
+    audit = pd.read_csv(ROOT / "outputs/tables/V11_CrossFit_Calibration_Audit.csv")
+    audit = audit[(audit["amplicon"] == "leray_313") & (audit["calibration"] == "crossfit5")]
+    for r in RANKS:
+        assert crossed.thresholds[r]["tau"] == audit.loc[audit["rank"] == r, "tau"].item()

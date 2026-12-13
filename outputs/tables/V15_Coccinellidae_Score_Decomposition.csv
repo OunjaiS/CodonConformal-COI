@@ -1,0 +1,15 @@
+analysis,window,family_group,n_unseen_mt_haplotypes,tau_numt,mean_aa_pssm_nll,mean_gc1_minus_reference,mean_gc2_minus_reference,mean_gc_term,score_rejection,rejected_on_aa_term_alone,rejected_if_gc_term_at_other_median,rule,cryptic_recall,cryptic_recall_excl_harmonia,cryptic_recall_own_mt_retained_hosts,mt_retention,mt_coccinellidae_rejection,mt_other_rejection,pcr_numts_flagged,cryptic_pcr_numts_flagged
+score_decomposition,folmer_658,Coccinellidae,78.0,0.5902,0.3666,-0.0564,-0.0201,0.2297,0.5128,0,0,,,,,,,,,
+score_decomposition,folmer_658,other_families,2252.0,0.5902,0.2236,0.0035,0.0016,0.0903,0.0249,,,,,,,,,,,
+score_decomposition,bf3_br2_418,Coccinellidae,78.0,0.6585,0.3819,-0.0534,-0.0209,0.2269,0.5128,0,0,,,,,,,,,
+score_decomposition,bf3_br2_418,other_families,2252.0,0.6585,0.2472,0.0029,0.0013,0.1131,0.0448,,,,,,,,,,,
+score_decomposition,leray_313,Coccinellidae,78.0,0.7071,0.3661,-0.067,-0.0259,0.2791,0.4487,0,1,,,,,,,,,
+score_decomposition,leray_313,other_families,2252.0,0.7071,0.253,0.0022,0.0015,0.1251,0.0395,,,,,,,,,,,
+gc_term_ablation_protocol_c,folmer_658,,,0.5902,,,,,,,,aa_plus_gc_frozen,0.5833,0.3023,0.1111,0.9584,0.5256,0.0249,,
+gc_term_ablation_protocol_c,folmer_658,,,0.4283,,,,,,,,aa_only,0.5833,0.3023,0.1481,0.9536,0.1923,0.0413,,
+gc_term_ablation_protocol_c,bf3_br2_418,,,0.6585,,,,,,,,aa_plus_gc_frozen,0.5506,0.322,0.1667,0.9373,0.5128,0.0471,,
+gc_term_ablation_protocol_c,bf3_br2_418,,,0.4741,,,,,,,,aa_only,0.5618,0.339,0.1714,0.9464,0.0769,0.0528,,
+gc_term_ablation_protocol_c,leray_313,,,0.7071,,,,,,,,aa_plus_gc_frozen,0.5167,0.3556,0.2264,0.9356,0.4487,0.0511,,
+gc_term_ablation_protocol_c,leray_313,,,0.4817,,,,,,,,aa_only,0.5833,0.4444,0.3269,0.9421,0.0769,0.0573,,
+gc_term_ablation_protocol_d,native_300_432bp,,,0.6806,,,,,,,,aa_plus_gc_frozen,,,,0.9235,,,24/26,3/5
+gc_term_ablation_protocol_d,native_300_432bp,,,0.4815,,,,,,,,aa_only,,,,0.893,,,24/26,3/5

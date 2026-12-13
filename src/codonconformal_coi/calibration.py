@@ -2,7 +2,9 @@
 
 The thresholds are Bayesian credible upper-bound rules (Eq. 8) and a heuristic label-shift
 re-weighting (Eqs. 9-10). They target an FDR level approximately; they do not provide a
-distribution-free finite-sample guarantee.
+distribution-free finite-sample guarantee. By default the logistic calibrator (Eq. 7) and the
+thresholds use the same calibration records (in-sample, as in the manuscript's Table 2); with
+cross-fitting, thresholds are set on out-of-fold probabilities (manuscript Section 3.9, Table S10).
 """
 
 from __future__ import annotations
@@ -13,6 +15,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import beta as beta_dist
 from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import GroupKFold
 from sklearn.preprocessing import StandardScaler
 
 from .features import RANKS
@@ -31,6 +34,8 @@ MAX_ODDS_WEIGHT = 3.5
 #: 8-mer switching rule at Genus/Family: affinity margin below this and 8-mer support at least SWITCH_SUPPORT.
 SWITCH_MARGIN = 0.015
 SWITCH_SUPPORT = 0.85
+#: Folds for cross-fitted calibration; folds are grouped (by genus) so no group is in both parts.
+CROSS_FIT_FOLDS = 5
 
 
 def _threshold_grid(scores: np.ndarray) -> np.ndarray:
@@ -176,6 +181,22 @@ def assign_top_down(
     return pd.DataFrame(rows)
 
 
+def _out_of_fold_probabilities(x: np.ndarray, y: np.ndarray, groups: np.ndarray) -> np.ndarray:
+    """Calibration probabilities from calibrators fitted without the record's group fold."""
+    if len(groups) != len(y):
+        raise ValueError("cross_fit_groups must have one label per calibration record")
+    n_folds = min(CROSS_FIT_FOLDS, len(set(groups)))
+    if n_folds < 2:
+        raise ValueError("cross-fitting needs calibration records from at least two groups")
+    oof = np.zeros(len(y))
+    for fit_idx, score_idx in GroupKFold(n_splits=n_folds).split(x, y, groups):
+        scaler = StandardScaler().fit(x[fit_idx])
+        model = LogisticRegression(C=1.0, max_iter=400, random_state=2026)
+        model.fit(scaler.transform(x[fit_idx]), y[fit_idx].astype(int))
+        oof[score_idx] = model.predict_proba(scaler.transform(x[score_idx]))[:, 1]
+    return oof
+
+
 @dataclass
 class CalibratedAssignment:
     assignments: pd.DataFrame
@@ -195,6 +216,7 @@ def calibrate_and_assign(
     alpha: float = DEFAULT_ALPHA,
     conf_level: float = DEFAULT_CONF_LEVEL,
     label_shift: bool = False,
+    cross_fit_groups: np.ndarray | None = None,
 ) -> CalibratedAssignment:
     """Fuse codon and 8-mer features, fit per-rank logistic calibrators and assign under target FDR.
 
@@ -203,6 +225,10 @@ def calibrate_and_assign(
     8-mer label replaces the codon label when the affinity margin is below ``SWITCH_MARGIN`` and the
     8-mer support is at least ``SWITCH_SUPPORT``. A call is correct when the true taxon is in the
     reference set and equals the predicted label.
+
+    With ``cross_fit_groups`` (one group label per calibration record, e.g. its genus), thresholds are
+    set on ``CROSS_FIT_FOLDS``-fold out-of-fold calibration probabilities, folds grouped by these labels;
+    query probabilities still come from the calibrator fitted on all calibration records.
     """
     query_probs: dict[str, np.ndarray] = {}
     thresholds: dict[str, float] = {}
@@ -232,6 +258,8 @@ def calibrate_and_assign(
             model = LogisticRegression(C=1.0, max_iter=400, random_state=2026).fit(xc, y_cal.astype(int))
             cal_prob = model.predict_proba(xc)[:, 1]
             query_probs[r] = model.predict_proba(xq)[:, 1]
+            if cross_fit_groups is not None:
+                cal_prob = _out_of_fold_probabilities(x_cal, y_cal, np.asarray(cross_fit_groups))
         else:
             cal_prob = x_cal[:, 0]
             query_probs[r] = x_query[:, 0]

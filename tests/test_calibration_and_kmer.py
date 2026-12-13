@@ -1,10 +1,12 @@
 import numpy as np
 import pandas as pd
+import pytest
 from scipy.stats import beta
 
 from codonconformal_coi.calibration import (
     assign_top_down,
     beta_posterior_threshold,
+    calibrate_and_assign,
     estimate_target_correct_prior,
     label_shift_threshold,
 )
@@ -63,6 +65,41 @@ def test_assignment_stops_at_first_failing_rank():
     assert out.loc[0, "species"] == "S1" and out.loc[0, "deepest_assigned_rank"] == "species"
     assert out.loc[1, "genus"] == UNASSIGNED and out.loc[1, "species"] == UNASSIGNED
     assert out.loc[1, "deepest_assigned_rank"] == "family"
+
+
+def _synthetic_calibration(seed: int, n_cal: int = 600, n_query: int = 50):
+    """One rank-agnostic synthetic problem: the first feature predicts correctness."""
+    rng = np.random.default_rng(seed)
+
+    def block(n):
+        feats = rng.normal(size=(n, 6))
+        truth = rng.integers(0, 30, n)
+        pred = np.where(feats[:, 0] + rng.normal(scale=0.8, size=n) > 0, truth, (truth + 1) % 30)
+        labels = {r: [f"{r}{v}" for v in pred] for r in ("family", "genus", "species")}
+        kmer = pd.DataFrame({r: labels[r] for r in labels} | {f"{r}_conf": rng.random(n) for r in labels})
+        return {r: feats.copy() for r in labels}, labels, truth, kmer
+
+    cf, cp, ct, ck = block(n_cal)
+    qf, qp, _, qk = block(n_query)
+    cal = pd.DataFrame({r: [f"{r}{v}" for v in ct] for r in ("family", "genus", "species")})
+    in_ref = {r: np.ones(n_cal, bool) for r in ("family", "genus", "species")}
+    return cp, cf, qp, qf, cal, in_ref, ck, qk
+
+
+def test_cross_fit_changes_thresholds_not_query_probabilities():
+    args = _synthetic_calibration(3)
+    groups = args[4]["genus"].to_numpy()
+    in_sample = calibrate_and_assign(*args)
+    crossed = calibrate_and_assign(*args, cross_fit_groups=groups)
+    for r in ("family", "genus", "species"):
+        np.testing.assert_array_equal(in_sample.probabilities[r], crossed.probabilities[r])
+    assert in_sample.thresholds != crossed.thresholds
+
+
+def test_cross_fit_needs_two_groups():
+    args = _synthetic_calibration(4)
+    with pytest.raises(ValueError, match="two groups"):
+        calibrate_and_assign(*args, cross_fit_groups=np.zeros(len(args[4])))
 
 
 def test_extract_8mers():

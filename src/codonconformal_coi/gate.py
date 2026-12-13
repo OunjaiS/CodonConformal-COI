@@ -14,7 +14,8 @@ from Bio.Seq import Seq
 from .anchoring import AA_TO_IDX, IUPAC_NT, ReferenceProfile, anchor_sequence
 from .translation import FOLMER_TEMPLATE_AA, PROTEIN_ALIGNER, translate_table5
 
-#: Weight of the GC1/GC2 deviation term in the NUMT score (manuscript Eq. 3).
+#: Weight of the GC1/GC2 deviation term in the NUMT score (manuscript Eq. 3). 0 gives the amino-acid-only
+#: score, which keeps cryptic-NUMT recall with far fewer Coccinellidae losses (manuscript Section 3.9).
 GC_WEIGHT = 3.0
 #: Quantile of NUMT scores on mitochondrial calibration haplotypes used as the rejection threshold.
 NUMT_QUANTILE = 0.962
@@ -56,13 +57,13 @@ def has_stop_or_frameshift(raw_seq: str) -> bool:
     return bool(best[1] > 0 or best[2])
 
 
-def numt_score(raw_seq: str, profile: ReferenceProfile) -> tuple[bool, float, dict]:
+def numt_score(raw_seq: str, profile: ReferenceProfile, gc_weight: float = GC_WEIGHT) -> tuple[bool, float, dict]:
     """Score a read for nuclear-pseudogene signal (manuscript Eq. 3).
 
     Returns ``(frame_fail, score, anchor_info)``. ``frame_fail`` is True when the read has a stop
     codon, a frameshift or too short an anchored span; such reads get ``REJECTED_SCORE``. Otherwise
-    the score is the mean PSSM negative log-likelihood plus ``GC_WEIGHT`` times the absolute GC1 and
-    GC2 deviations from the reference site means over the anchored span.
+    the score is the mean PSSM negative log-likelihood plus ``gc_weight`` (default ``GC_WEIGHT``) times
+    the absolute GC1 and GC2 deviations from the reference site means over the anchored span.
     """
     frame_fail = has_stop_or_frameshift(raw_seq)
     info = anchor_sequence(raw_seq, profile.log_pssm)
@@ -82,14 +83,17 @@ def numt_score(raw_seq: str, profile: ReferenceProfile) -> tuple[bool, float, di
     gc12_dev = abs(obs_gc1 - float(profile.gc1[ts : ts + span].mean())) + abs(
         obs_gc2 - float(profile.gc2[ts : ts + span].mean())
     )
-    return False, float(nll + GC_WEIGHT * gc12_dev), info
+    return False, float(nll + gc_weight * gc12_dev), info
 
 
 def calibrate_numt_threshold(
-    calibration_seqs: list[str], profile: ReferenceProfile, quantile: float = NUMT_QUANTILE
+    calibration_seqs: list[str],
+    profile: ReferenceProfile,
+    quantile: float = NUMT_QUANTILE,
+    gc_weight: float = GC_WEIGHT,
 ) -> float:
     """NUMT-score threshold: the ``quantile`` of scores on (mitochondrial) calibration haplotypes."""
-    return float(np.quantile([numt_score(s, profile)[1] for s in calibration_seqs], quantile))
+    return float(np.quantile([numt_score(s, profile, gc_weight)[1] for s in calibration_seqs], quantile))
 
 
 def require_vsearch() -> str:
