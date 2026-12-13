@@ -1,4 +1,4 @@
-"""Publication-Grade Figure Generator (Figures 1-6) for *Molecular Ecology Resources*.
+"""Publication-Grade Figure Generator (Figures 1-6) for the CodonConformal-COI study.
 
 Generates vector PDFs + 300-DPI PNGs in `outputs/figures/` directly from our frozen benchmark
 and Milestone 3 & 4 result tables using an Okabe-Ito colorblind-safe scientific palette:

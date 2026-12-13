@@ -1,4 +1,4 @@
-"""Definitive V3 Publication-Grade Figure Suite (Figures 1-6) for *Molecular Ecology Resources*.
+"""Definitive V3 Publication-Grade Figure Suite (Figures 1-6) for the CodonConformal-COI study.
 
 Generates vector PDFs + 300-DPI PNGs in `outputs/figures/` using the Okabe-Ito colorblind-safe palette.
 """

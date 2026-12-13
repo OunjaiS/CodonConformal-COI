@@ -1,4 +1,4 @@
-"""V2 Publication-Grade Figure Suite (Figures 1-6) for *Molecular Ecology Resources*.
+"""V2 Publication-Grade Figure Suite (Figures 1-6) for the CodonConformal-COI study.
 
 Generates vector PDFs + 300-DPI PNGs in `outputs/figures/` incorporating all 5 Reviewer-#2 upgrades:
   - Fig1_Biogeography_and_PhaseCollapse.{pdf,png}:

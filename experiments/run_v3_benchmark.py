@@ -1,4 +1,4 @@
-"""Definitive V3 Final Benchmark for `CodonConformal-COI` (Molecular Ecology Resources).
+"""Definitive V3 Final Benchmark for `CodonConformal-COI`.
 
 Executes all V3 surgical upgrades end-to-end:
   1. Clean 3-Rank Hierarchy (`Family -> Genus -> Species`) across all protocols & methods.

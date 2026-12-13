@@ -1,6 +1,6 @@
 """Strict Anti-Leakage Benchmark Split Builder, PCR Chimera Synthesizer, and Table 1 Generator.
 
-Constructs frozen benchmark files for *Molecular Ecology Resources*:
+Constructs frozen benchmark files for the CodonConformal-COI benchmark:
   1. Deduplicates identical `folmer_658` haplotypes within each species AND drops any exact
      `folmer_658` barcode shared across >=2 distinct species names (synonymy/misannotation hygiene,
      tracked separately as barcode-sharing rate).
